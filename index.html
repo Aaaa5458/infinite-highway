@@ -5,31 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071013">
 <title>高速骑行 · 网页版</title>
-<meta name="description" content="网页 3D 高速摩托骑行，车速无上限，手机电脑都能玩。">
+<meta name="description" content="网页 3D 高速摩托骑行，最高时速 500 km/h，手机电脑都能玩。">
 <link rel="canonical" href="https://aaaa5458.github.io/infinite-highway/">
 <link rel="image_src" href="https://aaaa5458.github.io/infinite-highway/share-cover.jpg">
 <meta itemprop="image" content="https://aaaa5458.github.io/infinite-highway/share-cover.jpg">
 <meta itemprop="name" content="高速骑行 · 网页版">
-<meta itemprop="description" content="网页 3D 高速摩托骑行，车速无上限，手机电脑都能玩。">
+<meta itemprop="description" content="网页 3D 高速摩托骑行，最高时速 500 km/h，手机电脑都能玩。">
 <!-- Open Graph / 微信分享卡片 -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="高速骑行 · INFINITE HIGHWAY">
+<meta property="og:site_name" content="高速骑行 · HIGHWAY 500">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="高速骑行 · 网页版">
-<meta property="og:description" content="网页 3D 高速摩托骑行，车速无上限，手机电脑都能玩。">
+<meta property="og:description" content="网页 3D 高速摩托骑行，最高时速 500 km/h，手机电脑都能玩。">
 <meta property="og:url" content="https://aaaa5458.github.io/infinite-highway/">
 <meta property="og:image" content="https://aaaa5458.github.io/infinite-highway/share-cover.jpg">
 <meta property="og:image:secure_url" content="https://aaaa5458.github.io/infinite-highway/share-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="高速骑行 · 网页 3D 高速摩托，车速无上限">
+<meta property="og:image:alt" content="高速骑行 · 网页 3D 高速摩托，最高时速 500 km/h">
 <!-- Twitter / X 分享卡片 -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="高速骑行 · 网页版">
-<meta name="twitter:description" content="网页 3D 高速摩托骑行，车速无上限，手机电脑都能玩。">
+<meta name="twitter:description" content="网页 3D 高速摩托骑行，最高时速 500 km/h，手机电脑都能玩。">
 <meta name="twitter:image" content="https://aaaa5458.github.io/infinite-highway/share-cover.jpg">
-<meta name="twitter:image:alt" content="高速骑行 · 网页 3D 高速摩托，车速无上限">
+<meta name="twitter:image:alt" content="高速骑行 · 网页 3D 高速摩托，最高时速 500 km/h">
 <style>
 .share-fallback{position:fixed;left:0;top:0;width:1200px;height:630px;overflow:hidden;opacity:.001;pointer-events:none;z-index:-1}
 .share-fallback img{display:block;width:1200px;height:630px}
@@ -416,14 +416,27 @@ body.touch.running .touch-controls{display:block;opacity:1}
   #cruiseBtn .label-long,#viewBtn .label-long,#hornBtn .label-long{display:inline;max-width:38px}
 }
 
-@media (max-width:420px){ .hud-stats{top:calc(max(12px,env(safe-area-inset-top)) + 176px)} #viewBtn .label-long,#hornBtn .label-long,#cruiseBtn .label-long{max-width:48px} }
+@media (max-width:420px){ .hud-stats{top:calc(max(12px,env(safe-area-inset-top)) + 176px)} #viewBtn .label-long,#hornBtn .label-long,#cruiseBtn .label-long{max-width:62px;letter-spacing:.02em} .brand-copy{display:none} .hud-actions{max-width:calc(100vw - 86px)} }
 @media (max-width:420px){ .toast-wrap{top:calc(max(12px,env(safe-area-inset-top)) + 244px)!important} }
+
+/* ===== 喇叭主按钮：屏幕下方、油门与刹车之间略靠上，大触控热区；桌面在底部居中 ===== */
+#hornBtn.horn-fab{position:fixed;left:50%;bottom:max(52px,calc(env(safe-area-inset-bottom) + 44px));transform:translateX(-50%);z-index:34;width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,225,150,.88);background:radial-gradient(circle at 35% 26%,rgba(48,58,56,.96),rgba(9,14,15,.94));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:900;font-size:11px;letter-spacing:.08em;box-shadow:0 8px 26px rgba(0,0,0,.5),0 0 0 6px rgba(255,210,110,.09);pointer-events:auto;touch-action:manipulation;cursor:pointer;padding:0}
+#hornBtn.horn-fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hornBtn.horn-fab small{font-size:7px;opacity:.68;letter-spacing:.16em;font-weight:800}
+#hornBtn.horn-fab.honking{background:linear-gradient(135deg,#ffe06a,#ff8a3d);color:#1a1308;transform:translateX(-50%) scale(1.09);box-shadow:0 0 0 7px rgba(255,190,80,.2),0 0 30px rgba(255,170,70,.6)}
+body.touch #hornBtn.horn-fab{left:auto;right:calc(max(16px,env(safe-area-inset-right)) + 59px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 106px);transform:none;width:70px;height:70px}
+body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
+@media (max-height:540px) and (orientation:landscape){
+  body.touch #hornBtn.horn-fab{right:calc(max(10px,env(safe-area-inset-right)) + 43px);bottom:calc(max(8px,env(safe-area-inset-bottom)) + 82px);width:58px;height:58px;font-size:10px}
+  #hornBtn.horn-fab svg{width:21px;height:21px}
+}
+@media (max-width:420px){ #hornBtn.horn-fab{font-size:10px} }
 </style>
 </head>
 <body>
 <!-- 微信抓图回退：真实 JPG，置于最底层且不可见/不可点击，不影响游戏界面 -->
 <div class="share-fallback" itemscope itemtype="https://schema.org/WebPage" aria-hidden="true">
-  <img id="shareCoverFallback" itemprop="image" src="https://aaaa5458.github.io/infinite-highway/share-cover.jpg" width="1200" height="630" alt="高速骑行 · 网页 3D 高速摩托，车速无上限">
+  <img id="shareCoverFallback" itemprop="image" src="https://aaaa5458.github.io/infinite-highway/share-cover.jpg" width="1200" height="630" alt="高速骑行 · 网页 3D 高速摩托，最高时速 500 km/h">
 </div>
 <canvas id="game" aria-label="高速骑行 第一视角高速摩托游戏画面"></canvas>
 <div class="vignette"></div>
@@ -434,17 +447,16 @@ body.touch.running .touch-controls{display:block;opacity:1}
 <div class="hud is-menu" id="hud">
   <div class="hud-top">
     <div class="brand">
-      <div class="brand-mark">G<em>∞</em></div>
-      <div class="brand-copy"><strong>高速骑行</strong><small>INFINITE HIGHWAY</small></div>
+      <div class="brand-mark">G<em>500</em></div>
+      <div class="brand-copy"><strong>高速骑行</strong><small>HIGHWAY 500</small></div>
     </div>
     <div class="speed-cluster">
-      <div class="speed-tag"><i></i>极速无上限 · NO SPEED LIMIT</div>
+      <div class="speed-tag"><i></i>极速 500 km/h · TOP SPEED 500</div>
       <div class="speed-number"><div id="speedVal">080</div><div class="speed-unit">KM/H<small id="topValSmall">最高 80</small></div></div>
-      <div class="speed-track"><i id="speedFill"></i><b class="cap-mark"></b><span class="cap-label">225 里程碑</span><span class="track-inf">∞</span></div>
+      <div class="speed-track"><i id="speedFill"></i><b class="cap-mark"></b><span class="cap-label">最高 500 满格</span><span class="track-inf">500</span></div>
     </div>
     <div class="hud-actions">
       <button class="hud-btn" id="viewBtn" type="button" title="切换第一/第三人称（V）"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="label-long" id="viewLabel">第一视角</span></button>
-      <button class="hud-btn horn-btn" id="hornBtn" type="button" title="按喇叭（空格）"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4H4Z"/><path d="M16 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18.6 6.6a8 8 0 0 1 0 10.8"/></svg><span class="label-long">喇叭</span></button>
       <button class="hud-btn" id="cruiseBtn" type="button" title="自动油门（C）"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="14" r="1.3"/></svg><span class="label-long" id="cruiseLabel">巡航</span></button>
       <button class="hud-btn on" id="soundBtn" type="button" title="声音（M）"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></svg><span class="label-long">声音</span></button>
       <button class="hud-btn" id="pauseBtn" type="button" title="暂停（P）"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span class="label-long">暂停</span></button>
@@ -465,10 +477,10 @@ body.touch.running .touch-controls{display:block;opacity:1}
 <!-- ===== 玩法 / 帮助（默认收起，不占路面） ===== -->
 <div class="help-pop" id="helpPop" role="dialog" aria-modal="false" aria-label="玩法帮助" aria-hidden="true">
   <div class="help-head"><strong>玩法 / 帮助</strong><button class="help-close" id="helpClose" type="button" aria-label="关闭帮助">×</button></div>
-  <div class="help-row"><b>油门</b><span><span class="key">W</span> / <span class="key">↑</span> 或按住右下「油门」，持续加速无上限，油门到 500 之后还能继续涨</span></div>
+  <div class="help-row"><b>油门</b><span><span class="key">W</span> / <span class="key">↑</span> 或按住右下「油门」加速，最高时速 500 km/h，仪表满格即到顶</span></div>
   <div class="help-row"><b>变道</b><span><span class="key">A</span> <span class="key">D</span> / <span class="key">←</span> <span class="key">→</span> 或左下方向键，左右躲避车辆</span></div>
   <div class="help-row"><b>刹车</b><span><span class="key">S</span> / <span class="key">↓</span> 或右下「刹车」减速</span></div>
-  <div class="help-row"><b>其他</b><span><span class="key">C</span> 定速巡航 · <span class="key">V</span> 第一/第三人称 · <span class="key">空格</span> 按喇叭 · <span class="key">P</span> 暂停 · 撞护栏同样会重开</span></div>
+  <div class="help-row"><b>其他</b><span><span class="key">C</span> 定速巡航（≤500） · <span class="key">V</span> 第一/第三人称 · <span class="key">空格</span>/下方中央按钮 按喇叭 · <span class="key">P</span> 暂停 · 擦护栏会掉速与火花，不会直接判死</span></div>
   <div class="help-row"><b>飞跃</b><span>对准平板车尾部斜坡冲上去即可腾空飞越一小段；两侧护栏已封死，不能从路肩绕车</span></div>
   <div class="help-foot">横竖屏会自动重排按钮与视野，旋转不会中断本局；左上角的小提示 3–4 秒后自动淡出。</div>
 </div>
@@ -476,11 +488,11 @@ body.touch.running .touch-controls{display:block;opacity:1}
 <!-- ===== CRUISE OVERLAY ===== -->
 <section class="overlay" id="cruiseOverlay">
   <div class="panel slim cruise-panel">
-    <p class="eyebrow">CRUISE CONTROL</p>
+    <p class="eyebrow">CRUISE CONTROL · MAX 500</p>
     <h2 class="title">定速巡航</h2>
-    <p class="lead">设定一个固定码数自动保持；随时拧油门可手动超过它，松开后自动回到设定速度。</p>
+    <p class="lead">设定一个固定码数自动保持（10–500 km/h，最高不超过 500）；随时拧油门可手动加速，松开后自动回到设定速度。</p>
     <div class="cruise-grid" id="cruiseGrid">
-      <button class="cruise-opt" data-cruise="0" type="button">∞ 不定速</button>
+      <button class="cruise-opt" data-cruise="0" type="button">自动油门</button>
       <button class="cruise-opt" data-cruise="120" type="button">120</button>
       <button class="cruise-opt" data-cruise="200" type="button">200</button>
       <button class="cruise-opt" data-cruise="300" type="button">300</button>
@@ -489,7 +501,7 @@ body.touch.running .touch-controls{display:block;opacity:1}
     </div>
     <div class="cruise-custom">
       <button class="step" id="cruiseMinus" type="button" aria-label="减 10">−</button>
-      <div class="val"><input id="cruiseInput" type="number" min="10" max="2000" step="10" value="300" inputmode="numeric"><span>KM/H</span></div>
+      <div class="val"><input id="cruiseInput" type="number" min="10" max="500" step="10" value="300" inputmode="numeric"><span>KM/H</span></div>
       <button class="step" id="cruisePlus" type="button" aria-label="加 10">+</button>
     </div>
     <div class="pause-actions">
@@ -524,17 +536,19 @@ body.touch.running .touch-controls{display:block;opacity:1}
   </div>
 </div>
 
+<button class="hud-btn horn-btn horn-fab" id="hornBtn" type="button" title="按喇叭（空格）" aria-label="按喇叭"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4H4Z"/><path d="M16 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18.6 6.6a8 8 0 0 1 0 10.8"/></svg><span>喇叭</span><small>SPACE</small></button>
+
 <div class="horn-ring" id="hornRing"></div>
 
 <!-- ===== START OVERLAY ===== -->
 <section class="overlay show" id="startOverlay">
   <div class="panel">
-    <p class="eyebrow">G∞ · HIGHWAY RUNNER</p>
-    <h1 class="title">高速<em>骑行</em><span class="thin">INFINITE HIGHWAY</span></h1>
-    <p class="lead">高速 3D 摩托骑行，写实公路视效。油门到底，车速无上限——左右变道、贴身超车、冲上平板车飞跃，还能定速巡航。第一/第三人称随时切换，按喇叭开路，撞车还有骑手飞出动画。</p>
-    <div class="chips"><span class="chip hot">车速无上限</span><span class="chip">四车道高速</span><span class="chip">平板车飞跃</span><span class="chip">定速巡航</span><span class="chip">全网排行榜</span><span class="chip">第一/第三人称</span><span class="chip hot">人车飞跃</span></div>
+    <p class="eyebrow">G500 · HIGHWAY RUNNER</p>
+    <h1 class="title">高速<em>骑行</em><span class="thin">HIGHWAY 500</span></h1>
+    <p class="lead">高速 3D 摩托骑行，写实公路视效。最高时速 500 km/h——左右变道、贴身超车、冲上平板车飞跃，还能定速巡航。第一/第三人称随时切换，按喇叭开路，撞车还有骑手飞出动画。</p>
+    <div class="chips"><span class="chip hot">最高 500 km/h</span><span class="chip">四车道高速</span><span class="chip">平板车飞跃</span><span class="chip">定速巡航</span><span class="chip">全网排行榜</span><span class="chip">第一/第三人称</span><span class="chip hot">人车飞跃</span></div>
     <div class="howto">
-      <div class="howto-item"><div class="keys"><span class="key">W</span><span class="key">↑</span></div><small>按住油门 · 一路加速无上限</small></div>
+      <div class="howto-item"><div class="keys"><span class="key">W</span><span class="key">↑</span></div><small>按住油门 · 最高 500 km/h</small></div>
       <div class="howto-item"><div class="keys"><span class="key">A</span><span class="key">D</span><span class="key">←</span><span class="key">→</span></div><small>左右变道 · 躲避车辆</small></div>
       <div class="howto-item"><div class="keys"><span class="key">S</span><span class="key">↓</span></div><small>刹车减速</small></div>
       <div class="howto-item"><div class="keys"><span class="key">C</span><span class="key">P</span></div><small>定速巡航 · 暂停</small></div>
@@ -551,7 +565,7 @@ body.touch.running .touch-controls{display:block;opacity:1}
   <div class="panel slim">
     <p class="eyebrow">RUN PAUSED</p>
     <h2 class="title">已暂停</h2>
-    <p class="lead">喘口气。继续后车速与里程都会接着走，油门到底，车速没有上限。</p>
+    <p class="lead">喘口气。继续后车速与里程都会接着走，油门到底，最高时速 500 km/h。</p>
     <div class="pause-actions">
       <button class="primary" id="resumeBtn" type="button">继续狂飙 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
       <button class="ghost" id="menuBtn" type="button">回到主界面</button>
@@ -643,7 +657,11 @@ function mulberry32(seed) {
 let W = 0, H = 0, DPR = 1, cx = 0, horizon0 = 0, focal0 = 0, portrait = false;
 const CAM_H = 1.95;
 const view = { cx: 0, horizon: 0, focal: 0 };
-const ROAD_HALF = 10.2;
+const MAX_SPEED = 500;           // 最高时速硬上限 500 km/h（任何加速/定速/飞跃都不超过）
+const ROAD_HALF = 8.55;          // 沥青边缘 = 护栏中心线（左右共用同一组参数）
+const RAIL_X = 8.55;             // 护栏 W 型梁/混凝土墩的世界 X 坐标
+const BIKE_HALF_W = 0.42;        // 摩托半宽（车把/脚踏到车身中心）
+const BIKE_LIM = RAIL_X - BIKE_HALF_W; // 车身真正接触护栏的横向极限（与透视投影同一世界坐标）
 const LANES = [-5.7, -1.9, 1.9, 5.7];
 const DASH_CYCLE = 12;
 const DASH_LEN = 6.4;
@@ -705,6 +723,11 @@ const state = {
   bikeX: LANES[1], steer: 0, lean: 0,
   throttle: 0, brake: 0, cruise: false, cruiseTarget: null, soundOn: true, air: null, crashReason: '',
   viewMode: 'fp', crashT: 0, crashDir: 1, steerVel: 0, zoneKey: '',
+  tunnelMix: 0, tunnelOn: false, nightMix: 0, lightMix: 0, dayMix: 1, duskMix: 0,
+  env: { tint: [170, 214, 255, .05], fog: .06, bright: 1.13, cloud: 1.02, warm: 0.25 },
+  scrape: 0, railSide: 0, railTilt: 0, scrapeT: 0, lastScrapeSnd: 0, scrapeWarnAt: -9,
+  susp: 0, suspV: 0, landT: 9, jumps: 0, jumpBonus: 0, particles: [],
+  autoLightToast: '',
   overtakes: 0, nearMisses: 0, crashAt: 0, shake: 0,
   menuScroll: 0, milestones: {},
   best: { top: 0, dist: 0, pass: 0, near: 0 },
@@ -859,7 +882,9 @@ const Sound = {
     this.engFilter.frequency.setTargetAtTime(260 + sp * 760 + thr * 520, t, 0.08);
     this.engGain.gain.setTargetAtTime(0.045 + sp * 0.03 + thr * 0.045, t, 0.08);
     this.windFilter.frequency.setTargetAtTime(420 + sp * 1600, t, 0.1);
-    this.windGain.gain.setTargetAtTime(0.025 + sp * 0.24, t, 0.1);
+    const airK = state.air ? clamp(1 - Math.min(1, state.air.h / 2), 0, 1) * .55 + .45 : 0;
+    this.windGain.gain.setTargetAtTime(0.025 + sp * 0.24 + airK * 0.13, t, 0.08);
+    if (state.air) this.windFilter.frequency.setTargetAtTime(2400 + sp * 1800, t, 0.12);
     this.humGain.gain.setTargetAtTime(0.035 + sp * 0.11, t, 0.1);
   },
   horn() {
@@ -882,6 +907,28 @@ const Sound = {
       const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.3; f.frequency.setValueAtTime(1450, t); f.frequency.exponentialRampToValueAtTime(190, t + 0.42);
       const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.23, t + 0.035); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
       s.connect(f); f.connect(g); g.connect(this.master); s.start(t); s.stop(t + 0.5);
+    } catch (e) {}
+  },
+  scrape() {
+    if (!this.ready || !state.soundOn) return;
+    try {
+      const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noiseBuf;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2.4; f.frequency.setValueAtTime(1850 + Math.random() * 600, t); f.frequency.exponentialRampToValueAtTime(760, t + .16);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + .18);
+      s.connect(f); f.connect(g); g.connect(this.master); s.start(t); s.stop(t + .2);
+    } catch (e) {}
+  },
+  land() {
+    if (!this.ready || !state.soundOn) return;
+    try {
+      const c = this.ctx, t = c.currentTime;
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(92, t); o.frequency.exponentialRampToValueAtTime(36, t + .26);
+      const g = c.createGain(); g.gain.setValueAtTime(0.34, t); g.gain.exponentialRampToValueAtTime(0.0001, t + .32);
+      o.connect(g); g.connect(this.master); o.start(t); o.stop(t + .34);
+      const s = c.createBufferSource(); s.buffer = this.noiseBuf;
+      const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(220, t + .22);
+      const ng = c.createGain(); ng.gain.setValueAtTime(0.24, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + .26);
+      s.connect(f); f.connect(ng); ng.connect(this.master); s.start(t); s.stop(t + .28);
     } catch (e) {}
   },
   crash() {
@@ -1315,7 +1362,7 @@ function makeCarSprite(color, variant, seed) {
   g.fillStyle = '#ece9df'; rr(g, mid - 48, 259, 96, 34, 4); g.fill();
   g.fillStyle = '#153563'; g.fillRect(mid - 48, 259, 15, 34);
   g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1; g.beginPath(); g.moveTo(mid - 31, 262); g.lineTo(mid - 31, 290); g.stroke();
-  g.fillStyle = '#17232a'; g.font = '800 17px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('G∞·' + String(100 + Math.floor(R() * 899)).slice(0, 3), mid + 6, 276);
+  g.fillStyle = '#17232a'; g.font = '800 17px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('G500·' + String(100 + Math.floor(R() * 899)).slice(0, 3), mid + 6, 276);
   g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(mid - 48, 291, 96, 2);
   // 车底阴影
   const us = g.createLinearGradient(0, bottomY, 0, wheelBottom + 16);
@@ -1401,7 +1448,7 @@ function makeTruckSprite(color, seed) {
   // 品牌与反光条
   g.save(); g.globalAlpha = .86; g.fillStyle = '#f2f3ea'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
-  g.font = '900 52px "Arial Black", Arial, sans-serif'; g.fillText('G∞ EXPRESS', 260, 210);
+  g.font = '900 52px "Arial Black", Arial, sans-serif'; g.fillText('G500 EXPRESS', 260, 210);
   g.shadowBlur = 0; g.font = '800 21px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,.74)'; g.fillText('极 速 物 流  ·  全 程 不 限 速', 260, 260);
   g.restore();
   // 反光条：红白相间（中国货车尾部常见），带微弱自发光
@@ -1435,7 +1482,7 @@ function makeTruckSprite(color, seed) {
   g.fillStyle = '#171b1d'; rr(g, 190, 454, 140, 40, 5); g.fill();
   g.fillStyle = '#eae7dc'; rr(g, 196, 458, 128, 32, 3); g.fill();
   g.fillStyle = '#153563'; g.fillRect(196, 458, 15, 32);
-  g.fillStyle = '#17242b'; g.font = '800 18px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('G∞·' + String(500 + Math.floor(R() * 399)), 266, 475);
+  g.fillStyle = '#17242b'; g.font = '800 18px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('G500·' + String(500 + Math.floor(R() * 399)), 266, 475);
   // 挡泥板（带泥点反光）
   g.fillStyle = '#0b0d0e'; rr(g, 62, 470, 58, 64, 5); g.fill(); rr(g, 400, 470, 58, 64, 5); g.fill();
   g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(66, 474, 50, 3); g.fillRect(404, 474, 50, 3);
@@ -1490,13 +1537,13 @@ function buildWorld() {
     world.lights.push({ s: (i + .3) * (LOOP / 22), side: i % 2 === 0 ? 1 : -1 });
   }
   // 龙门架
-  world.gantries.push({ s: 260, sub: 'G∞ 无限高速', sub2: '全程不限速 · 直行 ∞ km' });
-  world.gantries.push({ s: 1110, sub: '下一出口  ∞', sub2: 'KEEP GOING · NO SPEED LIMIT' });
-  world.gantries.push({ s: 1780, sub: '高速骑行', sub2: 'G∞ HIGHWAY · 4 LANES' });
+  world.gantries.push({ s: 260, sub: 'G500 高速', sub2: '最高 500 km/h · 直行' });
+  world.gantries.push({ s: 1110, sub: '下一出口  500', sub2: 'KEEP GOING · TOP SPEED 500' });
+  world.gantries.push({ s: 1780, sub: '高速骑行', sub2: 'G500 HIGHWAY · 4 LANES' });
   // 广告牌
-  world.billboards.push({ s: 620, side: 1, txt: 'NO SPEED LIMIT', sub: 'G∞ HIGHWAY', tone: 'lime' });
-  world.billboards.push({ s: 1430, side: -1, txt: '∞ KM/H', sub: '把油门拧到底', tone: 'white' });
-  world.billboards.push({ s: 1900, side: 1, txt: '高速骑行', sub: 'INFINITE HIGHWAY', tone: 'lime' });
+  world.billboards.push({ s: 620, side: 1, txt: 'TOP 500 KM/H', sub: 'G500 HIGHWAY', tone: 'lime' });
+  world.billboards.push({ s: 1430, side: -1, txt: '500 KM/H', sub: '把油门拧到底', tone: 'white' });
+  world.billboards.push({ s: 1900, side: 1, txt: '高速骑行', sub: 'HIGHWAY 500', tone: 'lime' });
 }
 
 const traffic = [];
@@ -1623,9 +1670,10 @@ function updateTraffic(dt, oldDist) {
       const airH = state.air ? state.air.h : 0;
       const isFlat = car.variant === 'flatbed';
       const halfL = car.bodyL / 2;
-      const onDeckX = isFlat && Math.abs(state.bikeX - car.x) < 1.32;
+      const onDeckX = isFlat && Math.abs(state.bikeX - car.x) < 1.55; // 容差对齐可见坡道宽度
       // 平板车尾斜坡：对准车厢冲上去即可起跳，飞越前方一小段
-      if (!state.air && isFlat && onDeckX && state.speed > 45 && newD > halfL - 0.8 && newD < halfL + 3.1) {
+      const rampCross = (oldD >= halfL + 2.8 && newD <= halfL + 2.8 && newD > -halfL) || (newD > halfL - 0.8 && newD < halfL + 3.1); // 扫掠判定：500km/h 单帧 6.9m 也不会跳过
+      if (!state.air && isFlat && onDeckX && state.speed > 45 && rampCross) {
         const launchV = 7.2 + clamp(state.speed, 60, 760) * 0.003;
         state.air = { h: 0.02, vy: launchV, t: 0 };
         state.speed += 24;
@@ -1740,13 +1788,15 @@ function closeCruisePanel(resume) {
 }
 function applyCruise() {
   const raw = parseInt($('cruiseInput').value, 10);
-  const v = clamp(isNaN(raw) ? 0 : raw, 0, 2000);
-  // 0 视为“不定速自动油门”；10–2000 为可选定速码数（只是巡航目标，不是最高车速上限）
+  const rawV = isNaN(raw) ? 0 : raw;
+  const v = clamp(rawV, 0, MAX_SPEED);
+  if (rawV > MAX_SPEED) { $('cruiseInput').value = MAX_SPEED; cruiseSel = MAX_SPEED; syncCruiseOpts(); }
+  // 0 视为“自动油门”；10–500 为可选定速码数，最高不超过 500 km/h
   state.cruise = true;
   state.cruiseTarget = v > 0 ? v : null;
   updateCruiseLabel();
   closeCruisePanel(true);
-  if (state.mode === 'running') showToast(state.cruiseTarget != null ? '定速巡航 ' + Math.round(state.cruiseTarget) + ' km/h' : '自动油门已开启', state.cruiseTarget != null ? '固定码数 · FIXED SPEED' : 'AUTO THROTTLE ON', 'warm');
+  if (state.mode === 'running' || state.mode === 'menu') showToast(state.cruiseTarget != null ? '定速巡航 ' + Math.round(state.cruiseTarget) + ' km/h' : '自动油门已开启', rawV > MAX_SPEED ? '输入超过最高 500 · 已自动截到 500' : (state.cruiseTarget != null ? '固定码数 · FIXED SPEED' : 'AUTO THROTTLE ON'), 'warm', rawV > MAX_SPEED ? 1800 : 1200);
 }
 function cruiseToggleOff() {
   state.cruise = false; state.cruiseTarget = null; updateCruiseLabel(); closeCruisePanel(true);
@@ -1915,6 +1965,11 @@ function startRun(resetBestOverlay) {
   state.speed = 80; state.topSpeed = 80; state.distance = 0; state.time = 0;
   state.bikeX = LANES[1]; state.steer = 0; state.lean = 0; state.shake = 0;
   state.overtakes = 0; state.nearMisses = 0; state.cruise = false; state.air = null; state.crashReason = ''; state.milestones = {}; state.crashT = 0; state.zoneKey = '';
+  // 每次开局固定从同一个「白天晴朗高速」开始，无随机场景/无残留上一局环境
+  state.dayMix = 1; state.duskMix = 0; state.nightMix = 0; state.tunnelMix = 0; state.tunnelOn = false; state.lightMix = 0;
+  state.env = { tint: ENV_DEFAULT.tint.slice(), fog: ENV_DEFAULT.fog, bright: ENV_DEFAULT.bright, cloud: ENV_DEFAULT.cloud, warm: ENV_DEFAULT.warm };
+  state.scrape = 0; state.railSide = 0; state.railTilt = 0; state.scrapeT = 0; state.scrapeWarnAt = -9;
+  state.susp = 0; state.suspV = 0; state.landT = 9; state.jumps = 0; state.jumpBonus = 0; state.particles = []; state.sparkAcc = 0;
   state.crashStats = null;
   $('cruiseBtn').classList.remove('on'); updateCruiseLabel();
   $('startOverlay').classList.remove('show');
@@ -1929,7 +1984,7 @@ function startRun(resetBestOverlay) {
   // 首次进入只给左上角小提示，3.6 秒后自动淡出；不在屏幕中央放任何大提示框
   if (!tutorialShown) {
     tutorialShown = true;
-    showToast('按住油门 · 车速无上限', '左右变道 · V 切视角 · 空格喇叭', 'warm', 1100);
+    showToast('按住油门 · 最高 500 km/h', '左右变道 · V 切视角 · 空格/下方按钮喇叭', 'warm', 1200);
   }
   updateHUD(true);
 }
@@ -1984,9 +2039,9 @@ $('cruiseBtn').addEventListener('click', openCruisePanel);
 $('cruiseOpenMenu') && $('cruiseOpenMenu').addEventListener('click', openCruisePanel);
 $('cruiseApply').addEventListener('click', applyCruise);
 $('cruiseOffBtn').addEventListener('click', cruiseToggleOff);
-$('cruiseMinus').addEventListener('click', () => { const i = $('cruiseInput'); i.value = clamp((parseInt(i.value, 10) || 200) - 10, 10, 2000); cruiseSel = +i.value; syncCruiseOpts(); $('cruiseApply').textContent = '定速 ' + cruiseSel + ' km/h'; });
-$('cruisePlus').addEventListener('click', () => { const i = $('cruiseInput'); i.value = clamp((parseInt(i.value, 10) || 200) + 10, 10, 2000); cruiseSel = +i.value; syncCruiseOpts(); $('cruiseApply').textContent = '定速 ' + cruiseSel + ' km/h'; });
-$('cruiseInput').addEventListener('input', () => { const i = $('cruiseInput'); cruiseSel = clamp(parseInt(i.value, 10) || 0, 0, 2000); syncCruiseOpts(); $('cruiseApply').textContent = cruiseSel > 0 ? ('定速 ' + cruiseSel + ' km/h') : '开启自动油门'; });
+$('cruiseMinus').addEventListener('click', () => { const i = $('cruiseInput'); i.value = clamp((parseInt(i.value, 10) || 200) - 10, 10, MAX_SPEED); cruiseSel = +i.value; syncCruiseOpts(); $('cruiseApply').textContent = '定速 ' + cruiseSel + ' km/h'; });
+$('cruisePlus').addEventListener('click', () => { const i = $('cruiseInput'); i.value = clamp((parseInt(i.value, 10) || 200) + 10, 10, MAX_SPEED); cruiseSel = +i.value; syncCruiseOpts(); $('cruiseApply').textContent = '定速 ' + cruiseSel + ' km/h'; });
+$('cruiseInput').addEventListener('input', () => { const i = $('cruiseInput'); const v0 = parseInt(i.value, 10) || 0; if (v0 > MAX_SPEED) { i.value = MAX_SPEED; cruiseSel = MAX_SPEED; } else cruiseSel = clamp(v0, 0, MAX_SPEED); syncCruiseOpts(); $('cruiseApply').textContent = cruiseSel > 0 ? ('定速 ' + cruiseSel + ' km/h') : '开启自动油门'; });
 document.querySelectorAll('.cruise-opt').forEach(b => b.addEventListener('click', () => {
   cruiseSel = +b.dataset.cruise;
   if (cruiseSel > 0) $('cruiseInput').value = cruiseSel;
@@ -2011,8 +2066,7 @@ function updateHUD(force) {
   setText('speedVal', sp);
   $('speedVal').classList.toggle('long', sp.length > 4);
   $('speedVal').classList.toggle('xlong', sp.length > 6);
-  const span = Math.max(600, Math.ceil(state.speed * 1.25 / 100) * 100);
-  const fill = clamp((state.speed / span) * 100, 2, 100);
+  const fill = clamp((state.speed / MAX_SPEED) * 100, 2, 100);
   const fw = fill.toFixed(1) + '%';
   if (hudCache.fill !== fw) { hudCache.fill = fw; $('speedFill').style.width = fw; }
   setText('timeVal', fmtTime(state.time));
@@ -2028,10 +2082,25 @@ function updateHUD(force) {
 ============================================================ */
 let lastFrame = performance.now();
 let shakeT = 0;
+function spawnParticles(kind, n) {
+  const W0 = Math.max(1, window.innerWidth), H0 = Math.max(1, window.innerHeight);
+  const hy = (view.horizon || H0 * .4) / H0, cxN = (view.cx || W0 / 2) / W0;
+  if (kind === 'land') {
+    for (let i = 0; i < n; i++) {
+      const spark = i % 3 === 0, ang = (-Math.PI * .5) + (Math.random() - .5) * 2.4, sp = (spark ? .55 : .16) + Math.random() * (spark ? .7 : .26);
+      state.particles.push({ x: cxN + (Math.random() - .5) * .12, y: hy + .44 + (Math.random() - .5) * .03, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp * .62, grav: spark ? .95 : -.04, life: (spark ? .34 : .62) + Math.random() * .32, max: spark ? .62 : .9, size: spark ? .0032 + Math.random() * .0024 : .006 + Math.random() * .006, col: spark ? (Math.random() < .5 ? '255,220,120' : '214,255,63') : '156,144,126' });
+    }
+  } else {
+    const side = state.railSide || 1;
+    for (let i = 0; i < n; i++) {
+      state.particles.push({ x: cxN + side * .285 + (Math.random() - .5) * .02, y: hy + .52 + (Math.random() - .5) * .04, vx: -side * (.10 + Math.random() * .28) - state.steer * .12, vy: -.22 - Math.random() * .42, grav: 1.35, life: .22 + Math.random() * .28, max: .5, size: .0022 + Math.random() * .0026, col: Math.random() < .6 ? '255,208,96' : '255,246,210' });
+    }
+  }
+}
 function update(dt, now) {
   shakeT = now;
   if (state.mode === 'menu') {
-    state.menuScroll += dt * 34;
+    state.menuScroll = Math.min(56, state.menuScroll + dt * 12); // 菜单预览固定在白天高速段
     state.speed = 0;
     state.steer *= Math.pow(.02, dt);
     state.shake *= Math.pow(.02, dt);
@@ -2041,21 +2110,21 @@ function update(dt, now) {
     const fixedCruise = state.cruise && ct != null && !keyThr && !brk;
     const thr = (keyThr || (state.cruise && ct == null)) && !brk;
     if (fixedCruise) {
-      // 定速巡航：自动收放油门，把车速锁在设定的固定码数；拧油门/刹车仍可手动接管
-      const err = ct - state.speed;
+      // 定速巡航：自动收放油门，把车速锁在设定的固定码数（≤500）；拧油门/刹车仍可手动接管
+      const err = Math.min(MAX_SPEED, ct) - state.speed;
       if (Math.abs(err) > 1.0) state.speed += clamp(err * 2.4, -170, 150) * dt;
-      else state.speed += err * 4.0 * dt;
+      else state.speed += err * 4.0 * dt + (Math.abs(err) > .05 ? Math.sign(err) * 10 * dt : 0);
     } else if (thr) {
-      // 无上限加速：随速度升高加速度平滑下降，但始终大于 0，没有任何封顶
-      const a = 35 / (1 + state.speed / 620) + 4.6;
+      // 最高 500 km/h 硬上限：接近 500 时加速度平滑收敛，到达 500 即封顶不再上涨
+      const a = (35 / (1 + state.speed / 620) + 4.6) * Math.max(.20, clamp((MAX_SPEED - state.speed) / 9, 0, 1));
       state.speed += a * dt;
     } else if (brk) {
       state.speed -= (72 + state.speed * 0.035) * dt;
     } else {
       state.speed -= (9 + state.speed * 0.028) * dt;
     }
-    // 车速无上限：只保证非负，加速公式始终为正，500 之后继续累加
-    state.speed = Math.max(0, state.speed);
+    // 最高 500 km/h：任何来源（油门/定速/飞跃/落地加速）都统一钳制在 0..500
+    state.speed = clamp(state.speed, 0, MAX_SPEED);
     state.topSpeed = Math.max(state.topSpeed, state.speed);
     // 转向：静止（0 km/h）时不能原地左右转/平移，只有车轮在跑才能变道
     const moveK = clamp(state.speed / 26, 0, 1);
@@ -2064,16 +2133,50 @@ function update(dt, now) {
     if (Math.abs(state.steer) < .002) state.steer = 0;
     const latSpeed = (11.6 + Math.min(3.2, state.speed * 0.0035)) * moveK;
     state.bikeX += state.steer * latSpeed * dt;
-    // 两侧护栏封边：不能开到路肩/草地绕过外侧车道车辆
-    const BIKE_LIM = 6.45;
-    if (state.bikeX > BIKE_LIM) { state.bikeX = BIKE_LIM; if (!state.debugNoCrash) { crash('edge'); return; } }
-    if (state.bikeX < -BIKE_LIM) { state.bikeX = -BIKE_LIM; if (!state.debugNoCrash) { crash('edge'); return; } }
-    // 腾空飞跃物理（冲上平板车后触发）
+    // 两侧护栏：世界坐标与渲染护栏共用 RAIL_X / BIKE_HALF_W，车身真正接触才触发刮擦（不判死）
+    let hitRail = 0;
+    if (state.bikeX > BIKE_LIM) { state.bikeX = BIKE_LIM; hitRail = 1; }
+    if (state.bikeX < -BIKE_LIM) { state.bikeX = -BIKE_LIM; hitRail = -1; }
+    if (hitRail) {
+      state.scrape = 1; state.railSide = hitRail; state.scrapeT += dt;
+      state.railTilt += (hitRail * .17 - state.railTilt) * Math.min(1, dt * 14);
+      // 金属刮擦：明显掉速、车身倾斜、屏幕轻震、火花与声音；不直接判死
+      state.speed *= Math.pow(.60, dt);
+      state.shake = Math.max(state.shake, .26 + Math.min(.28, state.speed / 1600));
+      if (state.time - state.lastScrapeSnd > .15) { state.lastScrapeSnd = state.time; Sound.scrape(); spawnParticles('scrape', 5); }
+      if (state.time - state.scrapeWarnAt > 1.3) { state.scrapeWarnAt = state.time; showToast('擦到护栏 · 掉速！', '往路中修正车把 · RAIL SCRAPE', 'warm', 900); }
+    } else {
+      state.scrape *= Math.pow(.015, dt);
+      if (state.scrape < .01) state.scrape = 0;
+      state.railTilt += (0 - state.railTilt) * Math.min(1, dt * 9);
+      state.scrapeT = 0;
+    }
+    // 腾空飞跃物理（冲上平板车后触发）：抛物线 + 镜头抬升 + 风噪 + 落地回弹
+    state.landT += dt;
     if (state.air) {
       const a = state.air;
       a.vy -= 16.5 * dt; a.h += a.vy * dt; a.t += dt;
-      if (a.h <= 0) { state.air = null; state.shake = Math.max(state.shake, .55); showToast('稳稳落地', '飞跃完成 · 继续冲', 'warm', 850); }
+      state.speed *= Math.pow(.90, dt); // 滞空轻微风阻，制造减速感
+      state.shake *= Math.pow(.4, dt);
+      if (a.h <= 0) {
+        const airTime = a.t;
+        state.air = null; state.landT = 0;
+        state.susp = 15; state.suspV = 5.2; // 落地压缩悬挂 -> 回弹
+        state.shake = Math.max(state.shake, .82);
+        state.jumps++; state.jumpBonus += 100;
+        spawnParticles('land', quality.preset.particles || 18);
+        Sound.land();
+        showToast('飞跃成功 +100', '滞空 ' + airTime.toFixed(2) + 's · 落地减震 OK · 累计 +' + state.jumpBonus, 'warm', 1500);
+      }
     }
+    // 悬挂减震弹簧（落地/压弯/高速颠簸）
+    state.suspV += (-state.susp * 125 - state.suspV * 14) * dt;
+    state.susp += state.suspV * dt;
+    // 微粒：火花 / 落地尘
+    for (const pt of state.particles) { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += pt.grav * dt; pt.vx *= Math.pow(.55, dt); pt.life -= dt; }
+    if (state.particles.length > 140) state.particles.splice(0, state.particles.length - 140);
+    if (state.particles.length) state.particles = state.particles.filter(pt => pt.life > 0);
+    state.speed = clamp(state.speed, 0, MAX_SPEED);
     // 里程
     const oldDist = state.distance;
     state.distance += state.speed / 3.6 * dt;
@@ -2081,22 +2184,36 @@ function update(dt, now) {
     state.shake *= Math.pow(.06, dt);
     // 里程碑提示
     const ms = state.milestones;
-    if (state.speed >= 225 && !ms.m225) { ms.m225 = 1; showToast('已突破 225 km/h', '继续加速 · 车速无上限', 'warm'); state.shake = Math.max(state.shake, .35); }
-    if (state.speed >= 350 && !ms.m350) { ms.m350 = 1; showToast('350 km/h 达成', '继续加速 · 没有上限', 'warm'); state.shake = Math.max(state.shake, .4); }
-    if (state.speed >= 450 && !ms.m450) { ms.m450 = 1; showToast('450 km/h', '继续拧油门 · 还能更快', 'warm'); state.shake = Math.max(state.shake, .45); }
-    if (state.speed >= 500 && !ms.m500) { ms.m500 = 1; showToast('500 km/h 达成', '别松油门 · 速度没有上限', 'warm'); state.shake = Math.max(state.shake, .5); }
-    if (state.speed >= 800 && !ms.m800) { ms.m800 = 1; showToast('800 km/h', '继续冲 · 仪表会一直累加', 'warm'); state.shake = Math.max(state.shake, .55); }
-    if (state.speed >= 1000 && !ms.m1000) { ms.m1000 = 1; showToast('1000 km/h', '四位时速 · 无上限狂飙', 'warm'); state.shake = Math.max(state.shake, .6); }
-    if (state.speed >= 1500 && !ms.m1500) { ms.m1500 = 1; showToast('1500 km/h', '速度没有尽头', 'warm'); state.shake = Math.max(state.shake, .65); }
+    if (state.speed >= 225 && !ms.m225) { ms.m225 = 1; showToast('已突破 225 km/h', '最高 500 km/h · 继续加速', 'warm'); state.shake = Math.max(state.shake, .35); }
+    if (state.speed >= 350 && !ms.m350) { ms.m350 = 1; showToast('350 km/h 达成', '最高 500 km/h · 还能更快', 'warm'); state.shake = Math.max(state.shake, .4); }
+    if (state.speed >= 450 && !ms.m450) { ms.m450 = 1; showToast('450 km/h', '还差 50 km/h 到满格', 'warm'); state.shake = Math.max(state.shake, .45); }
+    if (state.speed >= 499.8 && !ms.m500) { ms.m500 = 1; showToast('500 km/h 极速达成', '最高 500 km/h · 已到达满格', 'warm', 1600); state.shake = Math.max(state.shake, .5); }
     updateTraffic(dt, oldDist);
     const znNow = zoneAt(state.distance), zk = znNow.n;
     if (zk !== state.zoneKey) {
       state.zoneKey = zk;
       if (state.distance > 4) showToast(znNow.label, znNow.en, 'warm', 1300);
     }
-    const inTun = q => { const qq = ((q % LOOP) + LOOP) % LOOP; return qq >= TUN_A && qq <= TUN_B; };
-    if (inTun(state.distance) && !state.wasInTun) showToast('进入穿山隧道', 'TUNNEL · 隧道内保持车道', 'warm', 1200);
-    state.wasInTun = inTun(state.distance);
+    // 场景平滑缓切（约 2.5–4s）：区域色调/雾/亮度/云量 + 隧道/夜间自动大灯全部按时间常数插值
+    const envT = ENV_PRESETS[zk] || ENV_PRESETS.city, ek = 1 - Math.exp(-dt / 1.05);
+    for (let i = 0; i < 4; i++) state.env.tint[i] += (envT.tint[i] - state.env.tint[i]) * ek;
+    state.env.fog += (envT.fog - state.env.fog) * ek;
+    state.env.bright += (envT.bright - state.env.bright) * ek;
+    state.env.cloud += (envT.cloud - state.env.cloud) * ek;
+    state.env.warm += (envT.warm - state.env.warm) * ek;
+    const phT = PHASE_PRESETS[zk] || PHASE_PRESETS.city;
+    state.dayMix += (phT.day - state.dayMix) * ek;
+    state.duskMix += (phT.dusk - state.duskMix) * ek;
+    const qz = ((state.distance % LOOP) + LOOP) % LOOP;
+    const tunOn = qz >= TUN_A - 42 && qz <= TUN_B + 2;
+    const tk = 1 - Math.exp(-dt / 1.25); // 进出隧道约 2–4s 渐变
+    state.tunnelMix += ((tunOn ? 1 : 0) - state.tunnelMix) * tk;
+    state.nightMix += (phT.night - state.nightMix) * ek;
+    const lightTarget = Math.max(state.tunnelMix, state.nightMix * .92);
+    state.lightMix += (lightTarget - state.lightMix) * Math.min(1, dt * 2.6);
+    if (tunOn && !state.tunnelOn) showToast('进入穿山隧道 · 大灯自动开启', 'AUTO HEADLIGHT ON · 隧道内保持车道', 'warm', 1200);
+    if (!tunOn && state.tunnelOn) showToast('驶出隧道 · 恢复自然光', 'AUTO HEADLIGHT OFF · 大灯随环境自动调节', 'warm', 1200);
+    state.tunnelOn = tunOn;
   } else if (state.mode === 'crash') {
     state.crashT += dt;
     state.speed *= Math.pow(.025, dt);
@@ -2123,17 +2240,21 @@ function computeView(now) {
   const sh = state.shake;
   const shakeX = (Math.sin(t * 59.3) * .9 + Math.sin(t * 31.7) * .6) * sc * 2.0 + (Math.random() - .5) * sh * 9;
   const shakeY = (Math.sin(t * 46.1 + 1.7) * .65) * sc * 2.2 + (Math.random() - .5) * sh * 6;
+  const airH = state.air ? Math.max(0, state.air.h) : 0;
+  const railFx = state.railTilt || 0;
   view.cx = cx + shakeX;
-  view.horizon = horizon0 + shakeY;
-  view.focal = focal0 * (1 - 0.105 * clamp(sp / 900, 0, 1.1)) * (1 - 0.05 * sh);
+  // 飞跃时镜头随车身抬升（地平线下移、视野略拉宽）；落地悬挂压缩/回弹；护栏刮擦带来轻微倾斜抖动
+  view.horizon = horizon0 + shakeY + airH * H * 0.034 + (state.susp || 0) * .38 + Math.abs(railFx) * H * .045;
+  view.focal = focal0 * (1 - 0.105 * clamp(sp / 900, 0, 1.1)) * (1 - 0.05 * sh) * (1 - clamp(airH, 0, 4) * .022);
   view.camX = state.bikeX;
   view.t = t;
-  view.roll = -state.steer * (portrait ? .060 : .058) * (0.35 + 0.65 * Math.min(1, sc)) + (state.air ? Math.sin(t * 2.3) * .02 * clamp(state.air.h, 0, 1) : 0);
+  view.roll = -state.steer * (portrait ? .060 : .058) * (0.35 + 0.65 * Math.min(1, sc)) + (state.air ? Math.sin(t * 2.3) * .02 * clamp(airH, 0, 1) : 0) - railFx * .55;
   // 公路近端投影点：保证路面一直铺到屏幕最底部（竖屏广角下尤其重要）
   view.near = Math.max(0.35, CAM_H * view.focal / (H + 140 - view.horizon));
 }
 function sunPos() {
-  return { x: view.cx - Math.min(W * 0.17, 190), y: view.horizon - H * 0.045 };
+  const d = clamp(state.dayMix || 0, 0, 1), n = clamp(state.nightMix || 0, 0, 1);
+  return { x: view.cx + W * (-.17 * (1 - n) + .21 * n), y: view.horizon - H * (.045 + .23 * d + .12 * n) };
 }
 const cloudList = [
   { x: .12, y: .56, s: 1.1, c: 'cool' }, { x: .27, y: .30, s: .8, c: 'cool' }, { x: .68, y: .24, s: 1.2, c: 'warm' },
@@ -2168,130 +2289,121 @@ function buildMountainCache() {
 }
 let mountainLayers = [];
 
+function hex2rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+function mix3(dayHex, duskHex, nightHex, a) {
+  // a 可选整体透明度；按 day/dusk/night 三相权重线性插值颜色（均为状态里平滑后的值）
+  const wd = clamp(state.dayMix || 0, 0, 1), wk = clamp(state.duskMix || 0, 0, 1), wn = clamp(state.nightMix || 0, 0, 1);
+  const D = hex2rgb(dayHex), K = hex2rgb(duskHex), N = hex2rgb(nightHex), o = [0, 0, 0];
+  const sum = wd + wk + wn || 1;
+  for (let i = 0; i < 3; i++) o[i] = Math.round((D[i] * wd + K[i] * wk + N[i] * wn) / sum);
+  return a != null ? `rgba(${o[0]},${o[1]},${o[2]},${a})` : `rgb(${o[0]},${o[1]},${o[2]})`;
+}
+const STAR_LIST = (() => { const R = mulberry32(9917), a = []; for (let i = 0; i < 90; i++) a.push({ x: R(), y: R() * .78, s: .5 + R() * 1.3, p: R() * 6.28 }); return a; })();
 function drawSky(now) {
-  const t = now / 1000;
-  const hy = view.horizon, sun = sunPos();
-  // 大气渐变：高空冷蓝 → 地平线暖橙，模拟黄昏散射
+  const t = now / 1000, hy = view.horizon, sun = sunPos();
+  const day = clamp(state.dayMix || 0, 0, 1), dusk = clamp(state.duskMix || 0, 0, 1), night = clamp(state.nightMix || 0, 0, 1);
+  // 天空渐变：白天湛蓝晴朗 → 黄昏暖橙散射 → 夜晚深蓝，三者随里程固定顺序平滑过渡
+  const stops = [0, .18, .38, .56, .72, .84, .93, .985];
+  const dayC = ['#0c63c7', '#1c7fdf', '#429eea', '#72bcf2', '#9fd2f6', '#bfe3fa', '#d5eefe', '#eaf6ff'];
+  const duskC = ['#06121e', '#0d293e', '#2c5263', '#616b76', '#a97b78', '#dd906c', '#f5ab68', '#ffc87d'];
+  const nightC = ['#02040c', '#050b1b', '#0a1730', '#12233f', '#1a2f4d', '#203859', '#264263', '#2d4a6a'];
   const g = ctx.createLinearGradient(0, 0, 0, hy + 16);
-  const sk = [[0, '#06121e'], [.17, '#0d293e'], [.36, '#2c5263'], [.54, '#616b76'], [.7, '#a97b78'], [.82, '#dd906c'], [.92, '#f5ab68'], [.975, '#ffc87d'], [1, '#ffe2ad']];
-  for (const [p, col] of sk) g.addColorStop(p, col);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, hy + 18);
-  const skyImg = portrait ? IMG.sky_portrait : IMG.sky_wide;
-  if (skyImg.complete && skyImg.naturalWidth) {
-    ctx.save(); ctx.globalAlpha = .97;
-    const skAr = skyImg.naturalWidth / skyImg.naturalHeight;
-    const boxH = hy + 18, boxAr = W / Math.max(1, boxH);
-    let dw = W, dh = boxH;
-    if (skAr > boxAr) { dh = boxH; dw = dh * skAr; } else { dw = W; dh = dw / skAr; }
-    ctx.drawImage(skyImg, (W - dw) / 2, Math.max(0, boxH - dh), dw, dh);
+  for (let i = 0; i < stops.length; i++) g.addColorStop(stops[i], mix3(dayC[i], duskC[i], nightC[i]));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, hy + 20);
+  // 星空（仅夜间/入夜过渡可见）
+  if (night > .04) {
+    ctx.save();
+    for (const st of STAR_LIST) {
+      const tw = .55 + .45 * Math.sin(t * 1.6 + st.p);
+      ctx.globalAlpha = night * tw * clamp(1 - st.y, .2, 1) * .9;
+      ctx.fillStyle = '#e9f2ff'; ctx.beginPath(); ctx.arc(st.x * W, st.y * hy * .92, st.s, 0, TAU); ctx.fill();
+    }
     ctx.restore();
   }
-  // 更高层的卷云丝带（拉长、低透明度）
+  // 太阳 / 月亮：白天高挂偏左，黄昏贴近地平线，夜晚换冷色月轮
+  const isNight = night > .55;
+  const glowR = H * (.3 + .34 * dusk + .1 * day);
+  const glow = ctx.createRadialGradient(sun.x, sun.y, 2, sun.x, sun.y, glowR);
+  if (isNight) { glow.addColorStop(0, `rgba(214,228,255,${.5 * night})`); glow.addColorStop(.08, `rgba(170,198,240,${.2 * night})`); glow.addColorStop(1, 'rgba(90,120,180,0)'); }
+  else if (day > .45) { glow.addColorStop(0, `rgba(255,252,240,${.86 * day})`); glow.addColorStop(.07, `rgba(255,244,205,${.45 * day})`); glow.addColorStop(.32, `rgba(190,222,255,${.14 * day})`); glow.addColorStop(1, 'rgba(120,180,255,0)'); }
+  else { glow.addColorStop(0, `rgba(255,238,204,${.86 * dusk})`); glow.addColorStop(.16, `rgba(255,178,110,${.36 * dusk})`); glow.addColorStop(1, 'rgba(255,120,60,0)'); }
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, hy + 100);
   ctx.save();
+  ctx.fillStyle = isNight ? `rgba(226,236,255,${.88 * night})` : `rgba(255,250,232,${.92 * (day + dusk)})`;
+  ctx.beginPath(); ctx.arc(sun.x, sun.y, isNight ? H * .022 : H * (.024 + .012 * dusk), 0, TAU); ctx.fill();
+  if (isNight && night > .6) { ctx.fillStyle = `rgba(180,198,230,${.35 * night})`; ctx.beginPath(); ctx.arc(sun.x - H * .008, sun.y - H * .006, H * .022, 0, TAU); ctx.fill(); }
+  ctx.restore();
+  // 体积云：白天洁白积云、黄昏暖边、夜晚暗蓝；云量随区域平滑插值
+  const cloudK = clamp(state.env.cloud || 1, .3, 1.35);
+  ctx.save();
+  const puffCol = isNight ? '186,204,236' : (day > .5 ? '255,255,255' : '255,214,176');
   for (const c of cloudList) {
-    const scale = c.s * (portrait ? W * .3 : W * .16) * .55;
-    const x = c.x * W + Math.sin(t * .016 + c.x * 12) * 22 - view.camX * .8;
-    const y = hy * c.y + Math.sin(t * .04 + c.y * 9) * 2;
-    for (let i = 0; i < 3 && quality.level === 'high'; i++) {
-      const ox = (i - 1) * scale * .62, rx = scale * (.7 + i * .18), ry = scale * .095;
-      const gr = ctx.createRadialGradient(x + ox, y, 1, x + ox, y, rx);
-      if (c.c === 'warm') { gr.addColorStop(0, 'rgba(255,196,148,.22)'); gr.addColorStop(.55, 'rgba(201,140,130,.09)'); gr.addColorStop(1, 'rgba(120,88,98,0)'); }
-      else { gr.addColorStop(0, 'rgba(202,207,214,.16)'); gr.addColorStop(.55, 'rgba(104,131,150,.08)'); gr.addColorStop(1, 'rgba(45,72,92,0)'); }
-      ctx.save(); ctx.translate(x + ox, y); ctx.scale(1, ry / rx); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, rx, 0, TAU); ctx.fill(); ctx.restore();
+    const scl = c.s * (portrait ? W * .26 : W * .145) * .58 * cloudK;
+    const x = c.x * W + Math.sin(t * .012 + c.x * 12) * 24 - view.camX * .7;
+    const y = hy * (c.y * .92 + .02);
+    const puffs = quality.level === 'low' ? 2 : 4;
+    for (let i = 0; i < puffs; i++) {
+      const ox = (i - (puffs - 1) / 2) * scl * .52, cy = y - Math.abs(i - (puffs - 1) / 2) * scl * .11, rx = scl * (.55 + (i % 2) * .22), ry = scl * .22;
+      ctx.save(); ctx.translate(x + ox, cy); ctx.scale(1, ry / rx);
+      const gr = ctx.createRadialGradient(0, 0, 1, 0, 0, rx);
+      const al = (day > .45 ? .50 : .28) * (isNight ? .22 : 1) * clamp(cloudK, .6, 1.2);
+      gr.addColorStop(0, `rgba(${puffCol},${al})`); gr.addColorStop(.52, `rgba(${puffCol},${al * .55})`); gr.addColorStop(1, `rgba(${puffCol},0)`);
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, rx, 0, TAU); ctx.fill(); ctx.restore();
     }
   }
   ctx.restore();
-  // 体积云层（程序化 fbm 纹理，随视角轻微漂移视差）
-  if (quality.preset.cloudLayers > 0 && TEX.cloud) {
-    ctx.save();
-    const drift = Math.sin(t * .012) * 12 - view.camX * 1.6;
-    const cw = W * 1.28, ch = hy * 1.08 + 10;
-    ctx.globalAlpha = 1; ctx.drawImage(TEX.cloud, -W * .14 + drift * .35, -8, cw, ch);
-    if (quality.preset.cloudLayers > 1) {
-      ctx.globalAlpha = .42;
-      ctx.drawImage(TEX.cloud, -W * .06 + drift * .7 + Math.sin(t * .019 + 1.7) * 14, -hy * .07, cw * 1.08, ch * .9);
+  // 远处飞鸟（白天/黄昏可见的小剪影，增加纵深）
+  if (day + dusk > .3 && quality.level !== 'low') {
+    ctx.save(); ctx.strokeStyle = `rgba(20,30,38,${.34 * clamp(day + dusk, 0, 1)})`; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    for (let i = 0; i < 5; i++) {
+      const bx = view.cx + W * (.12 + i * .045) + Math.sin(t * .25 + i) * 8, by = hy * (.42 + (i % 2) * .06) + Math.cos(t * .4 + i * 2) * 3, ws = 5 + (i % 3) * 1.6;
+      ctx.beginPath(); ctx.moveTo(bx - ws, by); ctx.quadraticCurveTo(bx - ws * .4, by - ws * .55, bx, by); ctx.quadraticCurveTo(bx + ws * .4, by - ws * .55, bx + ws, by); ctx.stroke();
     }
     ctx.restore();
-  }
-  // 太阳光晕（Reinhard/ACES 式压高光，保留暖色层次）
-  const glow = ctx.createRadialGradient(sun.x, sun.y, 3, sun.x, sun.y, H * .66);
-  glow.addColorStop(0, 'rgba(255,246,218,.92)'); glow.addColorStop(.03, 'rgba(255,225,170,.86)');
-  glow.addColorStop(.1, 'rgba(255,174,104,.42)'); glow.addColorStop(.32, 'rgba(255,128,70,.15)'); glow.addColorStop(1, 'rgba(255,90,50,0)');
-  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, hy + 90);
-  // 22° 日晕
-  if (quality.level !== 'low') {
-    const haloR = H * .14;
-    const halo = ctx.createRadialGradient(sun.x, sun.y, haloR * .82, sun.x, sun.y, haloR * 1.08);
-    halo.addColorStop(0, 'rgba(255,214,165,0)'); halo.addColorStop(.62, 'rgba(255,204,146,.08)'); halo.addColorStop(1, 'rgba(255,190,130,0)');
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(sun.x, sun.y, haloR * 1.1, 0, TAU); ctx.fill();
-  }
-  // 太阳本体
-  const sr = Math.max(11, H * .032);
-  const sg = ctx.createRadialGradient(sun.x - sr * .25, sun.y - sr * .25, sr * .1, sun.x, sun.y, sr * 1.1);
-  sg.addColorStop(0, '#fffef6'); sg.addColorStop(.55, '#fff1ce'); sg.addColorStop(.9, '#ffd08f'); sg.addColorStop(1, '#ffbe78');
-  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sun.x, sun.y, sr * 1.08, 0, TAU); ctx.fill();
-  // 丁达尔光束（低透明度，避免卡通感）
-  if (quality.level === 'high' && state.mode !== 'paused') {
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 6; i++) {
-      const a0 = (i - 2.5) * .19 + Math.sin(t * .11 + i) * .012, len = H * (.6 + i * .06);
-      const x1 = sun.x + Math.cos(a0 - .035) * len, y1 = sun.y + Math.sin(a0 - .035) * len;
-      const x2 = sun.x + Math.cos(a0 + .035) * len, y2 = sun.y + Math.sin(a0 + .035) * len;
-      const rg = ctx.createLinearGradient(sun.x, sun.y, sun.x + Math.cos(a0) * len, sun.y + Math.sin(a0) * len);
-      rg.addColorStop(0, 'rgba(255,206,150,.085)'); rg.addColorStop(.55, 'rgba(255,170,110,.035)'); rg.addColorStop(1, 'rgba(255,150,90,0)');
-      ctx.fillStyle = rg; ctx.beginPath(); ctx.moveTo(sun.x, sun.y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-  }
-  // 横向光带与飞鸟
-  const streak = ctx.createLinearGradient(0, 0, W, 0);
-  streak.addColorStop(0, 'rgba(255,160,90,0)'); streak.addColorStop(clamp(sun.x / W, .08, .8), 'rgba(255,198,130,.32)'); streak.addColorStop(1, 'rgba(255,120,70,0)');
-  ctx.fillStyle = streak; ctx.fillRect(0, hy - H * .052, W, 1.5);
-  ctx.strokeStyle = 'rgba(20,30,34,.5)'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
-  for (let i = 0; i < 4; i++) {
-    const bx = sun.x + W * .1 + i * 21 + Math.sin(t * .25 + i) * 3, by = sun.y - H * .085 - i * 7 + Math.sin(t * .7 + i * 2) * 2;
-    ctx.beginPath(); ctx.moveTo(bx - 6, by + 1); ctx.quadraticCurveTo(bx - 2, by - 4, bx, by); ctx.quadraticCurveTo(bx + 2, by - 4, bx + 6, by + 1); ctx.stroke();
   }
 }
-
 function drawMountains() {
   const hy = view.horizon + 2;
-  const sun = sunPos();
-  const skyImg = IMG[portrait ? 'sky_portrait' : 'sky_wide'];
-  const skyReady = skyImg.complete && skyImg.naturalWidth;
-  if (!skyReady) {
-    for (const L of mountainLayers) {
-      const topY = hy - H * L.amp * 1.02;
-      const grad = ctx.createLinearGradient(0, topY, 0, hy + 6);
-      grad.addColorStop(0, L.colTop); grad.addColorStop(.62, L.colBot); grad.addColorStop(1, L.colBot);
-      const off = -view.camX * (.5 + L.layer * .32);
-      const x0 = -90, x1 = W + 90 + off;
-      ctx.save(); ctx.globalAlpha = L.alpha;
-      ctx.beginPath(); ctx.moveTo(x0, hy + 10);
-      const n = L.pts.length - 1;
-      for (let i = 0; i <= n; i++) {
-        const x = x0 + (i / n) * (x1 - x0);
-        const y = hy - H * L.amp * (L.yBase + L.pts[i]);
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(x1, hy + 10); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
-      if (L.rim > .06) {
-        ctx.globalAlpha = Math.min(1, L.alpha + .05);
-        const rimG = ctx.createLinearGradient(x0, 0, x1, 0);
-        rimG.addColorStop(0, 'rgba(255,205,155,0)'); rimG.addColorStop(clamp((sun.x - x0) / (x1 - x0), .12, .8), `rgba(255,210,160,${L.rim})`); rimG.addColorStop(1, 'rgba(255,205,155,0)');
-        ctx.strokeStyle = rimG; ctx.lineWidth = 1.3 + (4 - L.layer) * .35; ctx.beginPath();
-        for (let i = 0; i <= n; i++) { const x = x0 + (i / n) * (x1 - x0), y = hy - H * L.amp * (L.yBase + L.pts[i]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-        ctx.stroke();
-      }
-      ctx.restore();
+  const day = clamp(state.dayMix || 0, 0, 1), dusk = clamp(state.duskMix || 0, 0, 1), night = clamp(state.nightMix || 0, 0, 1);
+  // 写实远山层次：白天青蓝薄雾山脊，黄昏暖灰剪影，夜晚深蓝暗脊；随相位平滑变色
+  const dayTop = ['#8fb3c9', '#7ea2b9', '#678a9f', '#56778c'], dayBot = ['#c8dce6', '#b4cedb', '#93b4c4', '#7595a7'];
+  const duskTop = ['#b98f8d', '#917885', '#637377', '#39595c'], duskBot = ['#807085', '#545b6b', '#344d59', '#223e44'];
+  const nightTop = ['#0c1930', '#0a1529', '#081122', '#060e1c'], nightBot = ['#14233d', '#101d34', '#0d182b', '#0a1424'];
+  for (let li = 0; li < mountainLayers.length; li++) {
+    const L = mountainLayers[li], idx = Math.min(li, 3);
+    const cT = mix3(dayTop[idx], duskTop[idx], nightTop[idx]), cB = mix3(dayBot[idx], duskBot[idx], nightBot[idx]);
+    const topY = hy - H * L.amp * 1.02;
+    const grad = ctx.createLinearGradient(0, topY, 0, hy + 6);
+    grad.addColorStop(0, cT); grad.addColorStop(.62, cB); grad.addColorStop(1, cB);
+    const off = -view.camX * (.5 + L.layer * .32);
+    const x0 = -90, x1 = W + 90 + off;
+    ctx.save(); ctx.globalAlpha = L.alpha * (night > .7 ? .78 : .86);
+    ctx.beginPath(); ctx.moveTo(x0, hy + 10);
+    const n = L.pts.length - 1;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (i / n) * (x1 - x0);
+      const y = hy - H * L.amp * (L.yBase + L.pts[i]);
+      ctx.lineTo(x, y);
     }
+    ctx.lineTo(x1, hy + 10); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+    // 山脊受光边：白天偏白金、黄昏暖橙、夜晚冷蓝
+    const rimCol = mix3('#ffffff', '#ffd2a0', '#7f9bd0');
+    const sun = sunPos();
+    const rimG = ctx.createLinearGradient(x0, 0, x1, 0);
+    rimG.addColorStop(0, 'rgba(255,255,255,0)'); rimG.addColorStop(clamp((sun.x - x0) / (x1 - x0), .12, .8), rimCol.replace('rgb(', 'rgba(').replace(')', `,${L.rim * (.55 + .45 * day)})`)); rimG.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = rimG; ctx.lineWidth = 1.2 + (4 - L.layer) * .32; ctx.beginPath();
+    for (let i = 0; i <= n; i++) { const x = x0 + (i / n) * (x1 - x0), y = hy - H * L.amp * (L.yBase + L.pts[i]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+    ctx.restore();
   }
-  // 地平线薄雾：收窄、减淡，只做天地衔接
-  const haze = ctx.createLinearGradient(0, hy - H * .06, 0, hy + H * .08);
-  haze.addColorStop(0, 'rgba(255,176,112,0)'); haze.addColorStop(.5, 'rgba(255,176,116,.16)'); haze.addColorStop(1, 'rgba(20,31,30,0)');
-  ctx.fillStyle = haze; ctx.fillRect(0, hy - H * .06, W, H * .14);
+  // 地平线薄雾：白天气清透，黄昏/夜晚稍重，只在天地交界
+  const fogC = mix3('#e8f4ff', '#ffb074', '#1c2c4a');
+  const haze = ctx.createLinearGradient(0, hy - H * .06, 0, hy + H * .09);
+  haze.addColorStop(0, fogC.replace('rgb(', 'rgba(').replace(')', ',0)'));
+  haze.addColorStop(.5, fogC.replace('rgb(', 'rgba(').replace(')', ',' + (0.10 + (state.env.fog || 0) * .55).toFixed(3) + ')'));
+  haze.addColorStop(1, fogC.replace('rgb(', 'rgba(').replace(')', ',0)'));
+  ctx.fillStyle = haze; ctx.fillRect(0, hy - H * .06, W, H * .15);
 }
-
 /* ============================================================
    渲染：地面 / 公路
 ============================================================ */
@@ -2393,7 +2505,7 @@ function drawGroundAndRoad(now) {
   // 路缘砂石带
   for (const sx of [-ROAD_HALF - .75, ROAD_HALF + .75]) fillQuad(quadWorld(sx - .35, sx + .35, near, 500), 'rgba(120,108,88,.22)');
   // 主沥青：落日逆光下的暖灰渐变
-  const inner = 8.15;
+  const inner = ROAD_HALF; // 沥青边缘严格贴合护栏线
   const asphalt = ctx.createLinearGradient(0, hy, 0, H);
   asphalt.addColorStop(0, '#b99b7d'); asphalt.addColorStop(.035, '#817366'); asphalt.addColorStop(.12, '#544e49'); asphalt.addColorStop(.34, '#36383a'); asphalt.addColorStop(.7, '#212528'); asphalt.addColorStop(1, '#111517');
   fillQuad(quadWorld(-inner, inner, near, 880), asphalt);
@@ -2507,7 +2619,7 @@ function drawBarrierAndRail(rd) {
   const near = view.near, far = 880;
   const vrGrad = (stops) => { const gr = ctx.createLinearGradient(0, H, 0, view.horizon); for (const [p, c] of stops) gr.addColorStop(p, c); return gr; };
   /* ---------- 左侧混凝土隔离墩（新泽西护栏） ---------- */
-  const bx = -11.15;
+  const bx = -RAIL_X; // 与碰撞边界同一世界坐标（左侧混凝土墩）
   // 主体侧面
   fillQuad(vBand(bx + .12, near, far, .92, 0), vrGrad([[0, '#4a443d'], [.25, '#8a7d6d'], [.55, '#705f51'], [.82, 'rgba(150,120,98,.62)'], [1, 'rgba(196,150,118,.18)']]));
   // 底部泥渍与积水暗带
@@ -2541,7 +2653,7 @@ function drawBarrierAndRail(rd) {
     ctx.fillStyle = `rgba(255,240,210,${.8 * fade})`; ctx.fillRect(p[0] - w * .13, p[1] - h / 2, w * .26, h);
   }
   /* ---------- 右侧镀锌 W 型波形护栏 ---------- */
-  const rx = 10.58;
+  const rx = RAIL_X; // 与碰撞边界同一世界坐标（右侧波形护栏）
   // 立柱（先画，压在波形梁后面）：C 型钢立柱 + 底脚阴影
   const postPhase = ((rd % 4) + 4) % 4;
   for (let d = 4 - postPhase; d < 190; d += 4) {
@@ -2590,12 +2702,24 @@ function drawBarrierAndRail(rd) {
 /* ============================================================
    沿路风景分区：城市高架 → 滨海大道 → 穿山隧道 → 郊野高速
 ============================================================ */
+/* 固定顺序：晴空白天 → 黄昏 → 穿山隧道 → 夜晚；默认开局永远是第 1 段白天晴朗高速 */
 const ZONE_DEFS = [
-  { a: 0, b: 560, n: 'city', label: '城市高架', en: 'CITY SKYLINE' },
-  { a: 560, b: 1020, n: 'beach', label: '滨海大道', en: 'COASTAL HIGHWAY' },
+  { a: 0, b: 560, n: 'city', label: '晴空高速', en: 'CLEAR DAY HIGHWAY' },
+  { a: 560, b: 1020, n: 'beach', label: '黄昏滨海', en: 'DUSK COAST' },
   { a: 1020, b: 1420, n: 'mountain', label: '穿山隧道', en: 'MOUNTAIN TUNNEL' },
-  { a: 1420, b: 2100, n: 'country', label: '郊野高速', en: 'OPEN COUNTRY' },
+  { a: 1420, b: 2100, n: 'country', label: '星夜郊野', en: 'NIGHT COUNTRY' },
 ];
+const PHASE_PRESETS = {
+  city: { day: 1, dusk: 0, night: 0 }, beach: { day: 0, dusk: 1, night: 0 },
+  mountain: { day: 0, dusk: .62, night: .38 }, country: { day: 0, dusk: 0, night: 1 },
+};
+const ENV_PRESETS = {
+  city:     { tint: [170, 214, 255, .05], fog: .06, bright: 1.13, cloud: 1.02, warm: 0.25 },
+  beach:    { tint: [255, 140, 80, .15],  fog: .10, bright: 0.98, cloud: 0.94, warm: 0.95 },
+  mountain: { tint: [76, 108, 96, .14],  fog: .20, bright: 0.80, cloud: 1.10, warm: 0.30 },
+  country:  { tint: [22, 34, 72, .30],    fog: .12, bright: 0.62, cloud: 0.55, warm: 0.08 },
+};
+const ENV_DEFAULT = { tint: [170, 214, 255, .05], fog: .06, bright: 1.13, cloud: 1.02, warm: 0.25 };
 const TUN_A = 1130, TUN_B = 1365;
 function zoneAt(s) {
   const q = ((s % LOOP) + LOOP) % LOOP;
@@ -2848,24 +2972,38 @@ function g_arch(g, cx0, base, hw, h, col) {
 
 function drawTunnelInterior(rd, now) {
   const q = ((rd % LOOP) + LOOP) % LOOP;
-  if (q < TUN_A || q > TUN_B) return;
+  const mix = clamp(state.tunnelMix || 0, 0, 1);
+  if (q < TUN_A || q > TUN_B + 85 || mix <= .012) return;
   const prog = q - TUN_A, left = TUN_B - q;
-  const fade = clamp(Math.min(prog, left) / 16, 0, 1);
-  if (fade <= .01) return;
+  // 洞口入洞由 tunnelMix 2–4 秒缓入，出洞也随 tunnelMix 衰减后才消失，绝不硬切
+  // 洞壁几何快速淡入淡出（约 35–60m），光照/环境仍由 tunnelMix 在 2–4 秒内平滑过渡，避免洞内仍透出室外树木
+  const fade = clamp((q - TUN_A + 12) / 32, 0, 1) * clamp((TUN_B + 90 - q) / 60, 0, 1) * Math.min(1, mix * 4 + .22);
+  if (fade <= .012) return;
   const hy = view.horizon, vx = view.cx, t = now / 1000;
   // 隧道深处黑暗
   const deep = ctx.createRadialGradient(vx, hy + H * .045, 1, vx, hy + H * .045, Math.max(W, H) * .42);
-  deep.addColorStop(0, `rgba(2,4,5,${.98 * fade})`); deep.addColorStop(.22, `rgba(2,4,5,${.82 * fade})`); deep.addColorStop(.55, `rgba(2,4,5,${.32 * fade})`); deep.addColorStop(1, 'rgba(2,4,5,0)');
+  deep.addColorStop(0, `rgba(6,10,15,${.74 * fade})`); deep.addColorStop(.22, `rgba(5,9,13,${.56 * fade})`); deep.addColorStop(.55, `rgba(4,8,10,${.22 * fade})`); deep.addColorStop(1, 'rgba(3,6,8,0)');
   ctx.fillStyle = deep; ctx.fillRect(0, 0, W, hy + H * .25);
   // 侧壁与拱顶：挖出中央路面开口
   ctx.save();
+  // 整幅洞壁（拱顶+侧墙）只挖出中央道路视窗：树/天空不会从洞内漏出，洞内像真实封闭隧道
   ctx.beginPath(); ctx.rect(0, 0, W, H);
-  ctx.moveTo(vx - W * .64, H + 20);
-  ctx.quadraticCurveTo(vx - W * .30, hy + H * .10, vx - W * .13, hy + H * .008);
-  ctx.quadraticCurveTo(vx, hy - H * .004, vx + W * .13, hy + H * .008);
-  ctx.quadraticCurveTo(vx + W * .30, hy + H * .10, vx + W * .64, H + 20);
+  ctx.moveTo(vx - W * .335, H + 30);
+  ctx.lineTo(vx - W * .060, hy + H * .125);
+  ctx.quadraticCurveTo(vx - W * .030, hy + H * .072, vx, hy + H * .060);
+  ctx.quadraticCurveTo(vx + W * .030, hy + H * .072, vx + W * .060, hy + H * .125);
+  ctx.lineTo(vx + W * .335, H + 30);
   ctx.closePath();
-  ctx.fillStyle = `rgba(4,7,9,${.94 * fade})`; ctx.fill('evenodd');
+  const wallG = ctx.createLinearGradient(0, hy - H * .1, 0, H);
+  wallG.addColorStop(0, `rgba(12,13,15,${.93 * fade})`); wallG.addColorStop(.28, `rgba(26,24,22,${.92 * fade})`); wallG.addColorStop(.68, `rgba(19,19,19,${.90 * fade})`); wallG.addColorStop(1, `rgba(8,9,10,${.92 * fade})`);
+  ctx.fillStyle = wallG; ctx.fill('evenodd');
+  // 侧墙下部混凝土护墙（深灰带反光），给洞壁真实质感
+  ctx.strokeStyle = `rgba(120,104,86,${.22 * fade})`; ctx.lineWidth = 2;
+  for (const sd of [-1, 1]) {
+    const a = roadProjectLine(sd * 10.4, 2.2, .12), b = roadProjectLine(sd * 10.4, 40, .12), c = roadProjectLine(sd * 8.9, 40, .12), d2 = roadProjectLine(sd * 9.1, 2.2, .12);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d2[0], d2[1]); ctx.closePath();
+    ctx.fillStyle = `rgba(44,40,36,${.55 * fade})`; ctx.fill();
+  }
   ctx.restore();
   // 拱形肋环（透视排列，随里程流动）
   const phase = ((rd % 7) + 7) % 7;
@@ -2893,22 +3031,28 @@ function drawTunnelInterior(rd, now) {
     if (d < 2.5) continue;
     const a = clamp(1 - d / 120, .05, 1) * fade;
     const p = roadProjectLine(0, d, 6.35);
-    const r = Math.max(2, 1.5 * view.focal / d);
-    const gl = ctx.createRadialGradient(p[0], p[1], 1, p[0], p[1], r * 3.4);
-    gl.addColorStop(0, `rgba(255,225,180,${.85 * a})`); gl.addColorStop(.3, `rgba(255,190,120,${.34 * a})`); gl.addColorStop(1, 'rgba(255,160,80,0)');
-    ctx.fillStyle = gl; ctx.beginPath(); ctx.ellipse(p[0], p[1], r * 3.4, r * 1.4, 0, 0, TAU); ctx.fill();
+    const r = Math.max(1.6, 1.15 * view.focal / d);
+    const gl = ctx.createRadialGradient(p[0], p[1], 1, p[0], p[1], r * 2.25);
+    gl.addColorStop(0, `rgba(255,232,196,${.86 * a})`); gl.addColorStop(.28, `rgba(255,196,130,${.28 * a})`); gl.addColorStop(1, 'rgba(255,160,80,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.ellipse(p[0], p[1], r * 2.25, r * 1.05, 0, 0, TAU); ctx.fill();
     // 侧壁灯
     for (const side of [-1, 1]) {
       const sp = roadProjectLine(side * 9.2, d, 4.4);
       const rr2 = Math.max(2, 1.0 * view.focal / d);
-      const sg = ctx.createRadialGradient(sp[0], sp[1], 1, sp[0], sp[1], rr2 * 3);
-      sg.addColorStop(0, `rgba(255,196,110,${.7 * a})`); sg.addColorStop(1, 'rgba(255,160,70,0)');
-      ctx.fillStyle = sg; ctx.beginPath(); ctx.ellipse(sp[0], sp[1], rr2 * 3, rr2 * 1.6, 0, 0, TAU); ctx.fill();
+      const sg = ctx.createRadialGradient(sp[0], sp[1], 1, sp[0], sp[1], rr2 * 2.4);
+      sg.addColorStop(0, `rgba(255,206,132,${.74 * a})`); sg.addColorStop(.35, `rgba(255,172,86,${.26 * a})`); sg.addColorStop(1, 'rgba(255,160,70,0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.ellipse(sp[0], sp[1], rr2 * 2.4, rr2 * 2.1, 0, 0, TAU); ctx.fill();
+      // 侧壁地面暖光池（让洞内车道可辨识）
+      const gp = roadProjectLine(side * 7.6, d, 0.02);
+      const pr = Math.max(8, view.focal / d * 3.2);
+      const pg = ctx.createRadialGradient(gp[0], gp[1], 1, gp[0], gp[1], pr);
+      pg.addColorStop(0, `rgba(255,190,112,${.20 * a})`); pg.addColorStop(1, 'rgba(255,170,90,0)');
+      ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(gp[0], gp[1], pr, pr * .34, 0, 0, TAU); ctx.fill();
     }
   }
   // 入口/出口的亮光过渡（出洞时前方白光）
-  const exitK = clamp(1 - left / 24, 0, 1);
-  if (exitK > 0) {
+  const exitK = clamp((1 - left / 26) * mix, 0, 1);
+  if (exitK > 0 && left > -6) {
     const eg = ctx.createRadialGradient(vx, hy + H * .05, 1, vx, hy + H * .05, Math.max(W, H) * .34);
     eg.addColorStop(0, `rgba(255,224,178,${.45 * exitK})`); eg.addColorStop(1, 'rgba(255,200,140,0)');
     ctx.fillStyle = eg; ctx.fillRect(0, 0, W, H);
@@ -2968,7 +3112,7 @@ function drawRoadside(now) {
 function drawRoadsideItem(it) {
   if (it.type === 'tree') drawTree(it.o, it.d);
   else if (it.type === 'light') drawLight(it.o, it.d);
-  else if (it.type === 'gantry') drawGantry(it.o, it.d);
+  else if (it.type === 'gantry') return; // 龙门架会遮挡上方时速 HUD，改由两侧广告牌/隧道门拱承担路标
   else if (it.type === 'billboard') drawBillboard(it.o, it.d);
 }
 function drawTree(o, d) {
@@ -3386,7 +3530,7 @@ function draw3DCar(car, d, srcImg, srcW, srcH, cropH, meta, alpha) {
     // 车牌
     const pw = bodyW * .17 * sx, ph = Math.max(2, Hw * .062 * sx), pxc = rx, pyc = RY(bot + Hw * .14);
     rrPath(ctx, pxc - pw / 2, pyc - ph / 2, pw, ph, Math.max(1, ph * .13)); ctx.fillStyle = '#d6d9d4'; ctx.fill();
-    if (hiDetail) { ctx.fillStyle = '#2b3034'; ctx.font = `700 ${Math.max(4, ph * .55)}px Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('G∞·88', pxc, pyc + .5); }
+    if (hiDetail) { ctx.fillStyle = '#2b3034'; ctx.font = `700 ${Math.max(4, ph * .55)}px Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('G500·88', pxc, pyc + .5); }
     // 排气管与反光片
     if (detail) {
       for (const side of [-1, 1]) {
@@ -3427,7 +3571,7 @@ function draw3DCar(car, d, srcImg, srcW, srcH, cropH, meta, alpha) {
     // 车牌
     const pw = bodyW * .16 * sx, ph = Math.max(2, Hw * .055 * sx), pxc = rx, pyc = RY(bot + Hw * .12);
     rrPath(ctx, pxc - pw / 2, pyc - ph / 2, pw, ph, Math.max(1, ph * .12)); ctx.fillStyle = '#d6d9d4'; ctx.fill();
-    if (hiDetail) { ctx.fillStyle = '#2b3034'; ctx.font = `700 ${Math.max(4, ph * .55)}px Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('G∞·88', pxc, pyc + .5); }
+    if (hiDetail) { ctx.fillStyle = '#2b3034'; ctx.font = `700 ${Math.max(4, ph * .55)}px Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('G500·88', pxc, pyc + .5); }
   }
   ctx.restore();
 }
@@ -3440,7 +3584,7 @@ function drawFlatbed3D(car, d, alpha) {
   const rear = d - L / 2;
   if (rear > 720) return;
   const NEAR = 0.34;
-  const Pr = (xw, z, yw) => { const D = Math.max(rear + z, NEAR); return [view.cx + (xw - camX) * f / D, hy + (CAM_H - yw) * f / D, D]; };
+  const Pr = (xw, z, yw) => { const D = Math.max(rear + z, NEAR); return [view.cx + (car.x + xw - camX) * f / D, hy + (CAM_H - yw) * f / D, D]; }; // xw 为相对平板车中心的坐标
   const poly = (pts, fill, stroke) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.1; ctx.stroke(); } };
   const detail = quality.level !== 'low';
   ctx.save(); ctx.globalAlpha = alpha;
@@ -3489,7 +3633,7 @@ function drawFlatbed3D(car, d, alpha) {
   }
   // 侧面纵梁 + 后三轴轮
   const camSide = camX < car.x ? -1 : 1;
-  const sideX = car.x + camSide * hw * .94;
+  const sideX = camSide * hw * .94;
   if (rear + .5 > NEAR) {
     poly([Pr(sideX, 0, .4), Pr(sideX, zEnd, .4), Pr(sideX, zEnd, deckY - .04), Pr(sideX, 0, deckY - .04)], '#33383c');
     if (detail) {
@@ -3551,12 +3695,53 @@ function drawFlatbed3D(car, d, alpha) {
     }
     const lip = .12 * f / Math.max(rear + zTail, NEAR);
     poly([pTL, pTR, [pTR[0], pTR[1] + lip], [pTL[0], pTL[1] + lip]], '#22272b');
-    for (let k = 0; k < 2; k++) {
-      const zc = zTail + .55 + k * .52, yc = .06 + (deckY - .06) * ((zc - zTail) / (0 - zTail));
-      const a = Pr(-xr * .36, zc, yc), b = Pr(0, zc + .22, yc), c = Pr(xr * .36, zc, yc);
-      ctx.strokeStyle = 'rgba(214,255,63,.88)'; ctx.lineWidth = Math.max(2, 240 / Math.max(rear + zc, 1) * .034);
+    // 黄黑警示斜纹坡道侧梁 + 高亮绿色引导箭头，远处也能一眼认出“可冲上去”
+    if (detail) {
+      ctx.save();
+      const cxr = (pTL[0] + pTR[0]) / 2;
+      for (const sx of [-1, 1]) {
+        const a = Pr(sx * xr, zTail, .06), b = Pr(sx * xr, 0, deckY);
+        ctx.strokeStyle = '#12161a'; ctx.lineWidth = Math.max(5, 360 / Math.max(rear, 1) * .055); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        const n = 7;
+        for (let i = 0; i < n; i++) {
+          const t0 = i / n, t1 = (i + .55) / n;
+          const ax = a[0] + (b[0] - a[0]) * t0, ay = a[1] + (b[1] - a[1]) * t0, bx2 = a[0] + (b[0] - a[0]) * t1, by2 = a[1] + (b[1] - a[1]) * t1;
+          ctx.strokeStyle = i % 2 ? '#ffd84a' : '#d6ff3f'; ctx.lineWidth = Math.max(4, 340 / Math.max(rear, 1) * .05); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx2, by2); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    const arrowN = detail ? 4 : 2;
+    for (let k = 0; k < arrowN; k++) {
+      const tt = .20 + k * .19, zc = zTail + (0 - zTail) * tt, yc = .06 + (deckY - .06) * tt;
+      const a = Pr(-xr * .36, zc, yc), b = Pr(0, zc - .24, yc), c = Pr(xr * .36, zc, yc);
+      ctx.strokeStyle = 'rgba(18,26,8,.62)'; ctx.lineWidth = Math.max(4.5, 300 / Math.max(rear + zc, 1) * .062); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+      ctx.strokeStyle = '#d6ff3f'; ctx.lineWidth = Math.max(2.2, 300 / Math.max(rear + zc, 1) * .044);
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
     }
+    // 坡道边缘发光线框，强化“这里是跳台”的视觉引导
+    ctx.save(); ctx.strokeStyle = `rgba(214,255,63,${clamp(.9 - rear / 260, .25, .9)})`; ctx.lineWidth = 2.2; ctx.shadowColor = '#d6ff3f'; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(pTL[0], pTL[1]); ctx.lineTo(pTR[0], pTR[1]); ctx.stroke(); ctx.restore();
+  }
+  // 悬浮引导牌（车顶上方，正对镜头）：▲ 飞跃坡道 · 对准冲上去
+  if (d < 230 && alpha > .2 && !state.air) {
+    const a2 = clamp((230 - d) / 55, 0, 1) * alpha;
+    const bp = Pr(0, -2.9, 4.32);
+    const pw = clamp(f * 0.10, 54, 168), ph = pw * .30;
+    const safeTop = portrait ? 246 : (H < 560 ? 94 : 156), yCeil = H * .56;
+    const x = clamp(bp[0] - pw / 2, 8, W - pw - 8), y = clamp(bp[1] - ph, safeTop, yCeil);
+    ctx.save(); ctx.globalAlpha = a2;
+    const gg = ctx.createLinearGradient(0, y, 0, y + ph); gg.addColorStop(0, '#d6ff3f'); gg.addColorStop(1, '#8fce1c');
+    ctx.fillStyle = 'rgba(4,9,8,.62)'; ctx.beginPath(); ctx.roundRect(x - 3, y - 3, pw + 6, ph + 6, 9); ctx.fill();
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.roundRect(x, y, pw, ph, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#071006'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `900 ${Math.max(10, ph * .42)}px system-ui,sans-serif`; ctx.fillText('▲ 飞跃坡道', x + pw / 2, y + ph * .40);
+    ctx.font = `800 ${Math.max(7, ph * .22)}px system-ui,sans-serif`; ctx.fillStyle = 'rgba(7,16,6,.74)'; ctx.fillText('对准冲上去 · JUMP RAMP', x + pw / 2, y + ph * .75);
+    // 向下指的小三角
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.moveTo(bp[0] - 9, y + ph); ctx.lineTo(bp[0] + 9, y + ph); ctx.lineTo(bp[0], y + ph + 12); ctx.closePath(); ctx.fill();
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -3823,7 +4008,7 @@ function drawCockpitProcedural(now) {
   cap.addColorStop(0, '#d9e0e6'); cap.addColorStop(.32, '#687481'); cap.addColorStop(.8, '#222a34'); cap.addColorStop(1, '#080d14');
   g.fillStyle = cap; g.beginPath(); g.arc(0, 66, 45, 0, TAU); g.fill();
   g.strokeStyle = 'rgba(255,255,255,.36)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 66, 34, 0, TAU); g.stroke();
-  g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '900 20px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('G∞', 0, 67);
+  g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '900 20px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('G500', 0, 67);
   // 两侧进气口
   g.fillStyle = '#050a12'; g.beginPath(); g.moveTo(-292, 96); g.lineTo(-196, 58); g.lineTo(-175, 86); g.lineTo(-282, 138); g.closePath(); g.fill();
   g.beginPath(); g.moveTo(292, 96); g.lineTo(196, 58); g.lineTo(175, 86); g.lineTo(282, 138); g.closePath(); g.fill();
@@ -3960,7 +4145,7 @@ function drawCockpitProcedural(now) {
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillStyle = '#d9ff45'; g.font = 'italic 900 42px "Arial Narrow",Arial,sans-serif';
   g.fillText(spTxt.length > 4 ? spTxt.slice(0, 5) : spTxt, 0, -30);
-  g.fillStyle = 'rgba(218,255,213,.58)'; g.font = '700 9px Arial'; g.fillText('KM/H  ·  NO LIMIT', 0, -6);
+  g.fillStyle = 'rgba(218,255,213,.58)'; g.font = '700 9px Arial'; g.fillText('KM/H  ·  MAX 500', 0, -6);
   // 转速条
   const rpm = clamp((state.mode === 'menu' ? .2 : state.speed) / 420, .08, 1);
   const bars = 14;
@@ -3990,61 +4175,132 @@ function drawCockpitProcedural(now) {
    第三人称：完整摩托车 + 骑手；碰撞时人车分离飞出
 ============================================================ */
 function drawRiderFigure(g, t, flying, dir) {
-  // 局部坐标：原点在座位/髋部，向上为负 y
-  const skin = '#c98d6b', suit = '#171b1f', suitHi = '#2b3138', lime = '#d6ff3f';
-  const limb = (x1, y1, x2, y2, x3, y3, w, col) => {
-    g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+  // 局部坐标：原点在座位/髋部，向上为负 y；写实黑碳纤皮衣骑手（体积渐变、护甲、缝线、金属高光）
+  const lime = '#d6ff3f', leather = '#14191e', leatherHi = '#2c343d', seam = 'rgba(204,220,234,.30)';
+  const sp = clamp((state.speed || 0) / 500, 0, 1), steer = clamp(state.steer || 0, -1, 1);
+  const limb = (x1, y1, x2, y2, x3, y3, w, col, c1, c2) => {
+    // 外层暗描边 → 皮革主色 → 受光侧高光，形成圆柱体积
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(3,5,7,.78)'; g.lineWidth = w + 5; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+    g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+    g.strokeStyle = leatherHi; g.lineWidth = w * .42; g.beginPath(); g.moveTo(x1 - w * .17, y1 - w * .16); g.lineTo(x2 - w * .17, y2 - w * .16); g.lineTo(x3 - w * .17, y3 - w * .16); g.stroke();
+    g.strokeStyle = 'rgba(185,208,225,.22)'; g.lineWidth = Math.max(1.2, w * .13); g.beginPath(); g.moveTo(x1 - w * .22, y1 - w * .22); g.lineTo(x2 - w * .22, y2 - w * .22); g.lineTo(x3 - w * .22, y3 - w * .22); g.stroke();
+    // 肘/膝护甲：碳纤硬壳 + 荧光绿细线
+    if (c1 && c2) {
+      const ag = g.createRadialGradient(x2 - w * .18, y2 - w * .2, 1, x2, y2, w * .62);
+      ag.addColorStop(0, '#5d6b74'); ag.addColorStop(.45, '#252c32'); ag.addColorStop(1, '#07090b');
+      g.fillStyle = ag; g.beginPath(); g.ellipse(x2, y2, w * .52, w * .46, 0, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(214,255,63,.55)'; g.lineWidth = 1.7; g.beginPath(); g.arc(x2, y2, w * .40, -.9, .9); g.stroke();
+      g.strokeStyle = seam; g.lineWidth = 1.3; g.beginPath(); g.arc(x2, y2, w * .7, .2, 1.6); g.stroke();
+    }
+  };
+  const boot = (fx, fy, ang) => {
+    g.save(); g.translate(fx, fy); g.rotate(ang);
+    g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.ellipse(2, 8, 17, 9, 0, 0, TAU); g.fill();
+    const bg = g.createLinearGradient(-14, -16, 14, 14); bg.addColorStop(0, '#31383f'); bg.addColorStop(.5, '#111518'); bg.addColorStop(1, '#050607');
+    g.fillStyle = bg; rr(g, -14, -17, 28, 34, 9); g.fill();
+    g.strokeStyle = 'rgba(214,255,63,.75)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-11, 5); g.lineTo(11, 5); g.stroke();
+    g.strokeStyle = 'rgba(215,230,245,.35)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(-11, -12); g.quadraticCurveTo(0, -17, 11, -12); g.stroke();
+    g.fillStyle = '#060809'; rr(g, -14, 12, 28, 8, 3); g.fill();
+    g.restore();
+  };
+  const glove = (gx, gy) => {
+    const gg = g.createRadialGradient(gx - 5, gy - 5, 1, gx, gy, 16); gg.addColorStop(0, '#3a444d'); gg.addColorStop(.55, '#12171c'); gg.addColorStop(1, '#040506');
+    g.fillStyle = gg; g.beginPath(); g.arc(gx, gy, 14, 0, TAU); g.fill();
+    g.fillStyle = '#0a0d10'; g.beginPath(); g.arc(gx - 5, gy + 5, 4.2, 0, TAU); g.fill(); g.beginPath(); g.arc(gx + 5, gy + 5, 4.2, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(214,255,63,.72)'; g.lineWidth = 1.8; g.beginPath(); g.arc(gx, gy, 10.5, -2.5, -.6); g.stroke();
   };
   g.save();
+  // 身体随车速前倾、随呼吸/车身起伏（速度越快越贴油箱）
+  const breath = flying ? 0 : Math.sin(t * 6.8) * 1.0 + Math.sin(t * (13 + sp * 20)) * (.35 + sp * 1.0);
+  g.translate(0, breath * .55 - (state.susp || 0) * .10);
+  if (!flying) g.rotate(steer * .05 + (state.railTilt || 0) * .07);
+  g.scale(1 - sp * .012, 1 + sp * .018);
   if (flying) {
     const fl = Math.sin(t * 19) * .25, fl2 = Math.cos(t * 16) * .22;
-    // 张开的手臂
-    limb(-40, -82, -86 - fl * 30, -108 + fl2 * 26, -128 - fl * 42, -96 + fl2 * 44, 25, suit);
-    limb(40, -82, 88 + fl2 * 30, -112 - fl * 30, 132 + fl2 * 40, -92 - fl * 40, 25, suit);
-    // 张开的腿
-    limb(-20, -4, -52 - fl2 * 24, 46 + fl * 18, -88 - fl2 * 36, 84 + fl * 26, 29, suit);
-    limb(20, -4, 54 + fl * 24, 44 - fl2 * 18, 92 + fl * 34, 80 - fl2 * 24, 29, suit);
-    // 手套与靴子
-    g.fillStyle = '#101316';
-    for (const [hx, hy] of [[-128 - fl * 42, -96 + fl2 * 44], [132 + fl2 * 40, -92 - fl * 40]]) { g.beginPath(); g.arc(hx, hy, 13, 0, TAU); g.fill(); }
-    for (const [fx, fy] of [[-88 - fl2 * 36, 84 + fl * 26], [92 + fl * 34, 80 - fl2 * 24]]) { g.save(); g.translate(fx, fy); g.rotate(.4 * dir); g.fillStyle = '#0c0f11'; rr(g, -13, -16, 26, 38, 10); g.fill(); g.restore(); }
+    limb(-40, -82, -86 - fl * 30, -108 + fl2 * 26, -128 - fl * 42, -96 + fl2 * 44, 25, leather, 1, 1);
+    limb(40, -82, 88 + fl2 * 30, -112 - fl * 30, 132 + fl2 * 40, -92 - fl * 40, 25, leather, 1, 1);
+    limb(-20, -4, -52 - fl2 * 24, 46 + fl * 18, -88 - fl2 * 36, 84 + fl * 26, 29, leather, 1, 1);
+    limb(20, -4, 54 + fl * 24, 44 - fl2 * 18, 92 + fl * 34, 80 - fl2 * 24, 29, leather, 1, 1);
+    glove(-128 - fl * 42, -96 + fl2 * 44); glove(132 + fl2 * 40, -92 - fl * 40);
+    boot(-88 - fl2 * 36, 84 + fl * 26, .4 * dir); boot(92 + fl * 34, 80 - fl2 * 24, -.3 * dir);
   } else {
-    // 坐姿：双腿夹油箱、双脚踩脚踏
-    limb(-24, -2, -48, 40, -44, 84, 30, '#15191d');
-    limb(24, -2, 48, 40, 44, 84, 30, '#15191d');
-    g.fillStyle = '#0b0d0f'; rr(g, -57, 78, 30, 20, 8); g.fill(); rr(g, 27, 78, 30, 20, 8); g.fill();
-    // 手臂握把
-    limb(-40, -86, -76, -58, -64, -24, 25, suit);
-    limb(40, -86, 76, -58, 64, -24, 25, suit);
-    g.fillStyle = '#0f1215'; g.beginPath(); g.arc(-63, -19, 14, 0, TAU); g.arc(63, -19, 14, 0, TAU); g.fill();
+    // 坐姿：双腿夹油箱、靴踩脚踏，膝盖贴车；tuck 随速度增加
+    const tuck = sp * 3;
+    limb(-24, -2, -50 - tuck * .4, 40, -46, 84, 30, leather, 1, 1);
+    limb(24, -2, 50 + tuck * .4, 40, 46, 84, 30, leather, 1, 1);
+    boot(-53, 89, .10); boot(53, 89, -.10);
+    limb(-40, -86, -78 - tuck * .3, -58, -66, -24, 25, leather, 1, 1);
+    limb(40, -86, 78 + tuck * .3, -58, 66, -24, 25, leather, 1, 1);
+    glove(-65, -20); glove(65, -20);
+    // 车把握把与刹车牛角（被手套遮住一部分）
+    g.strokeStyle = '#080b0d'; g.lineWidth = 8; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-82, -26); g.lineTo(-56, -16); g.stroke(); g.beginPath(); g.moveTo(82, -26); g.lineTo(56, -16); g.stroke();
+    g.strokeStyle = 'rgba(214,228,240,.32)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-82, -29); g.lineTo(-60, -21); g.stroke();
   }
-  // 躯干：黑色骑行夹克 + 荧光绿肩条
-  const bodyG = g.createLinearGradient(-50, -130, 50, -20);
-  bodyG.addColorStop(0, '#2a3037'); bodyG.addColorStop(.45, '#12161a'); bodyG.addColorStop(1, '#06080a');
-  g.fillStyle = bodyG; g.beginPath(); g.moveTo(-46, -96); g.quadraticCurveTo(-45, -118, -32, -122); g.lineTo(32, -122); g.quadraticCurveTo(45, -118, 46, -96); g.lineTo(34, -8); g.lineTo(-34, -8); g.closePath(); g.fill();
-  g.strokeStyle = lime; g.lineWidth = 6; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(-36, -106); g.quadraticCurveTo(-48, -86, -36, -62); g.stroke();
-  g.beginPath(); g.moveTo(36, -106); g.quadraticCurveTo(48, -86, 36, -62); g.stroke();
-  // 护具高光与背脊反光条
-  g.strokeStyle = 'rgba(170,188,205,.35)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, -112); g.lineTo(0, -26); g.stroke();
-  g.strokeStyle = lime; g.lineWidth = 5; g.beginPath(); g.moveTo(-5, -98); g.lineTo(-5, -92); g.moveTo(5, -98); g.lineTo(5, -92); g.stroke();
-  // 脖子
-  g.fillStyle = '#7a5a48'; rr(g, -11, -136, 22, 18, 7); g.fill();
-  // 头盔：黑碳 + 绿饰条 + 后扰流
-  g.save(); g.translate(0, -160); g.rotate(flying ? .2 : 0);
-  const hg = g.createRadialGradient(-10, -8, 4, 0, 0, 38);
-  hg.addColorStop(0, '#3c434c'); hg.addColorStop(.45, '#181c21'); hg.addColorStop(1, '#050607');
-  g.fillStyle = hg; g.beginPath(); g.ellipse(0, 0, 32, 37, 0, 0, TAU); g.fill();
-  g.strokeStyle = lime; g.lineWidth = 5; g.beginPath(); g.moveTo(-25, -6); g.quadraticCurveTo(0, -18, 25, -6); g.stroke();
-  g.strokeStyle = 'rgba(200,220,235,.4)'; g.lineWidth = 2.4; g.beginPath(); g.arc(0, 0, 30, -2.4, -1.2); g.stroke();
-  // 后扰流尾翼
-  g.fillStyle = '#0a0d10'; g.beginPath(); g.moveTo(-18, -32); g.lineTo(0, -48); g.lineTo(18, -32); g.lineTo(10, -26); g.lineTo(-10, -26); g.closePath(); g.fill();
-  g.fillStyle = lime; g.beginPath(); g.moveTo(-15, -34); g.lineTo(0, -46); g.lineTo(15, -34); g.lineTo(10, -32); g.lineTo(0, -42); g.lineTo(-10, -32); g.closePath(); g.fill();
+  // 背部气囊驼峰（赛道皮衣特征）+ 躯干体积
+  const bodyG = g.createLinearGradient(-52, -132, 48, -12);
+  bodyG.addColorStop(0, '#3b4550'); bodyG.addColorStop(.32, '#20272e'); bodyG.addColorStop(.72, '#0e1216'); bodyG.addColorStop(1, '#050709');
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(4, -8, 50, 16, 0, 0, TAU); g.fill();
+  g.fillStyle = bodyG; g.beginPath(); g.moveTo(-46, -96); g.quadraticCurveTo(-46, -121, -32, -125); g.lineTo(32, -125); g.quadraticCurveTo(46, -121, 46, -96); g.lineTo(35, -8); g.lineTo(-35, -8); g.closePath(); g.fill();
+  // 胸背中央拉链、两侧拼接缝、横向衬垫
+  g.strokeStyle = 'rgba(190,208,225,.38)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(0, -118); g.lineTo(0, -22); g.stroke();
+  g.strokeStyle = 'rgba(7,10,13,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-1.8, -116); g.lineTo(-1.8, -22); g.stroke();
+  g.strokeStyle = seam; g.lineWidth = 1.4;
+  for (let yy = -100; yy <= -28; yy += 18) { g.beginPath(); g.moveTo(-38, yy); g.quadraticCurveTo(0, yy + 5, 38, yy); g.stroke(); }
+  g.strokeStyle = 'rgba(8,11,14,.55)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(-26, -118); g.quadraticCurveTo(-44, -88, -31, -20); g.stroke(); g.beginPath(); g.moveTo(26, -118); g.quadraticCurveTo(44, -88, 31, -20); g.stroke();
+  // 肩部/护脊碳纤护甲 + 荧光绿反光条
+  for (const sgn of [-1, 1]) {
+    const ag = g.createRadialGradient(sgn * 36, -108, 2, sgn * 36, -104, 24);
+    ag.addColorStop(0, 'rgba(125,142,156,.85)'); ag.addColorStop(.5, 'rgba(45,55,64,.95)'); ag.addColorStop(1, 'rgba(8,11,14,.95)');
+    g.fillStyle = ag; g.beginPath(); g.ellipse(sgn * 35, -104, 17, 21, sgn * .4, 0, TAU); g.fill();
+    g.strokeStyle = lime; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(sgn * 33, -108); g.quadraticCurveTo(sgn * 49, -86, sgn * 37, -62); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.32)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(sgn * 33 - 2, -109); g.quadraticCurveTo(sgn * 47, -87, sgn * 36, -64); g.stroke();
+  }
+  // 背脊碳纤护板 6 节 + 绿反光条
+  const spine = g.createLinearGradient(-10, -110, 10, -24); spine.addColorStop(0, '#47545f'); spine.addColorStop(.5, '#1a2026'); spine.addColorStop(1, '#0a0d10');
+  for (let k = 0; k < 6; k++) {
+    const y = -106 + k * 14;
+    g.fillStyle = 'rgba(0,0,0,.45)'; rr(g, -10, y + 2, 20, 11, 4); g.fill();
+    g.fillStyle = spine; rr(g, -9, y, 18, 10, 3.5); g.fill();
+    g.strokeStyle = 'rgba(180,200,218,.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-7, y + 2); g.lineTo(7, y + 2); g.stroke();
+  }
+  g.strokeStyle = lime; g.lineWidth = 4.2; g.beginPath(); g.moveTo(-7, -97); g.lineTo(-7, -30); g.stroke(); g.beginPath(); g.moveTo(7, -97); g.lineTo(7, -30); g.stroke();
+  // 反光背心轮廓条（夜间仍醒目）
+  g.strokeStyle = 'rgba(225,238,248,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-24, -92); g.quadraticCurveTo(-31, -58, -25, -16); g.stroke(); g.beginPath(); g.moveTo(24, -92); g.quadraticCurveTo(31, -58, 25, -16); g.stroke();
+  // 脖子 / 围脖
+  g.fillStyle = '#1a2026'; rr(g, -15, -140, 30, 18, 8); g.fill();
+  g.fillStyle = '#8a6652'; rr(g, -10, -141, 20, 10, 5); g.fill();
+  g.strokeStyle = 'rgba(214,255,63,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-14, -132); g.lineTo(14, -132); g.stroke();
+  // 头盔：高光碳纤全盔 + 深色镜片 + 通风口 + 绿饰条 + 尾翼
+  g.save(); g.translate(0, -159); g.rotate(flying ? .2 : steer * .04 + sp * .02);
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(3, 4, 35, 39, 0, 0, TAU); g.fill();
+  const hg = g.createRadialGradient(-12, -12, 3, 0, 0, 42);
+  hg.addColorStop(0, '#68737d'); hg.addColorStop(.22, '#2e363e'); hg.addColorStop(.5, '#11161b'); hg.addColorStop(1, '#040506');
+  g.fillStyle = hg; g.beginPath(); g.ellipse(0, 0, 30, 35, 0, 0, TAU); g.fill();
+  // 碳纤编织高光块
+  g.save(); g.beginPath(); g.ellipse(0, 0, 30, 35, 0, 0, TAU); g.clip();
+  g.globalAlpha = .16; g.strokeStyle = '#b8cad8'; g.lineWidth = 1;
+  for (let k = -36; k < 36; k += 6) { g.beginPath(); g.moveTo(-36, k); g.lineTo(36, k + 18); g.stroke(); g.beginPath(); g.moveTo(-36, k + 18); g.lineTo(36, k); g.stroke(); }
+  g.restore();
+  // 后脑全盔：后视角只见碳纤壳体 + 下沿扰流唇 + 细绿饰线（不再出现“镜片/下巴”正面特征）
+  const rim = g.createLinearGradient(0, -6, 0, 34); rim.addColorStop(0, 'rgba(60,72,82,.0)'); rim.addColorStop(.55, 'rgba(8,11,14,.85)'); rim.addColorStop(1, '#020304');
+  g.fillStyle = rim; g.beginPath(); g.ellipse(0, 4, 31, 34, 0, 0, TAU); g.fill();
+  // 后部碳纤高光与脊线
+  g.strokeStyle = 'rgba(196,218,236,.30)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-19, -14); g.quadraticCurveTo(0, -32, 19, -14); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, -25); g.lineTo(0, 20); g.stroke();
+  // 后部通风口（左右两对小孔）
+  g.fillStyle = '#050709'; [[-11,9],[11,9],[-11,15],[11,15]].forEach(([vx,vy]) => { g.beginPath(); g.ellipse(vx, vy, 4.6, 2.1, .18, 0, TAU); g.fill(); });
+  // 荧光绿细饰线：沿头盔下沿一道，克制不花哨
+  g.strokeStyle = lime; g.lineWidth = 2.6; g.lineCap = 'round'; g.globalAlpha = .9; g.beginPath(); g.moveTo(-25, 12); g.quadraticCurveTo(0, 27, 25, 12); g.stroke(); g.globalAlpha = 1;
+  g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = 1.1; g.beginPath(); g.moveTo(-24, 10); g.quadraticCurveTo(0, 24, 24, 10); g.stroke();
+  // 低矮后扰流唇（水平小鸭尾，不做尖耳）
+  g.fillStyle = '#0a0e12'; g.beginPath(); g.moveTo(-24, -25); g.lineTo(24, -25); g.lineTo(17, -32); g.lineTo(-17, -32); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(180,205,224,.4)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-22, -26); g.lineTo(22, -26); g.stroke();
+  g.fillStyle = lime; g.fillRect(-13, -30, 26, 2.4);
   g.restore();
   g.restore();
 }
-
 function drawThirdPerson(now, crashMode) {
   const t = now / 1000;
   const run = state.mode === 'running' || state.mode === 'crash';
@@ -4052,12 +4308,14 @@ function drawThirdPerson(now, crashMode) {
   const vib = clamp(sp / 1600, .1, 1);
   const bob = Math.sin(t * 42) * 1.4 * vib + (Math.random() - .5) * state.shake * 7;
   const bs = Math.min(W / 800, H / 580, 1.2) * (portrait ? 1.0 : 1.0);
-  const baseY = H * .915 + bob - (state.air ? state.air.h * 36 * bs : 0);
-  const cx = view.cx + state.steer * W * .035;
-  const lean = state.steer * .34 + Math.sin(t * 2.1) * .008;
+  const susp = state.susp || 0;
+  const baseY = H * .915 + bob + susp * 1.5 * bs - (state.air ? state.air.h * 36 * bs : 0);
+  const cx = view.cx + state.steer * W * .035 + (state.railTilt || 0) * W * .012;
+  const lean = state.steer * .34 + (state.railTilt || 0) * .46 + Math.sin(t * 2.1) * .008;
   // 地面投影
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,.42)'; ctx.beginPath(); ctx.ellipse(cx, H * .93, 120 * bs, 22 * bs, 0, 0, TAU); ctx.fill();
+  const airFade = clamp(1 - (state.air ? state.air.h : 0) * .18, .32, 1);
+  ctx.fillStyle = `rgba(0,0,0,${.42 * airFade})`; ctx.beginPath(); ctx.ellipse(cx, H * .93, 120 * bs * airFade, 22 * bs * airFade, 0, 0, TAU); ctx.fill();
   ctx.restore();
   // 碰撞：车侧滑倾倒 + 骑手飞出
   if (crashMode) {
@@ -4095,7 +4353,7 @@ function drawThirdPerson(now, crashMode) {
   ctx.save();
   ctx.translate(0, -176);
   ctx.rotate(-lean * .22);
-  const riderBob = Math.sin(t * 11) * 1.2 * vib;
+  const riderBob = Math.sin(t * 11) * 1.2 * vib + susp * .55;
   ctx.translate(0, riderBob);
   drawRiderFigure(ctx, t, false, 1);
   ctx.restore();
@@ -4147,7 +4405,7 @@ function drawThirdPersonBike(t, crashed) {
   g.fillStyle = '#ff3b32'; g.beginPath(); g.ellipse(0, -112, 12, 6, 0, 0, TAU); g.fill();
   g.fillStyle = '#ffd36a'; g.beginPath(); g.ellipse(-49, -108, 5, 8, -.3, 0, TAU); g.ellipse(49, -108, 5, 8, .3, 0, TAU); g.fill();
   g.fillStyle = '#dfe3e2'; rr(g, -15, -87, 30, 13, 3); g.fill();
-  g.fillStyle = '#1b1e22'; g.font = 'bold 8px Arial'; g.textAlign = 'center'; g.fillText('G∞ R', 0, -78);
+  g.fillStyle = '#1b1e22'; g.font = 'bold 8px Arial'; g.textAlign = 'center'; g.fillText('G500 R', 0, -78);
   // 坐垫
   g.fillStyle = '#0b0d0f'; g.beginPath(); g.ellipse(0, -168, 30, 9, 0, 0, TAU); g.fill();
   // 手把与后视镜（车把横向伸出，增加机械完整感）
@@ -4209,6 +4467,130 @@ function drawCockpit(now) {
   ctx.restore();
 }
 
+
+/* ============================================================
+   环境调色 / 自动车灯 / 粒子特效（屏幕空间，HUD 为 DOM 不受影响）
+============================================================ */
+function drawEnvGrade() {
+  const e = state.env || ENV_DEFAULT;
+  const night = clamp(state.nightMix || 0, 0, 1), tunnel = clamp(state.tunnelMix || 0, 0, 1);
+  const day = clamp(state.dayMix || 0, 0, 1), dusk = clamp(state.duskMix || 0, 0, 1);
+  ctx.save();
+  // 环境亮度：白天清亮；黄昏/夜晚平滑压暗但不糊死
+  const br = e.bright == null ? 1 : e.bright;
+  if (br < 1) { ctx.fillStyle = `rgba(4,7,14,${clamp((1 - br) * .62, 0, .5)})`; ctx.fillRect(0, 0, W, H); }
+  else if (br > 1) { ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(235,245,255,${clamp((br - 1) * .30, 0, .2)})`; ctx.fillRect(0, 0, W, H); }
+  // 色温（黄昏暖橙 / 白天清透 / 夜晚冷蓝）
+  ctx.globalCompositeOperation = 'soft-light';
+  if (e.tint && e.tint[3] > .001) ctx.fillStyle = `rgba(${e.tint[0]|0},${e.tint[1]|0},${e.tint[2]|0},${clamp(e.tint[3] * 1.15, 0, .36)})`, ctx.fillRect(0, 0, W, H);
+  if (dusk > .02) { ctx.fillStyle = `rgba(255,146,84,${.18 * dusk})`; ctx.fillRect(0, 0, W, H); }
+  // 夜晚整体蓝调（source-over 轻微压暗）
+  ctx.globalCompositeOperation = 'source-over';
+  if (night > .02) { ctx.fillStyle = `rgba(7,12,30,${.34 * night})`; ctx.fillRect(0, 0, W, H); }
+  // 地平线雾气（随天气/区域平滑变化，白天通透、黄昏/夜晚/隧道更浓）
+  const fog = clamp(e.fog || 0, 0, .5);
+  if (fog > .005) {
+    const hy = view.horizon + 2;
+    const fg = ctx.createLinearGradient(0, hy - H * .08, 0, hy + H * .24);
+    const tr = e.tint ? e.tint[0] | 0 : 200, tg = e.tint ? e.tint[1] | 0 : 220, tb = e.tint ? e.tint[2] | 0 : 255;
+    fg.addColorStop(0, `rgba(${tr},${tg},${tb},0)`); fg.addColorStop(.42, `rgba(${tr},${tg},${tb},${clamp(fog * 1.35, 0, .42)})`); fg.addColorStop(1, `rgba(${tr},${tg},${tb},0)`);
+    ctx.fillStyle = fg; ctx.fillRect(0, hy - H * .09, W, H * .34);
+  }
+  // 隧道整体轻度压暗（洞内照明仍保证可辨识）
+  if (tunnel > .02) {
+    const tg = ctx.createRadialGradient(view.cx, view.horizon + H * .10, H * .10, view.cx, view.horizon + H * .10, Math.max(W, H) * .78);
+    tg.addColorStop(0, `rgba(8,11,14,${.10 * tunnel})`); tg.addColorStop(.55, `rgba(4,7,10,${.22 * tunnel})`); tg.addColorStop(1, `rgba(2,4,6,${.46 * tunnel})`);
+    ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H);
+  }
+  // 白天晴空：顶部极淡天光 + 底部轻微对比提升
+  if (day > .1) {
+    ctx.globalCompositeOperation = 'screen';
+    const sky = ctx.createLinearGradient(0, 0, 0, H * .5);
+    sky.addColorStop(0, `rgba(140,198,255,${.075 * day})`); sky.addColorStop(1, 'rgba(140,198,255,0)');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H * .5);
+  }
+  ctx.restore();
+}
+
+function drawTunnelLighting(now) {
+  const lk = clamp(state.lightMix || 0, 0, 1);
+  if (lk < .02) return;
+  const cx = view.cx, hy = view.horizon, t = now / 1000;
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  // 车头大灯：真实照亮前方路面中央（暖白近光，随 lightMix 自动点亮/熄灭）
+  const beamR = Math.max(W * .44, H * .66);
+  const bg = ctx.createRadialGradient(cx, H * .78, H * .02, cx, H * .78, beamR);
+  bg.addColorStop(0, `rgba(255,240,212,${.44 * lk})`);
+  bg.addColorStop(.28, `rgba(255,228,190,${.20 * lk})`);
+  bg.addColorStop(.62, `rgba(255,214,168,${.07 * lk})`);
+  bg.addColorStop(1, 'rgba(255,200,140,0)');
+  ctx.save(); ctx.translate(cx, H * .86); ctx.scale(1, .60); ctx.translate(-cx, -H * .86); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.restore();
+  // 前方路面椭圆亮池（贴近中心线，能看清车道与标线）
+  const p = roadProjectLine(view.camX, 13.5, .01);
+  const pr = Math.max(80, view.focal / 13.5 * 6.2);
+  ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(1, .30);
+  const pg = ctx.createRadialGradient(0, 0, 2, 0, 0, pr);
+  pg.addColorStop(0, `rgba(255,244,222,${.40 * lk})`); pg.addColorStop(.4, `rgba(255,230,190,${.18 * lk})`); pg.addColorStop(1, 'rgba(255,220,170,0)');
+  ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, pr, 0, TAU); ctx.fill(); ctx.restore();
+  const p2 = roadProjectLine(view.camX, 4.6, .01);
+  const pr2 = Math.max(60, view.focal / 4.6 * 2.6);
+  ctx.save(); ctx.translate(p2[0], p2[1]); ctx.scale(1, .34);
+  const pg2 = ctx.createRadialGradient(0, 0, 2, 0, 0, pr2);
+  pg2.addColorStop(0, `rgba(255,248,232,${.34 * lk})`); pg2.addColorStop(1, 'rgba(255,236,200,0)');
+  ctx.fillStyle = pg2; ctx.beginPath(); ctx.arc(0, 0, pr2, 0, TAU); ctx.fill(); ctx.restore();
+  // 仪表微亮（近光时仪表区域轻微反光）
+  const dg = ctx.createLinearGradient(0, H * .70, 0, H);
+  dg.addColorStop(0, 'rgba(190,225,255,0)'); dg.addColorStop(1, `rgba(185,220,255,${.085 * lk})`);
+  ctx.fillStyle = dg; ctx.fillRect(0, H * .70, W, H * .30);
+  // 灯光轻微闪烁（发动机怠速微震，非常克制）
+  const flick = .92 + .08 * Math.sin(t * 11.3) * Math.sin(t * 7.1);
+  if (flick < .96) { ctx.fillStyle = `rgba(6,9,14,${(.04 * (1 - flick) / .08) * lk})`; ctx.fillRect(0, 0, W, H); }
+  ctx.restore();
+}
+
+function drawParticles(now) {
+  // 落地尘土/火花粒子（归一化屏幕坐标，随窗口自适应）
+  const ps = state.particles || [];
+  for (const pt of ps) {
+    const a = clamp(pt.life / (pt.max || 1), 0, 1);
+    const x = pt.x * W, y = pt.y * H;
+    if (pt.grav > .5) {
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.strokeStyle = `rgba(${pt.col},${a * .92})`; ctx.lineWidth = Math.max(1.2, pt.size * H * 1.1); ctx.lineCap = 'round';
+      const sp = Math.hypot(pt.vx, pt.vy) * H * .10 || 8;
+      const dx = pt.vx / (Math.hypot(pt.vx, pt.vy) || 1) * sp * 2.4, dy = pt.vy / (Math.hypot(pt.vx, pt.vy) || 1) * sp * 2.4;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - dx, y - dy); ctx.stroke(); ctx.restore();
+    } else {
+      ctx.save(); ctx.fillStyle = `rgba(${pt.col},${a * .30})`; ctx.beginPath(); ctx.arc(x, y, Math.max(1.5, pt.size * H * (1.4 - a * .5)), 0, TAU); ctx.fill(); ctx.restore();
+    }
+  }
+  // 护栏刮擦火花：按护栏真实投影点生成，不在护栏内侧空转
+  const sc = clamp(state.scrape || 0, 0, 1);
+  if (sc > .03 && (state.mode === 'running' || state.mode === 'crash')) {
+    const side = state.railSide || 1;
+    const pA = roadProjectLine(side * RAIL_X, 1.02, .58), pB = roadProjectLine(side * RAIL_X, 2.4, .52);
+    const seed = Math.floor(now / 22);
+    const R = mulberry32(seed * 7 + 13);
+    const sparkN = 18 + Math.floor(sc * 14);
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    // 金属摩擦亮斑
+    const gl = ctx.createRadialGradient(pA[0], pA[1], 1, pA[0], pA[1], Math.max(24, H * .075));
+    gl.addColorStop(0, `rgba(255,244,200,${.72 * sc})`); gl.addColorStop(.3, `rgba(255,188,88,${.36 * sc})`); gl.addColorStop(1, 'rgba(255,140,40,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(pA[0], pA[1], Math.max(24, H * .075), 0, TAU); ctx.fill();
+    for (let i = 0; i < sparkN; i++) {
+      const u = R(), len = (12 + R() * 56) * (H / 700), ang = -Math.PI * .5 + (side * .35) + (R() - .5) * 1.9;
+      const bx = pA[0] + (pB[0] - pA[0]) * (R() * .55) + (R() - .5) * 10, by = pA[1] + (pB[1] - pA[1]) * (R() * .5) + (R() - .5) * 9;
+      const g = ctx.createLinearGradient(bx, by, bx + Math.cos(ang) * len, by + Math.sin(ang) * len);
+      g.addColorStop(0, `rgba(255,250,220,${(0.55 + u * .45) * sc})`); g.addColorStop(.45, `rgba(255,196,92,${(.5 + u * .4) * sc})`); g.addColorStop(1, 'rgba(255,120,40,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = Math.max(1, (1.1 + R() * 1.8) * (H / 760)); ctx.lineCap = 'round';
+      const ox = bx + Math.cos(ang + 1.2 * side) * (R() - .5) * 18, oy = by + Math.sin(ang + 1.2 * side) * (R() - .5) * 18;
+      const cp = R() - .5;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo((bx + ox) / 2 + cp * 10, (by + oy) / 2 + 10, ox + Math.cos(ang) * len, oy + Math.sin(ang) * len); ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
 function render(now) {
   computeView(now);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -4230,7 +4612,11 @@ function render(now) {
   else drawCockpit(now);
   drawSpeedLines(now);
   ctx.restore();
-  if (quality.level !== 'low') { ctx.save(); ctx.globalAlpha = .05; ctx.drawImage(grainCanvas, 0, 0, W, H); ctx.restore(); }
+  // 环境相位/雾/色温/暗部（屏幕空间），随后自动大灯+粒子，再电影后期
+  drawEnvGrade();
+  drawTunnelLighting(now);
+  drawParticles(now);
+  if (quality.level !== 'low') { ctx.save(); ctx.globalAlpha = .035; ctx.drawImage(grainCanvas, 0, 0, W, H); ctx.restore(); }
   // —— Filmic 后期：青橙分离色调 + 太阳辉光 + 暗角（近似 ACES 电影感）
   ctx.save();
   if (quality.level !== 'low') {
@@ -4326,9 +4712,10 @@ window.__game = {
   start: startGame, restart: restartGame, pause: pauseGame, crash,
   perf: () => ({ fps: quality.fps, level: quality.level, auto: quality.auto, renderScale: +(quality.renderScale || 1).toFixed(2), W, H, DPR: +DPR.toFixed(2), canvas: [canvas.width, canvas.height], preset: quality.preset, portrait }),
   getState: () => ({ mode: state.mode, speed: state.speed, top: state.topSpeed, distance: state.distance, x: state.bikeX, passes: state.overtakes, near: state.nearMisses, traffic: traffic.map(c => ({ d: +(c.s - state.distance).toFixed(1), lane: c.lane })) }),
-  setSpeed: v => { state.speed = Math.max(0, v); state.topSpeed = Math.max(state.topSpeed, state.speed); },
+  setSpeed: v => { state.speed = clamp(v, 0, MAX_SPEED); state.topSpeed = Math.max(state.topSpeed, state.speed); },
+  BIKE_LIM, RAIL_X, ROAD_HALF, launchTest: () => { state.air = { h: .02, vy: 6.2 + clamp(state.speed, 60, 760) * .004, t: 0 }; state.shake = Math.max(state.shake, .4); },
   setX: x => { state.bikeX = x; },
-  spawnAt: (d, lane) => { const c = makeTrafficCar(); traffic.push(c); respawnCar(c, false, d); c.lane = lane; c.x = LANES[lane]; c.s = state.distance + d; c.prevD = d; return c; },
+  spawnAt: (d, lane, variant) => { const c = makeTrafficCar(); traffic.push(c); respawnCar(c, false, d, variant || null); c.lane = lane; c.x = LANES[lane]; c.s = state.distance + d; c.prevD = d; return c; },
   isDown: down,
   openRank, fetchLB, submitScore, openCruisePanel, applyCruise, drawFlatbed3D,
   getLB: () => ({ players: lbPlayers, pid: playerId }),
