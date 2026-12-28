@@ -3400,8 +3400,8 @@ function drawPortalMountain(rd, now) {
     gr.addColorStop(0, 'rgba(214,255,63,.95)'); gr.addColorStop(1, 'rgba(214,255,63,0)');
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(tx, ty, Math.max(3, .8 * f), 0, TAU); ctx.fill();
   }
-  // 洞口顶部标牌
-  if (dP < 200) {
+  // 洞口顶部标牌：靠近洞口（dP<=130m）后隐藏，避免竖屏/高速接近时随透视顶到 HUD 速度数字上
+  if (dP < 390 && dP > 130) {
     const sw = Math.min(hw * 1.5, 120 * f * .8), sy = topY - ph * .74;
     ctx.fillStyle = 'rgba(16,26,24,.86)'; rr(ctx, px - sw * .5, sy - 10, sw, 20, 5); ctx.fill();
     ctx.strokeStyle = 'rgba(214,255,63,.7)'; ctx.lineWidth = 1.4; rr(ctx, px - sw * .5, sy - 10, sw, 20, 5); ctx.stroke();
