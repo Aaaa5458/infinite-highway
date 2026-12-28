@@ -25,8 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          curl -fsSL --retry 4 --retry-delay 2 -o _site/index.html 'https://aka.doubaocdn.com/s/LzmMw6eN4m'
-          curl -fsSL --retry 4 --retry-delay 2 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/VzpwnhX4oC'
+          curl -fsSL --retry 4 --retry-delay 2 -o _site/index.html 'https://aka.doubaocdn.com/s/lpOiQmu8R3'
+          curl -fsSL --retry 4 --retry-delay 2 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/JefIVuJU3R'
           touch _site/.nojekyll
           grep -q '高速骑行' _site/index.html
           grep -q 'og:image:secure_url' _site/index.html
