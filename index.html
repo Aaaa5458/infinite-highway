@@ -2371,6 +2371,297 @@ function drawPhotoWheels(px, gy, w, h, m) {
     ctx.fillStyle = 'rgba(8,9,10,.92)'; ctx.beginPath(); ctx.ellipse(cx, rimY, rimW * .15, rimH * .14, 0, 0, TAU); ctx.fill();
   }
 }
+
+/* 完整立体车：后脸贴实拍图，侧面/车顶/侧轮按真实透视绘制。
+   玩家在邻道超车时能清楚看到车身侧面、车窗、车顶和前后轮，不再是背面纸片。 */
+const CAR_3D_STYLE = {
+  car:    { hScale: 1.14, rK: .66, beltF: .63, botF: .10,  roofF: .96,  hoodF: .60, zRs: .17, zRr: .30, zRf: .67, zWb: .86, axleR: .18, axleF: .82,
+            body: '#7c141b', bodyDark: '#4a0b10', hi: '#c2464d', lo: '#240609', roof: '#8f1b22',
+            glassTop: 'rgba(188,138,112,.95)', glassMid: '#263845', glassBot: '#0b141b' },
+  suv:    { hScale: 1.20, rK: .66, beltF: .66, botF: .115, roofF: .955, hoodF: .61, zRs: .07, zRr: .20, zRf: .82, zWb: .95, axleR: .185, axleF: .815,
+            body: '#9b9ea1', bodyDark: '#666b6f', hi: '#eef0f1', lo: '#404448', roof: '#b3b6b9',
+            glassTop: 'rgba(196,145,118,.95)', glassMid: '#2a3d4a', glassBot: '#0c161d' },
+  sports: { hScale: 1.02, rK: .68, beltF: .70, botF: .085, roofF: .94,  hoodF: .66, zRs: .09, zRr: .23, zRf: .55, zWb: .74, axleR: .20, axleF: .80,
+            body: '#1b1d20', bodyDark: '#0c0e10', hi: '#5a6269', lo: '#050607', roof: '#25282c',
+            glassTop: 'rgba(170,126,106,.92)', glassMid: '#22333f', glassBot: '#081015' },
+  truck:  { hScale: 1.06, rK: .66, beltF: .65, botF: .13,  roofF: .98,  hoodF: .56, zRs: .02, zRr: .04, zRf: .83, zWb: .94, axleR: .22, axleF: .82, boxy: true,
+            body: '#e5e5df', bodyDark: '#b4b5b0', hi: '#ffffff', lo: '#777b7e', roof: '#f1f1ec',
+            glassTop: 'rgba(190,144,116,.95)', glassMid: '#293b47', glassBot: '#0d161c' },
+};
+function draw3DCar(car, d, srcImg, srcW, srcH, cropH, meta, alpha) {
+  const f = view.focal, camX = view.camX, hy = view.horizon;
+  const L = car.bodyL, Wc = car.worldW, dr = d - L / 2;
+  if (dr < 0.42) return;
+  const st = CAR_3D_STYLE[car.variant] || CAR_3D_STYLE.car;
+  const rw = Wc * f / dr;
+  const rx = view.cx + (car.x - camX) * f / dr;
+  const gy = hy + CAM_H * f / dr;
+  if (rx + rw < -W * 1.2 || rx - rw > W * 2.2) return;
+  const Hw = Wc * cropH / srcW * st.hScale;
+  const belt = Hw * st.beltF, roof = Hw * st.roofF, hood = Hw * st.hoodF;
+  const r = Wc * meta.w * st.rK;
+  const bot = Math.max(Hw * st.botF, r * .88);
+  const detail = quality.level !== 'low', hiDetail = quality.level === 'high';
+  const zRr = st.zRr * L, zRf = st.zRf * L, zWb = st.zWb * L, zRs = st.zRs * L;
+  const sx = f / dr;
+  const RX = xw => rx + (xw - car.x) * sx;
+  const RY = yw => gy - yw * sx;
+
+  ctx.save(); ctx.globalAlpha = alpha;
+  // 车底投影
+  const sW = Wc * f / d, gyC = hy + CAM_H * f / d, pxC = view.cx + (car.x - camX) * f / d;
+  const sh = ctx.createRadialGradient(pxC + sW * .14, gyC, 1, pxC + sW * .14, gyC, sW * .84);
+  sh.addColorStop(0, 'rgba(3,5,6,.74)'); sh.addColorStop(.5, 'rgba(3,5,6,.38)'); sh.addColorStop(1, 'rgba(3,5,6,0)');
+  ctx.save(); ctx.translate(pxC + sW * .14, gyC); ctx.scale(1.6, .24); ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, sW * .84, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.fillStyle = 'rgba(3,5,6,.58)'; ctx.beginPath(); ctx.ellipse(pxC, gyC, sW * .56, Math.max(1.4, sW * .055), 0, 0, TAU); ctx.fill();
+
+  // 后轮（先画，随后被车尾和侧身自然遮挡）
+  for (const side of [-1, 1]) {
+    const cx = RX(car.x + side * Wc * .35), cy = gy - r * sx;
+    const rxT = Wc * .082 * sx, ryT = r * 1.04 * sx;
+    // 接地阴影
+    ctx.fillStyle = 'rgba(2,3,4,.55)'; ctx.beginPath(); ctx.ellipse(cx, gy, rxT * 1.22, Math.max(1.2, rxT * .26), 0, 0, TAU); ctx.fill();
+    // 胎体
+    if (detail) {
+      const tg = ctx.createLinearGradient(cx - rxT, 0, cx + rxT, 0);
+      tg.addColorStop(0, '#040506'); tg.addColorStop(.32, '#191c1f'); tg.addColorStop(.58, '#0b0c0e'); tg.addColorStop(.84, '#17191c'); tg.addColorStop(1, '#030405');
+      ctx.fillStyle = tg;
+    } else ctx.fillStyle = '#0c0d0e';
+    ctx.beginPath(); ctx.ellipse(cx, cy, rxT, ryT, 0, 0, TAU); ctx.fill();
+    if (detail) {
+      // 胎面纹路高光
+      ctx.strokeStyle = 'rgba(155,160,164,.20)'; ctx.lineWidth = Math.max(.7, rxT * .09);
+      for (const k of [-.34, 0, .34]) { ctx.beginPath(); ctx.ellipse(cx, cy, rxT * .82, ryT * .82, 0, Math.PI * (.5 + k), Math.PI * (.5 - k * .4)); ctx.stroke(); }
+    }
+  }
+
+  // 侧面（摄像机在车体横向范围之外时才可见）
+  const dxc = camX - car.x;
+  const sideSign = dxc < 0 ? -1 : 1;
+  const xS = car.x + sideSign * Wc * 0.472;
+  const sideK = clamp((Math.abs(dxc) - Wc * 0.37) / (Wc * 0.26), 0, 1);
+  if (sideK > 0.01) {
+    const pxz = z => view.cx + (xS - camX) * f / Math.max(dr + z, 0.3);
+    const pyz = (z, y) => hy + (CAM_H - y) * f / Math.max(dr + z, 0.3);
+    const trace = pts => { ctx.beginPath(); ctx.moveTo(pxz(pts[0][0]), pyz(pts[0][0], pts[0][1])); for (let i = 1; i < pts.length; i++) ctx.lineTo(pxz(pts[i][0]), pyz(pts[i][0], pts[i][1])); ctx.closePath(); };
+    const fillPts = (pts, fill) => { trace(pts); ctx.fillStyle = fill; ctx.fill(); };
+    ctx.save(); ctx.globalAlpha *= sideK;
+    const prof = st.boxy
+      ? [[0.015 * L, roof], [zRf, roof], [zWb, belt], [L, hood], [L, bot], [0, bot]]
+      : [[0, bot], [L, bot], [L, hood], [zWb, belt], [zRf, roof], [zRr, roof], [zRs, belt], [0, belt]];
+    trace(prof);
+    if (detail) {
+      const g = ctx.createLinearGradient(0, pyz(zRr, roof), 0, pyz(0, bot));
+      g.addColorStop(0, st.hi); g.addColorStop(.22, st.body); g.addColorStop(.7, st.body); g.addColorStop(1, st.lo);
+      ctx.fillStyle = g;
+    } else ctx.fillStyle = st.body;
+    ctx.fill();
+    if (detail) {
+      const zsh = st.boxy ? zRf : zRs;
+      const ysh = st.boxy ? roof - Hw * .04 : belt;
+      if (!st.boxy) {
+        ctx.strokeStyle = 'rgba(255,214,180,.34)'; ctx.lineWidth = Math.max(.9, rw * .012);
+        ctx.beginPath(); ctx.moveTo(pxz(zsh), pyz(zsh, ysh)); ctx.lineTo(pxz(0), pyz(0, ysh)); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(6,7,8,.22)'; ctx.lineWidth = Math.max(1, rw * .014);
+      const zm = .5 * L;
+      ctx.beginPath(); ctx.moveTo(pxz(zm), pyz(zm, belt - Hw * .04)); ctx.lineTo(pxz(zm), pyz(zm, bot + Hw * .07)); ctx.stroke();
+    }
+    // 侧裙暗带
+    fillPts([[0, bot], [L, bot], [L, bot + Hw * .05], [0, bot + Hw * .05]], 'rgba(4,5,6,.44)');
+    // 侧窗
+    let z0, z1, tz0, tz1, wyb, wyt;
+    if (st.boxy) { z0 = .785 * L; z1 = .925 * L; tz0 = .835 * L; tz1 = .895 * L; wyb = belt + Hw * .02; wyt = roof - Hw * .05; }
+    else { z0 = zRs + .045 * L; z1 = zWb - .035 * L; tz0 = zRr + .025 * L; tz1 = zRf - .025 * L; wyb = belt + Hw * .015; wyt = roof - Hw * .04; }
+    trace([[z0, wyb], [z1, wyb], [tz1, wyt], [tz0, wyt]]);
+    if (detail) {
+      const wg = ctx.createLinearGradient(pxz(tz0), pyz(tz0, wyt), pxz(z0), pyz(z0, wyb));
+      wg.addColorStop(0, st.glassTop); wg.addColorStop(.36, st.glassMid); wg.addColorStop(1, st.glassBot);
+      ctx.fillStyle = wg;
+    } else ctx.fillStyle = st.glassMid;
+    ctx.fill();
+    if (detail) {
+      const zc = (z0 + z1) * .5;
+      ctx.strokeStyle = 'rgba(255,226,190,.22)'; ctx.lineWidth = Math.max(.8, rw * .012);
+      ctx.beginPath(); ctx.moveTo(pxz(z0 + (zc - z0) * .25), pyz(z0, wyb)); ctx.lineTo(pxz(tz0 + (tz1 - tz0) * .45), pyz(tz0, wyt)); ctx.stroke();
+    }
+    if (!st.boxy) {
+      const zmp = (tz0 + tz1) / 2, zmb = (z0 + z1) / 2;
+      ctx.strokeStyle = 'rgba(8,10,12,.72)'; ctx.lineWidth = Math.max(1, rw * .024);
+      ctx.beginPath(); ctx.moveTo(pxz(zmp), pyz(zmp, wyt)); ctx.lineTo(pxz(zmb), pyz(zmb, wyb)); ctx.stroke();
+    } else {
+      ctx.strokeStyle = 'rgba(40,44,46,.42)'; ctx.lineWidth = Math.max(1, rw * .012);
+      for (const zs of [.38 * L, .58 * L]) { ctx.beginPath(); ctx.moveTo(pxz(zs), pyz(zs, roof - Hw * .04)); ctx.lineTo(pxz(zs), pyz(zs, bot + Hw * .06)); ctx.stroke(); }
+    }
+    if (detail && !st.boxy) {
+      ctx.strokeStyle = 'rgba(8,9,10,.38)'; ctx.lineWidth = Math.max(.8, rw * .008);
+      for (const zs of [.36 * L, .62 * L]) { ctx.beginPath(); ctx.moveTo(pxz(zs), pyz(zs, belt)); ctx.lineTo(pxz(zs), pyz(zs, bot + Hw * .05)); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(10,12,14,.72)';
+      const zh = .44 * L;
+      ctx.beginPath(); ctx.ellipse(pxz(zh), pyz(zh, belt - Hw * .085), Math.max(1, rw * .028), Math.max(.8, rw * .011), 0, 0, TAU); ctx.fill();
+    }
+    // 侧轮
+    for (const zf of [st.axleR, st.axleF]) {
+      const zA = zf * L, dA = dr + zA;
+      const cxw = pxz(zA), cyw = hy + (CAM_H - r) * f / dA, ryw = r * f / dA;
+      let rxa = Math.abs(pxz(zA + r) - pxz(zA - r)) / 2;
+      rxa = clamp(rxa, ryw * .28, ryw * 1.02);
+      ctx.fillStyle = '#050607';
+      ctx.beginPath(); ctx.ellipse(cxw, cyw - ryw * .05, rxa * 1.3 + ryw * .08, ryw * 1.16, 0, 0, TAU); ctx.fill();
+      if (hiDetail) {
+        const tg = ctx.createLinearGradient(cxw - rxa, 0, cxw + rxa, 0);
+        tg.addColorStop(0, '#050607'); tg.addColorStop(.45, '#121417'); tg.addColorStop(.8, '#1c1f22'); tg.addColorStop(1, '#050607');
+        ctx.fillStyle = tg;
+      } else ctx.fillStyle = '#0c0d0f';
+      ctx.beginPath(); ctx.ellipse(cxw, cyw, rxa, ryw, 0, 0, TAU); ctx.fill();
+      if (hiDetail) {
+        const rg = ctx.createLinearGradient(cxw - rxa * .6, 0, cxw + rxa * .6, 0);
+        rg.addColorStop(0, '#3b4146'); rg.addColorStop(.38, '#c3c8cc'); rg.addColorStop(.62, '#60686e'); rg.addColorStop(1, '#2c3135');
+        ctx.fillStyle = rg;
+      } else ctx.fillStyle = '#8f969c';
+      ctx.beginPath(); ctx.ellipse(cxw, cyw, rxa * .60, ryw * .60, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(9,11,13,.92)';
+      ctx.beginPath(); ctx.ellipse(cxw, cyw, rxa * .30, ryw * .30, 0, 0, TAU); ctx.fill();
+      if (hiDetail) {
+        ctx.strokeStyle = 'rgba(26,30,34,.85)'; ctx.lineWidth = Math.max(.7, rxa * .11);
+        for (let k = 0; k < 5; k++) { const a = k * Math.PI * 2 / 5 + .4; ctx.beginPath(); ctx.moveTo(cxw + Math.cos(a) * rxa * .31, cyw + Math.sin(a) * ryw * .31); ctx.lineTo(cxw + Math.cos(a) * rxa * .57, cyw + Math.sin(a) * ryw * .57); ctx.stroke(); }
+      }
+    }
+    ctx.restore();
+  }
+
+  // 投影辅助（用于车顶、后窗坡面、后备箱盖）
+  const proj = (x, z, y) => { const dd = Math.max(dr + z, 0.3); return [view.cx + (x - camX) * f / dd, hy + (CAM_H - y) * f / dd]; };
+  const fillQ = (pts, fill) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+  if (!st.boxy) {
+    if (CAM_H > roof + .03) {
+      const hw = Wc * .33;
+      const q = [proj(car.x - hw, zRr, roof), proj(car.x + hw, zRr, roof), proj(car.x + hw, zRf, roof), proj(car.x - hw, zRf, roof)];
+      if (detail) {
+        const g = ctx.createLinearGradient(q[0][0], q[0][1], q[2][0], q[2][1]);
+        g.addColorStop(0, st.hi); g.addColorStop(.55, st.roof); g.addColorStop(1, st.lo);
+        fillQ(q, g);
+      } else fillQ(q, st.roof);
+    }
+    // 后窗坡面（C 柱 + 玻璃）
+    const slope = [proj(car.x - Wc * .43, zRs, belt + .01 * Hw), proj(car.x + Wc * .43, zRs, belt + .01 * Hw), proj(car.x + Wc * .34, zRr, roof), proj(car.x - Wc * .34, zRr, roof)];
+    fillQ(slope, detail ? st.bodyDark : st.bodyDark);
+    const gl = [proj(car.x - Wc * .345, zRr - .015 * L, roof - .015 * Hw), proj(car.x + Wc * .345, zRr - .015 * L, roof - .015 * Hw), proj(car.x + Wc * .38, zRs + .02 * L, belt + .03 * Hw), proj(car.x - Wc * .38, zRs + .02 * L, belt + .03 * Hw)];
+    if (detail) {
+      const gg = ctx.createLinearGradient(gl[0][0], gl[0][1], gl[2][0], gl[2][1]);
+      gg.addColorStop(0, st.glassTop); gg.addColorStop(.32, st.glassMid); gg.addColorStop(1, st.glassBot);
+      fillQ(gl, gg);
+      ctx.strokeStyle = 'rgba(255,226,190,.22)'; ctx.lineWidth = Math.max(.8, rw * .012);
+      ctx.beginPath(); ctx.moveTo(gl[0][0] + (gl[3][0] - gl[0][0]) * .3, gl[0][1] + (gl[3][1] - gl[0][1]) * .3); ctx.lineTo(gl[0][0] + (gl[3][0] - gl[0][0]) * .72, gl[0][1] + (gl[3][1] - gl[0][1]) * .72); ctx.stroke();
+    } else fillQ(gl, st.glassMid);
+    // 后备箱盖
+    const deck = [proj(car.x - Wc * .45, 0, belt), proj(car.x + Wc * .45, 0, belt), proj(car.x + Wc * .43, zRs, belt), proj(car.x - Wc * .43, zRs, belt)];
+    if (detail) {
+      const dg = ctx.createLinearGradient(deck[0][0], deck[0][1], deck[2][0], deck[2][1]);
+      dg.addColorStop(0, st.body); dg.addColorStop(.6, st.hi); dg.addColorStop(1, st.roof);
+      fillQ(deck, dg);
+    } else fillQ(deck, st.body);
+  } else {
+    if (CAM_H > roof + .03) {
+      const hw = Wc * .41;
+      const q = [proj(car.x - hw, .02 * L, roof), proj(car.x + hw, .02 * L, roof), proj(car.x + hw, zRf, roof), proj(car.x - hw, zRf, roof)];
+      fillQ(q, detail ? st.hi : st.roof);
+    }
+  }
+
+  // 后脸（位于 z=0 平面，与侧身同色同材质）
+  const bodyW = Wc * .93, left = rx - bodyW * sx / 2, right = rx + bodyW * sx / 2;
+  const yBot = RY(bot), yBelt = RY(belt + .01 * Hw);
+  if (!st.boxy) {
+    // 下车身（尾箱/保险杠）
+    rrPath(ctx, left, RY(belt + .02 * Hw), right - left, (yBot - RY(belt + .02 * Hw)), Wc * .075 * sx);
+    if (detail) {
+      const bg = ctx.createLinearGradient(0, RY(belt), 0, yBot);
+      bg.addColorStop(0, st.hi); bg.addColorStop(.24, st.body); bg.addColorStop(.78, st.body); bg.addColorStop(1, st.lo);
+      ctx.fillStyle = bg;
+    } else ctx.fillStyle = st.body;
+    ctx.fill();
+    ctx.save(); ctx.clip();
+    // 保险杠暗带
+    ctx.fillStyle = detail ? st.lo : st.lo; ctx.globalAlpha *= .68;
+    ctx.fillRect(left, RY(bot + Hw * .075), right - left, yBot - RY(bot + Hw * .075));
+    ctx.globalAlpha = alpha;
+    // 尾箱折线
+    if (detail) {
+      ctx.strokeStyle = 'rgba(8,9,10,.42)'; ctx.lineWidth = Math.max(1, rw * .009);
+      const yFold = RY(belt - Hw * .075);
+      ctx.beginPath(); ctx.moveTo(left + bodyW * sx * .1, yFold); ctx.lineTo(right - bodyW * sx * .1, yFold); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,225,200,.15)'; ctx.lineWidth = Math.max(.8, rw * .007);
+      ctx.beginPath(); ctx.moveTo(left + bodyW * sx * .12, yFold + 1.5); ctx.lineTo(right - bodyW * sx * .12, yFold + 1.5); ctx.stroke();
+    }
+    ctx.restore();
+    // 尾灯
+    const lampY = RY(belt - Hw * .025), lampH = Hw * .095 * sx, lampW = bodyW * .155 * sx;
+    if (car.variant === 'sports') {
+      const barX = RX(car.x - Wc * .425), barW = Wc * .85 * sx, bh = Hw * .05 * sx;
+      rrPath(ctx, barX, lampY - bh * .5, barW, bh, bh * .4);
+      ctx.fillStyle = '#ff2d1f'; ctx.fill();
+      if (detail) { ctx.fillStyle = 'rgba(255,205,150,.85)'; rrPath(ctx, barX + barW * .08, lampY - bh * .14, barW * .84, bh * .28, bh * .14); ctx.fill(); }
+    } else {
+      for (const side of [-1, 1]) {
+        const lx = side < 0 ? RX(car.x - Wc * .432) : RX(car.x + Wc * .432) - lampW;
+        const ly = lampY - lampH * .5;
+        rrPath(ctx, lx, ly, lampW, lampH, lampH * .28); ctx.fillStyle = '#c91a15'; ctx.fill();
+        if (detail) {
+          ctx.fillStyle = 'rgba(255,92,54,.95)'; rrPath(ctx, lx + lampW * .10, ly + lampH * .16, lampW * .80, lampH * .26, lampH * .12); ctx.fill();
+          ctx.fillStyle = 'rgba(255,206,160,.85)'; const rvx = side < 0 ? lx + lampW * .68 : lx + lampW * .14; ctx.fillRect(rvx, ly + lampH * .62, lampW * .18, lampH * .2);
+        }
+      }
+    }
+    // 车牌
+    const pw = bodyW * .17 * sx, ph = Math.max(2, Hw * .062 * sx), pxc = rx, pyc = RY(bot + Hw * .14);
+    rrPath(ctx, pxc - pw / 2, pyc - ph / 2, pw, ph, Math.max(1, ph * .13)); ctx.fillStyle = '#d6d9d4'; ctx.fill();
+    if (hiDetail) { ctx.fillStyle = '#2b3034'; ctx.font = `700 ${Math.max(4, ph * .55)}px Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('G∞·88', pxc, pyc + .5); }
+    // 排气管与反光片
+    if (detail) {
+      for (const side of [-1, 1]) {
+        const ex = RX(car.x + side * Wc * .27), ey = RY(bot + Hw * .025), er = Math.max(1.2, rw * .017);
+        ctx.fillStyle = '#101214'; ctx.beginPath(); ctx.ellipse(ex, ey, er * 1.25, er * .8, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(190,196,200,.6)'; ctx.lineWidth = Math.max(.6, er * .25); ctx.stroke();
+      }
+    }
+  } else {
+    // 厢式货车尾门（整高）
+    const yTop = RY(roof - .015 * Hw);
+    rrPath(ctx, left, yTop, right - left, yBot - yTop, Wc * .035 * sx);
+    if (detail) {
+      const bg = ctx.createLinearGradient(0, yTop, 0, yBot);
+      bg.addColorStop(0, st.hi); bg.addColorStop(.3, st.body); bg.addColorStop(.82, st.body); bg.addColorStop(1, st.lo);
+      ctx.fillStyle = bg;
+    } else ctx.fillStyle = st.body;
+    ctx.fill();
+    ctx.save(); ctx.clip();
+    if (detail) {
+      // 双开门中缝与门板线
+      ctx.strokeStyle = 'rgba(60,64,66,.55)'; ctx.lineWidth = Math.max(1, rw * .009);
+      ctx.beginPath(); ctx.moveTo(rx, yTop); ctx.lineTo(rx, yBot); ctx.stroke();
+      for (const xo of [-.28, .28]) { ctx.beginPath(); ctx.moveTo(rx + xo * Wc * sx, yTop + (yBot - yTop) * .03); ctx.lineTo(rx + xo * Wc * sx, yTop + (yBot - yTop) * .55); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(20,22,24,.8)';
+      for (const xo of [-.055, .055]) { const hx = rx + xo * Wc * sx; rrPath(ctx, hx - 2, RY(belt - .02 * Hw), 4, Wc * .075 * sx, 2); ctx.fill(); }
+    }
+    // 下半部保险杠暗带
+    ctx.fillStyle = st.lo; ctx.globalAlpha *= .7; ctx.fillRect(left, RY(bot + Hw * .06), right - left, yBot - RY(bot + Hw * .06)); ctx.globalAlpha = alpha;
+    ctx.restore();
+    // 竖向尾灯
+    const lampW = Wc * .045 * sx, lampH = Hw * .20 * sx, ly = RY(bot + Hw * .17) - lampH;
+    for (const side of [-1, 1]) {
+      const lx = side < 0 ? RX(car.x - Wc * .435) : RX(car.x + Wc * .435) - lampW;
+      rrPath(ctx, lx, ly, lampW, lampH, lampW * .35); ctx.fillStyle = '#b71914'; ctx.fill();
+      if (detail) { ctx.fillStyle = '#ff5a32'; rrPath(ctx, lx + lampW * .18, ly + lampH * .1, lampW * .64, lampH * .28, lampW * .25); ctx.fill(); }
+    }
+    // 车牌
+    const pw = bodyW * .16 * sx, ph = Math.max(2, Hw * .055 * sx), pxc = rx, pyc = RY(bot + Hw * .12);
+    rrPath(ctx, pxc - pw / 2, pyc - ph / 2, pw, ph, Math.max(1, ph * .12)); ctx.fillStyle = '#d6d9d4'; ctx.fill();
+    if (hiDetail) { ctx.fillStyle = '#2b3034'; ctx.font = `700 ${Math.max(4, ph * .55)}px Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('G∞·88', pxc, pyc + .5); }
+  }
+  ctx.restore();
+}
+
 function drawTraffic() {
   if (state.mode === 'menu') return;
   const rd = state.distance;
@@ -2390,6 +2681,11 @@ function drawTraffic() {
     const srcW = srcImg.naturalWidth || srcImg.width, srcH = srcImg.naturalHeight || srcImg.height;
     const meta = PHOTO_CAR_META[car.variant] || PHOTO_CAR_META.car;
     const cropH = photo ? srcH * meta.cropFrac : srcH;
+    if (photo && d < 140 && (d - car.bodyL / 2) > 0.42) {
+      const a3 = clamp((140 - d) / 22, 0, 1) * clamp((d - 1.6) / 2.0, 0, 1);
+      if (a3 > 0.01) draw3DCar(car, d, srcImg, srcW, srcH, cropH, meta, a3);
+      continue;
+    }
     const w = car.worldW * s;
     const h = w * (cropH / srcW);
     if (px + w * .9 < 0 || px - w * .9 > W) continue;
