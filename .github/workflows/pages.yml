@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Fetch static site files
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          curl -fsSL --retry 4 --retry-delay 2 -o site/index.html 'https://aka.doubaocdn.com/s/J2ZIDyitn8'
+          curl -fsSL --retry 4 --retry-delay 2 -o site/share-cover.jpg 'https://aka.doubaocdn.com/s/lQEReSV0iy'
+          touch site/.nojekyll
+          grep -q '高速骑行' site/index.html
+          test "$(stat -c%s site/index.html)" -gt 50000
+          file site/share-cover.jpg
+          file site/share-cover.jpg | grep -qi 'JPEG image data'
+          test "$(stat -c%s site/share-cover.jpg)" -gt 60000
+          ls -lh site
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
