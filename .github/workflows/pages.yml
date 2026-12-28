@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Publish to gh-pages
 
 on:
   push:
@@ -6,45 +6,50 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: gh-pages-publish
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          enablement: true
+          fetch-depth: 0
 
-      - name: Fetch static site files
+      - name: Fetch site files
         run: |
           set -euo pipefail
-          mkdir -p site
-          curl -fsSL --retry 4 --retry-delay 2 -o site/index.html 'https://aka.doubaocdn.com/s/J2ZIDyitn8'
-          curl -fsSL --retry 4 --retry-delay 2 -o site/share-cover.jpg 'https://aka.doubaocdn.com/s/lQEReSV0iy'
-          touch site/.nojekyll
-          grep -q '高速骑行' site/index.html
-          test "$(stat -c%s site/index.html)" -gt 50000
-          file site/share-cover.jpg
-          file site/share-cover.jpg | grep -qi 'JPEG image data'
-          test "$(stat -c%s site/share-cover.jpg)" -gt 60000
-          ls -lh site
+          mkdir -p _site
+          curl -fsSL --retry 4 --retry-delay 2 -o _site/index.html 'https://aka.doubaocdn.com/s/J2ZIDyitn8'
+          curl -fsSL --retry 4 --retry-delay 2 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/lQEReSV0iy'
+          touch _site/.nojekyll
+          grep -q '高速骑行' _site/index.html
+          grep -q 'og:image:secure_url' _site/index.html
+          test "$(stat -c%s _site/index.html)" -gt 50000
+          file _site/share-cover.jpg
+          file _site/share-cover.jpg | grep -qi 'JPEG image data'
+          test "$(stat -c%s _site/share-cover.jpg)" -gt 60000
+          ls -lh _site
 
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: 'site'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to gh-pages branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin gh-pages
+          rm -rf /tmp/ghp
+          git worktree add /tmp/ghp origin/gh-pages
+          cp _site/index.html _site/share-cover.jpg _site/.nojekyll /tmp/ghp/
+          cd /tmp/ghp
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to publish'
+          else
+            git commit -m 'deploy: 高速骑行 网页版与分享封面 [skip ci]'
+            git push origin HEAD:gh-pages
+          fi
