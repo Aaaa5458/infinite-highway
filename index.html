@@ -679,7 +679,7 @@ const BIKE_LIM = RAIL_X - BIKE_HALF_W; // 车身真正接触护栏的横向极�
 const LANES = [-5.4, -1.8, 1.8, 5.4, -7.35, 7.35]; // 四条主车道 + 两侧路肩边缘车道（贴边也有车流/摩托）
 const DASH_CYCLE = 12;
 const DASH_LEN = 6.4;
-const LOOP = 22000;
+const LOOP = 7600;
 const DRAW_FAR = 430;
 /* 画质档位：桌面高画质，手机默认均衡并随实测帧率自动降档，保证可玩流畅 */
 const QUALITY_PRESETS = {
@@ -736,7 +736,7 @@ const state = {
   speed: 80, topSpeed: 80, distance: 0, time: 0,
   bikeX: LANES[1], steer: 0, lean: 0,
   throttle: 0, brake: 0, cruise: false, cruiseTarget: null, soundOn: true, air: null, crashReason: '',
-  viewMode: 'fp', crashT: 0, crashDir: 1, steerVel: 0, zoneKey: '', phaseKey: '',
+  viewMode: 'fp', crashT: 0, crashDir: 1, steerVel: 0, zoneKey: '', phaseKey: '', zoneMix: { city: 1, beach: 0, mountain: 0, country: 0 },
   tunnelMix: 0, tunnelOn: false, nightMix: 0, lightMix: 0, dayMix: 1, duskMix: 0,
   env: { tint: [170, 214, 255, .05], fog: .06, bright: 1.13, cloud: 1.02, warm: 0.25 },
   scrape: 0, railSide: 0, railTilt: 0, scrapeT: 0, lastScrapeSnd: 0, scrapeWarnAt: -9,
@@ -1695,10 +1695,10 @@ const world = {
 function buildWorld() {
   const R = mulberry32(20261228);
   world.trees.length = 0; world.bushes.length = 0; world.lights.length = 0; world.gantries.length = 0; world.billboards.length = 0;
-  // 乔木：两侧各 46，部分成簇形成林带
+  // 乔木/灌木按新环线长度保持约每 90m 一株的密度
   for (let side of [-1, 1]) {
-    for (let i = 0; i < 240; i++) {
-      const s = ((i + R() * .86) / 240) * LOOP;
+    for (let i = 0; i < 96; i++) {
+      const s = ((i + R() * .86) / 96) * LOOP;
       const farF = Math.pow(R(), 1.38);
       const x = side * (14.4 + farF * 58);
       const kind = R() < .5 ? 0 : 1;
@@ -1706,29 +1706,29 @@ function buildWorld() {
       if (R() < .36) world.trees.push({ s: s + 3 + R() * 8, x: x + side * (1.4 + R() * 3.4), h: 5.2 + R() * 4.4, kind: R() < .5 ? 1 : 4, flip: R() > .5 ? -1 : 1 });
     }
     // 近景灌木与草丛：贴护栏外侧，强化速度视差和植被层次
-    for (let i = 0; i < 260; i++) {
-      const s = ((i + R() * .8) / 260) * LOOP;
+    for (let i = 0; i < 120; i++) {
+      const s = ((i + R() * .8) / 120) * LOOP;
       const x = side * (12.45 + R() * 4.4);
       world.bushes.push({ s, x, h: 2.1 + R() * 1.9, kind: 2, flip: R() > .5 ? -1 : 1 });
     }
   }
   // 路灯
-  for (let i = 0; i < 150; i++) {
-    world.lights.push({ s: (i + .3) * (LOOP / 150), side: i % 2 === 0 ? 1 : -1 });
+  for (let i = 0; i < 64; i++) {
+    world.lights.push({ s: (i + .3) * (LOOP / 64), side: i % 2 === 0 ? 1 : -1 });
   }
   // 龙门架
-  world.gantries.push({ s: 820, sub: 'G500 高速', sub2: '最高 500 km/h · 全线 6 车道' });
-  world.gantries.push({ s: 5400, sub: '黄昏滨海路段', sub2: 'COAST ROAD · TOP SPEED 500' });
-  world.gantries.push({ s: 10960, sub: '前方隧道 1.4 km', sub2: 'AUTO HEADLIGHT · 自动大灯' });
-  world.gantries.push({ s: 15800, sub: '高速骑行', sub2: 'G500 HIGHWAY · 6 LANES' });
-  world.gantries.push({ s: 20400, sub: '下一出口  500', sub2: 'KEEP GOING · TOP SPEED 500' });
+  world.gantries.push({ s: 760, sub: 'G500 高速', sub2: '最高 500 km/h · 全线 6 车道' });
+  world.gantries.push({ s: 2200, sub: '黄昏滨海路段', sub2: 'COAST ROAD · TOP SPEED 500' });
+  world.gantries.push({ s: 3180, sub: '前方穿山隧道 0.23 km', sub2: 'AUTO HEADLIGHT · 自动大灯' });
+  world.gantries.push({ s: 5900, sub: '星夜郊野路段', sub2: 'NIGHT RUN · TOP SPEED 500' });
+  world.gantries.push({ s: 7000, sub: '下一出口  500', sub2: 'KEEP GOING · TOP SPEED 500' });
   // 广告牌
-  world.billboards.push({ s: 1500, side: 1, txt: 'TOP 500 KM/H', sub: 'G500 HIGHWAY', tone: 'lime' });
-  world.billboards.push({ s: 4700, side: -1, txt: '500 KM/H', sub: '把油门拧到底', tone: 'white' });
-  world.billboards.push({ s: 6500, side: 1, txt: '黄昏滨海', sub: 'COAST · HIGHWAY 500', tone: 'lime' });
-  world.billboards.push({ s: 10700, side: -1, txt: '进隧道开大灯', sub: '1.4 KM TUNNEL', tone: 'white' });
-  world.billboards.push({ s: 15300, side: 1, txt: '高速骑行', sub: 'HIGHWAY 500', tone: 'lime' });
-  world.billboards.push({ s: 19800, side: -1, txt: '星夜郊野', sub: 'NIGHT RUN · 500', tone: 'white' });
+  world.billboards.push({ s: 620, side: 1, txt: 'TOP 500 KM/H', sub: 'G500 HIGHWAY', tone: 'lime' });
+  world.billboards.push({ s: 1050, side: -1, txt: '500 KM/H', sub: '把油门拧到底', tone: 'white' });
+  world.billboards.push({ s: 2050, side: 1, txt: '黄昏滨海', sub: 'COAST · HIGHWAY 500', tone: 'lime' });
+  world.billboards.push({ s: 3210, side: -1, txt: '进隧道开大灯', sub: 'AUTO LIGHT · 自动大灯', tone: 'white' });
+  world.billboards.push({ s: 5900, side: -1, txt: '星夜郊野', sub: 'NIGHT RUN · 500', tone: 'white' });
+  world.billboards.push({ s: 6900, side: 1, txt: '高速骑行', sub: 'HIGHWAY 500', tone: 'lime' });
 }
 
 const traffic = [];
@@ -2397,8 +2397,8 @@ function startRun(resetBestOverlay) {
   state.mode = 'running';
   state.speed = 80; state.topSpeed = 80; state.distance = 0; state.time = 0;
   state.bikeX = LANES[1]; state.steer = 0; state.lean = 0; state.shake = 0;
-  state.overtakes = 0; state.nearMisses = 0; state.cruise = false; state.air = null; state.crashReason = ''; state.milestones = {}; state.crashT = 0; state.zoneKey = ''; state.phaseKey = '';
-  // 每次开局固定从同一个「白天晴朗高速」开始，无随机场景/无残留上一局环境
+  state.overtakes = 0; state.nearMisses = 0; state.cruise = false; state.air = null; state.crashReason = ''; state.milestones = {}; state.crashT = 0; state.zoneKey = 'city'; state.phaseKey = 'city'; state.zoneMix = { city: 1, beach: 0, mountain: 0, country: 0 };
+  // 每次开局固定从同一个「白天晴朗高速」开始（0–1.4km），无随机场景/无残留上一局环境；之后按里程固定顺序循环
   state.dayMix = 1; state.duskMix = 0; state.nightMix = 0; state.tunnelMix = 0; state.tunnelOn = false; state.lightMix = 0;
   state.env = { tint: ENV_DEFAULT.tint.slice(), fog: ENV_DEFAULT.fog, bright: ENV_DEFAULT.bright, cloud: ENV_DEFAULT.cloud, warm: ENV_DEFAULT.warm };
   state.scrape = 0; state.railSide = 0; state.railTilt = 0; state.scrapeT = 0; state.scrapeWarnAt = -9;
@@ -2627,19 +2627,21 @@ function update(dt, now) {
     if (state.speed >= 499.8 && !ms.m500) { ms.m500 = 1; showToast('500 km/h 极速达成', '最高 500 km/h · 已到达满格', 'warm', 1600); state.shake = Math.max(state.shake, .5); }
     updateTraffic(dt, oldDist);
     const znAt = zoneAt(state.distance);
-    const qzNow = ((state.distance % LOOP) + LOOP) % LOOP;
-    const inTunZoneNow = qzNow >= TUN_A - 40 && qzNow <= TUN_B + 40;
-    // 固定顺序长间隔切换：每 4.5–6.5km 才换一次环境；跳跃滞空或穿山隧道中锁定当前环境，落地/出洞后再开始 5s+ 渐变
-    if (!state.phaseKey) state.phaseKey = znAt.n;
-    if (!state.air && !inTunZoneNow) state.phaseKey = znAt.n;
+    // 纯里程主控、四场景固定顺序循环：0–1.4 city → 1.4–3.1 beach → 3.1–5.3 mountain → 5.3–7.6 country → 回到 city。
+    // 首切 1.4km，之后每 1.7 / 2.2 / 2.3km 切一次；不做随机，也不因滞空/隧道额外拖延到里程之外。
+    state.phaseKey = znAt.n;
     const zk = state.phaseKey;
+    if (!state.zoneKey) state.zoneKey = zk;
     if (zk !== state.zoneKey) {
       state.zoneKey = zk;
       const znLbl = ZONE_DEFS.find(z => z.n === zk) || znAt;
-      if (state.distance > 4) showToast(znLbl.label, znLbl.en, 'warm', 1300);
+      // 只在真正跨段时提示一次；开局 city 已在 startRun 初始化，不会弹初始提示
+      if (state.distance > 200) showToast(znLbl.label, znLbl.en, 'warm', 1250);
     }
-    // 场景平滑缓切（约 5–8s）：天空/雾/光照/色温/云量/环境亮度同步按时间常数插值，绝不硬切
-    const envT = ENV_PRESETS[zk] || ENV_PRESETS.city, ek = 1 - Math.exp(-dt / 2.35);
+    // 场景平滑缓切：时间常数 1.6s，约 5s 完成 95%（天空/雾/光照/色温/路面/场景权重共用同一进度），绝不硬切
+    const envT = ENV_PRESETS[zk] || ENV_PRESETS.city, ek = 1 - Math.exp(-dt / 1.6);
+    const zm = state.zoneMix || (state.zoneMix = { city: 1, beach: 0, mountain: 0, country: 0 });
+    for (const k of ['city', 'beach', 'mountain', 'country']) zm[k] += ((k === zk ? 1 : 0) - zm[k]) * ek;
     for (let i = 0; i < 4; i++) state.env.tint[i] += (envT.tint[i] - state.env.tint[i]) * ek;
     state.env.fog += (envT.fog - state.env.fog) * ek;
     state.env.bright += (envT.bright - state.env.bright) * ek;
@@ -3149,10 +3151,10 @@ function drawBarrierAndRail(rd) {
 ============================================================ */
 /* 固定顺序：晴空白天 → 黄昏 → 穿山隧道 → 夜晚；默认开局永远是第 1 段白天晴朗高速 */
 const ZONE_DEFS = [
-  { a: 0, b: 5500, n: 'city', label: '晴空高速', en: 'CLEAR DAY HIGHWAY' },
-  { a: 5500, b: 11000, n: 'beach', label: '黄昏滨海', en: 'DUSK COAST' },
-  { a: 11000, b: 17000, n: 'mountain', label: '穿山隧道', en: 'MOUNTAIN TUNNEL' },
-  { a: 17000, b: 22000, n: 'country', label: '星夜郊野', en: 'NIGHT COUNTRY' },
+  { a: 0, b: 1400, n: 'city', label: '晴空高速', en: 'CLEAR DAY HIGHWAY' },
+  { a: 1400, b: 3100, n: 'beach', label: '黄昏滨海', en: 'DUSK COAST' },
+  { a: 3100, b: 5300, n: 'mountain', label: '山间公路', en: 'MOUNTAIN PASS' },
+  { a: 5300, b: 7600, n: 'country', label: '星夜郊野', en: 'NIGHT COUNTRY' },
 ];
 const PHASE_PRESETS = {
   city: { day: 1, dusk: 0, night: 0 }, beach: { day: 0, dusk: 1, night: 0 },
@@ -3165,17 +3167,18 @@ const ENV_PRESETS = {
   country:  { tint: [22, 34, 72, .30],    fog: .12, bright: 0.62, cloud: 0.55, warm: 0.08 },
 };
 const ENV_DEFAULT = { tint: [170, 214, 255, .05], fog: .06, bright: 1.13, cloud: 1.02, warm: 0.25 };
-const TUN_A = 11280, TUN_B = 12700; // 1.42km 长隧道：高速也能在洞内完整体验自动大灯与穿越感
+const TUN_A = 3330, TUN_B = 4750; // 1.42km 长隧道：完整落在山间段（3.1–5.3km）内，出洞后仍有 550m 才切到星夜郊野
 function zoneAt(s) {
   const q = ((s % LOOP) + LOOP) % LOOP;
   for (const z of ZONE_DEFS) if (q >= z.a && q < z.b) return z;
   return ZONE_DEFS[3];
 }
 const cityTowers = (() => {
-  const R = mulberry32(77123), arr = [];
+  // 楼群沿 7.6km 环线均匀铺满：场景权重控制淡入淡出，短环线也不会出现空白断层
+  const R = mulberry32(77123), arr = [], NT = Math.ceil(LOOP / 110);
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 60; i++) {
-      const s = 24 + i * 90 + R() * 44;
+    for (let i = 0; i < NT; i++) {
+      const s = ((i + R() * .8) / NT) * LOOP;
       const x = side * (21 + R() * 26);
       arr.push({ s, x, w: 10 + R() * 12, h: 16 + R() * 46, lit: R(), cool: R() < .55, seed: Math.floor(R() * 9999) });
     }
@@ -3185,16 +3188,16 @@ const cityTowers = (() => {
 const beachProps = (() => {
   const R = mulberry32(3341), arr = [];
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 60; i++) arr.push({ s: 5560 + i * 90 + R() * 34, x: side * (14.5 + R() * 7), h: 6.8 + R() * 3.4, lean: side * (.06 + R() * .10), side });
+    for (let i = 0; i < 60; i++) arr.push({ s: ((i + R() * .7) / 60) * LOOP, x: side * (14.5 + R() * 7), h: 6.8 + R() * 3.4, lean: side * (.06 + R() * .10), side });
   }
   return arr;
 })();
 
-function drawPalm(o, d) {
+function drawPalm(o, d, op = 1) {
   const sx = screenX(o.x, d), gy = groundY(o.x, d), s = view.focal / d;
   const hPix = o.h * s, topX = sx + o.lean * hPix * 1.4, topY = gy - hPix;
   if (sx < -160 || sx > W + 160) return;
-  const a = clamp(1 - d / 330, 0, 1);
+  const a = clamp(1 - d / 330, 0, 1) * op;
   if (a <= .01) return;
   ctx.save(); ctx.globalAlpha = a;
   ctx.fillStyle = 'rgba(8,12,10,.28)'; ctx.beginPath(); ctx.ellipse(sx, gy, Math.max(4, 1.8 * s), Math.max(2, .35 * s), 0, 0, Math.PI); ctx.fill();
@@ -3219,7 +3222,7 @@ function drawPalm(o, d) {
   ctx.restore();
 }
 
-function drawCityTowers(rd, now) {
+function drawCityTowers(rd, now, op = 1) {
   const list = [];
   for (const o of cityTowers) { const d = wrapD(o.s, rd); if (d > 4 && d < 360) list.push({ d, o }); }
   list.sort((a, b) => b.d - a.d);
@@ -3229,7 +3232,8 @@ function drawCityTowers(rd, now) {
     const bx = screenX(o.x, d), by = groundY(o.x, d), tx = bx, ty = roadProjectLine(o.x, d, o.h)[1];
     const hw = o.w * .5 * f, top = ty;
     if (d < 30) continue;
-    const alpha = clamp((360 - d) / 80, 0, 1);
+    const alpha = clamp((360 - d) / 80, 0, 1) * op;
+    if (alpha <= .01) continue;
     ctx.save(); ctx.globalAlpha = alpha;
     // 侧立面（深色，带夕阳暖边）
     const sideW = hw * (o.x > 0 ? -.38 : .38);
@@ -3290,7 +3294,8 @@ function drawCitySkyline(now) {
   ctx.fillStyle = sm; ctx.fillRect(0, hy - H * .10, W, H * .13);
 }
 
-function drawBeachEnv(rd, now) {
+function drawBeachEnv(rd, now, op = 1) {
+  ctx.save(); ctx.globalAlpha *= op;
   const near = view.near, hy = view.horizon;
   // 海面（左右两侧，从护栏外侧向远处延伸）
   for (const side of [-1, 1]) {
@@ -3322,7 +3327,7 @@ function drawBeachEnv(rd, now) {
     const x = side * (17.5 + R() * 4.5);
     const sx = screenX(x, d), gy = groundY(x, d), f = view.focal / d;
     const a = clamp(1 - d / 150, 0, 1); if (a <= .02) continue;
-    ctx.save(); ctx.globalAlpha = a;
+    ctx.save(); ctx.globalAlpha = a * op;
     // 伞杆
     ctx.strokeStyle = '#d9d2c2'; ctx.lineWidth = Math.max(1, .10 * f); ctx.beginPath(); ctx.moveTo(sx, gy); ctx.lineTo(sx, gy - 2.3 * f); ctx.stroke();
     // 伞面（橙白条纹）
@@ -3336,7 +3341,8 @@ function drawBeachEnv(rd, now) {
     }
     ctx.restore();
   }
-  for (const o of beachProps) { const d = wrapD(o.s, rd); if (d > 3 && d < 240) drawPalm(o, d); }
+  for (const o of beachProps) { const d = wrapD(o.s, rd); if (d > 3 && d < 240) drawPalm(o, d, op); }
+  ctx.restore();
 }
 
 function drawPortalMountain(rd, now) {
@@ -3538,15 +3544,19 @@ function drawTunnelInterior(rd, now) {
   }
 }
 
+function zoneW(n) {
+  const m = state.zoneMix;
+  return clamp((m && m[n]) || 0, 0, 1);
+}
 function drawScenery(now) {
   const rd = state.mode === 'menu' ? state.menuScroll : state.distance;
-  const zn = zoneAt(rd);
-  if (zn.n === 'city') {
-    drawCitySkyline(now);
-    drawCityTowers(rd, now);
-  } else if (zn.n === 'beach') {
-    drawBeachEnv(rd, now);
+  const wc = zoneW('city'), wb = zoneW('beach');
+  // 建筑/海滨按场景权重在约 5s 内淡入淡出，避免在边界一帧硬切
+  if (wc > .008) {
+    ctx.save(); ctx.globalAlpha = wc; drawCitySkyline(now); ctx.restore();
+    drawCityTowers(rd, now, wc);
   }
+  if (wb > .008) drawBeachEnv(rd, now, wb);
   // 接近山体隧道：画山与洞口；进洞后不再画山
   const q = ((rd % LOOP) + LOOP) % LOOP;
   if (q < TUN_A || q > TUN_B) drawPortalMountain(rd, now); else view.portalD = 0;
@@ -3557,15 +3567,17 @@ function wrapD(s, rd) { return ((s - rd) % LOOP + LOOP) % LOOP; }
 function drawRoadside(now) {
   const rd = state.mode === 'menu' ? state.menuScroll : state.distance;
   const items = [];
-  for (const tr of world.trees) {
-    const d = wrapD(tr.s, rd);
-    const zn = zoneAt(rd + d).n;
-    if ((zn === 'country' || zn === 'mountain') && d > 3.2 && d < DRAW_FAR) items.push({ type: 'tree', d, o: tr });
-  }
-  for (const bu of world.bushes) {
-    const d = wrapD(bu.s, rd);
-    const zn = zoneAt(rd + d).n;
-    if ((zn === 'country' || zn === 'mountain') && d > 2.7 && d < 170) items.push({ type: 'tree', d, o: bu });
+  // 植被按山间+郊野权重平滑淡入淡出：海滩→山间渐显，郊野→城市渐隐
+  const wt = clamp(zoneW('mountain') + zoneW('country'), 0, 1);
+  if (wt > .008) {
+    for (const tr of world.trees) {
+      const d = wrapD(tr.s, rd);
+      if (d > 3.2 && d < DRAW_FAR) items.push({ type: 'tree', d, o: tr, op: wt });
+    }
+    for (const bu of world.bushes) {
+      const d = wrapD(bu.s, rd);
+      if (d > 2.7 && d < 170) items.push({ type: 'tree', d, o: bu, op: wt });
+    }
   }
   for (const lt of world.lights) {
     const d = wrapD(lt.s, rd);
@@ -3589,12 +3601,12 @@ function drawRoadside(now) {
   for (let i = 0; i < behind.length; i++) drawRoadsideItem(behind[i]);
 }
 function drawRoadsideItem(it) {
-  if (it.type === 'tree') drawTree(it.o, it.d);
+  if (it.type === 'tree') drawTree(it.o, it.d, it.op == null ? 1 : it.op);
   else if (it.type === 'light') drawLight(it.o, it.d);
   else if (it.type === 'gantry') return; // 龙门架会遮挡上方时速 HUD，改由两侧广告牌/隧道门拱承担路标
   else if (it.type === 'billboard') drawBillboard(it.o, it.d);
 }
-function drawTree(o, d) {
+function drawTree(o, d, op = 1) {
   const s = view.focal / d;
   const px = screenX(o.x, d), gy = groundY(o.x, d);
   const hPix = o.h * s;
@@ -3607,11 +3619,11 @@ function drawTree(o, d) {
   const wPix = hPix * (tSw / tSh);
   // 地面阴影
   if (d < 150) {
-    ctx.fillStyle = `rgba(8,16,13,${clamp(.4 - d / 600, .06, .36)})`;
+    ctx.fillStyle = `rgba(8,16,13,${clamp(.4 - d / 600, .06, .36) * op})`;
     ctx.beginPath(); ctx.ellipse(px, gy, wPix * .36, Math.max(2, hPix * .025), 0, 0, TAU); ctx.fill();
   }
   ctx.save();
-  ctx.globalAlpha = clamp((DRAW_FAR - d) / 80, 0, 1);
+  ctx.globalAlpha = clamp((DRAW_FAR - d) / 80, 0, 1) * op;
   const tDraw = tReady ? tImg : sprite;
   if (o.flip < 0) { ctx.translate(px, 0); ctx.scale(-1, 1); ctx.drawImage(tDraw, -wPix / 2, gy - hPix, wPix, hPix); }
   else ctx.drawImage(tDraw, px - wPix / 2, gy - hPix, wPix, hPix);
@@ -5047,6 +5059,17 @@ function drawEnvGrade() {
   ctx.globalCompositeOperation = 'soft-light';
   if (e.tint && e.tint[3] > .001) ctx.fillStyle = `rgba(${e.tint[0]|0},${e.tint[1]|0},${e.tint[2]|0},${clamp(e.tint[3] * 1.15, 0, .36)})`, ctx.fillRect(0, 0, W, H);
   if (dusk > .02) { ctx.fillStyle = `rgba(255,146,84,${.18 * dusk})`; ctx.fillRect(0, 0, W, H); }
+  // 路面色温随场景权重缓切：城市冷灰、滨海暖金、山间青绿、郊野深蓝（叠加软光，随 5s 渐变同步）
+  const zmR = state.zoneMix || { city: 1, beach: 0, mountain: 0, country: 0 };
+  const roadTints = { city: [150, 195, 255, .05], beach: [255, 150, 80, .13], mountain: [70, 125, 105, .12], country: [40, 60, 130, .18] };
+  let rW = 0, rR = 0, rG = 0, rB = 0;
+  for (const k of ['city', 'beach', 'mountain', 'country']) { const t = roadTints[k], w = (zmR[k] || 0) * t[3]; rW += w; rR += t[0] * w; rG += t[1] * w; rB += t[2] * w; }
+  if (rW > .003) {
+    const rg = ctx.createLinearGradient(0, view.horizon + H * .04, 0, H);
+    const rc = `rgba(${rR / rW | 0},${rG / rW | 0},${rB / rW | 0},${clamp(rW * 1.05, 0, .24)})`;
+    rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(.28, rc); rg.addColorStop(1, rc);
+    ctx.fillStyle = rg; ctx.fillRect(0, view.horizon + H * .04, W, H - view.horizon);
+  }
   // 夜晚整体蓝调（source-over 轻微压暗）
   ctx.globalCompositeOperation = 'source-over';
   if (night > .02) { ctx.fillStyle = `rgba(7,12,30,${.34 * night})`; ctx.fillRect(0, 0, W, H); }
