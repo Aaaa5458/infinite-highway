@@ -25,13 +25,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/JPOFEz8IiS'
+          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/J1B4mbjVcl'
           curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/WT3ZCcu43H'
           touch _site/.nojekyll
           grep -q '高速骑行' _site/index.html
-          grep -q 'v15 · 2026-12-29' _site/index.html
-          grep -q '同步中…（写入后回读核验）' _site/index.html
-          grep -q 'LB_TIMEOUT = 15000' _site/index.html
+          grep -q 'v16 · 2026-12-29' _site/index.html
+          grep -q '主备双写后回读核验' _site/index.html
+          grep -q 'mantledb.sh/v2/aaaa5458-highway-lb/players' _site/index.html
+          grep -q 'LB_TIMEOUT = 12000' _site/index.html
           grep -q 'og:image:secure_url' _site/index.html
           test "$(stat -c%s _site/index.html)" -gt 50000
           file _site/share-cover.jpg
