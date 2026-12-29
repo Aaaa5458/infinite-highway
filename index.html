@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v22 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v23 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -2443,19 +2443,19 @@ function pickTrafficSprite(lane, forceVariant) {
     if (r < .62) pool = trafficSprites.filter(t => t.variant === 'moto');
     else pool = trafficSprites.filter(t => ['car', 'sports', 'suv', 'van', 'pickup', 'minitruck', 'moto', 'hatch', 'coupe'].includes(t.variant) && t.worldW <= 2.35);
   }
-  else if (r < 0.06) pool = trafficSprites.filter(t => t.variant === 'flatbed');
-  else if (r < 0.12) pool = trafficSprites.filter(t => t.variant === 'truck');
-  else if (r < 0.19) pool = trafficSprites.filter(t => t.variant === 'bus');
-  else if (r < 0.27) pool = trafficSprites.filter(t => t.variant === 'van');
-  else if (r < 0.34) pool = trafficSprites.filter(t => t.variant === 'pickup');
-  else if (r < 0.41) pool = trafficSprites.filter(t => t.variant === 'minitruck');
-  else if (r < 0.49) pool = trafficSprites.filter(t => t.variant === 'hatch');
-  else if (r < 0.56) pool = trafficSprites.filter(t => t.variant === 'coupe');
-  else if (r < 0.61) pool = trafficSprites.filter(t => t.variant === 'limo');
-  else if (r < 0.67) pool = trafficSprites.filter(t => t.variant === 'rv');
-  else if (r < 0.76) pool = trafficSprites.filter(t => t.variant === 'suv');
-  else if (r < 0.84) pool = trafficSprites.filter(t => t.variant === 'sports');
-  else if (r < 0.92) pool = trafficSprites.filter(t => t.variant === 'moto');
+  else if (r < 0.12) pool = trafficSprites.filter(t => t.variant === 'flatbed');
+  else if (r < 0.18) pool = trafficSprites.filter(t => t.variant === 'truck');
+  else if (r < 0.25) pool = trafficSprites.filter(t => t.variant === 'bus');
+  else if (r < 0.33) pool = trafficSprites.filter(t => t.variant === 'van');
+  else if (r < 0.40) pool = trafficSprites.filter(t => t.variant === 'pickup');
+  else if (r < 0.47) pool = trafficSprites.filter(t => t.variant === 'minitruck');
+  else if (r < 0.55) pool = trafficSprites.filter(t => t.variant === 'hatch');
+  else if (r < 0.62) pool = trafficSprites.filter(t => t.variant === 'coupe');
+  else if (r < 0.67) pool = trafficSprites.filter(t => t.variant === 'limo');
+  else if (r < 0.73) pool = trafficSprites.filter(t => t.variant === 'rv');
+  else if (r < 0.82) pool = trafficSprites.filter(t => t.variant === 'suv');
+  else if (r < 0.90) pool = trafficSprites.filter(t => t.variant === 'sports');
+  else if (r < 0.95) pool = trafficSprites.filter(t => t.variant === 'moto');
   else pool = trafficSprites.filter(t => t.variant === 'car');
   if (!pool || !pool.length) pool = trafficSprites.filter(t => t.variant === 'car');
   return pool[Math.floor(trafficRnd() * pool.length)] || trafficSprites[0];
@@ -2565,7 +2565,8 @@ function resetTraffic() {
   const init = [
     { d: 78, v: 'moto', l: 5 }, { d: 128, v: 'moto', l: 4 }, { d: 150, v: 'van', l: 0 },
     { d: 215, v: 'flatbed', l: 2 }, { d: 286, v: 'suv', l: 3 }, { d: 360, v: 'pickup', l: 5 },
-    { d: 470, v: 'moto', l: 4 }, { d: 540, v: 'truck', l: 0 }, { d: 640, v: 'bus', l: 3 },
+    { d: 420, v: 'flatbed', l: 0 }, { d: 470, v: 'moto', l: 4 }, { d: 540, v: 'truck', l: 0 },
+    { d: 640, v: 'bus', l: 3 }, { d: 705, v: 'flatbed', l: 1 },
     { d: 760, v: 'sports', l: 2 }, { d: 860, v: 'car', l: 5 }, { d: 940, v: 'minitruck', l: 4 },
   ];
   for (const it of init) {
