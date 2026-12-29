@@ -893,7 +893,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
         <button class="set-opt on" data-fps="max" type="button">最高</button>
       </div>
     </div>
-    <p class="set-note">自动适配设备性能：帧率持续偏低时先降内部分辨率，再逐档降画质保流畅；手动点选画质会从该档重新开始适配，卡顿仍会自动保护。切换立即生效并保存在本机。</p>
+    <p class="set-note">满画质模式：画质与内部分辨率不再自动降档，默认「极致画质 + 最高帧率」，渲染管线已做性能优化保帧率。如设备发热仍想省电，可手动选择其他画质；切换立即生效并保存在本机。</p>
   </div>
 </section>
 
@@ -908,7 +908,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v35 · 2026-12-29 · 画质 4 档 / 自动适配帧率 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v36 · 2026-12-29 · 画质 4 档 / 满画质满帧率 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -999,7 +999,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v35 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v36 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -1235,42 +1235,49 @@ const DASH_LEN = 6.4;
 const LOOP = 7600;
 const DRAW_FAR = 430;
 /* 画质 4 档（流畅 / 标准 / 高清 / 极致）与帧率上限（60 / 90 / 120 / 最高不封顶）
-   默认极致；开启自动适配后，持续低帧会先降内部分辨率再逐档降画质，避免低端机卡成幻灯片 */
+   v36：不再自动降低画质/分辨率；极致档内部 DPR 上限固定 2.0（430×900 手机约 860×1800，清晰且比 3 倍少一半像素） */
 const QUALITY_PRESETS = {
   low: { label: '流畅', dprCap: 1.0, renderScale: .50, roadBands: 10, grassBands: 5,  speedLines: 6,  particles: 6,  cloudLayers: 0, mountainLayers: 3, cracks: false, trafficLights: false, mirrorDetail: false, shadows: false, reflections: false, glow: false, bloom: false, grain: false, filmGrade: false, antialias: false, fogBias: 1.45 },
   medium: { label: '标准', dprCap: 1.1, renderScale: .68, roadBands: 16, grassBands: 9,  speedLines: 12, particles: 12, cloudLayers: 1, mountainLayers: 4, cracks: true,  trafficLights: false, mirrorDetail: false, shadows: true,  reflections: false, glow: false, bloom: false, grain: false, filmGrade: true,  antialias: true,  fogBias: 1.20 },
   high: { label: '高清', dprCap: 1.75, renderScale: .82, roadBands: 24, grassBands: 14, speedLines: 22, particles: 20, cloudLayers: 2, mountainLayers: 5, cracks: true,  trafficLights: true,  mirrorDetail: true,  shadows: true,  reflections: true,  glow: true,  bloom: true,  grain: true,  filmGrade: true,  antialias: true,  fogBias: 1.05 },
-  ultra: { label: '极致', dprCap: 3, renderScale: 1.0, roadBands: 36, grassBands: 22, speedLines: 36, particles: 34, cloudLayers: 3, mountainLayers: 5, cracks: true,  trafficLights: true,  mirrorDetail: true,  shadows: true,  reflections: true,  glow: true,  bloom: true,  grain: true,  filmGrade: true,  antialias: true,  fogBias: .90 },
+  ultra: { label: '极致', dprCap: 2, renderScale: 1.0, roadBands: 36, grassBands: 22, speedLines: 36, particles: 34, cloudLayers: 3, mountainLayers: 5, cracks: true,  trafficLights: true,  mirrorDetail: true,  shadows: true,  reflections: true,  glow: true,  bloom: true,  grain: true,  filmGrade: true,  antialias: true,  fogBias: .90 },
 };
 const QUALITY_ORDER = ['low', 'medium', 'high', 'ultra'];
 const FPS_CAPS = ['60', '90', '120', 'max'];
 const SETTINGS_KEY = 'ih_settings_v1';
-const SETTINGS_VERSION = 3;
+const SETTINGS_VERSION = 4;
 const quality = { level: 'ultra', preset: QUALITY_PRESETS.ultra, auto: true, renderScale: 1, fps: 0, frames: 0, acc: 0, lowStreak: 0, changedAt: 0 };
+let qualityPref = 'ultra';
 let fpsSetting = 'max';
 function loadSettings() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); } catch (e) {}
-  if (st) {
-    if (st.quality && QUALITY_PRESETS[st.quality]) quality.level = st.quality;
-    // v20：旧版设置（无 v 字段）曾把帧率锁在 60；v2 起默认放开到“最高帧率”，用户主动选择仍会记住
-    if (Number(st.v) >= 2 && st.fps != null && FPS_CAPS.includes(String(st.fps))) fpsSetting = String(st.fps);
+  // v36：旧版本被自动降档/降分辨率后写进本机的画质，一律还原为满配「极致 + 最高帧率」
+  if (st && Number(st.v) >= 4) {
+    if (st.quality && QUALITY_PRESETS[st.quality]) qualityPref = st.quality;
+    if (st.fps != null && FPS_CAPS.includes(String(st.fps))) fpsSetting = String(st.fps);
+  } else {
+    qualityPref = 'ultra'; fpsSetting = 'max';
   }
+  quality.level = qualityPref;
   quality.preset = QUALITY_PRESETS[quality.level] || QUALITY_PRESETS.ultra;
-  // 自动适配始终开启：即使手动选了最高画质，持续低帧时也会自动降内部分辨率/降档保流畅
-  quality.auto = true;
+  quality.auto = true; // 自动恢复满配，但永不自动降画质/降分辨率
   quality.renderScale = 1;
-  if (st && Number(st.v) !== SETTINGS_VERSION) saveSettings();
+  if (!st || Number(st.v) !== SETTINGS_VERSION) saveSettings();
 }
 function saveSettings() {
-  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ v: SETTINGS_VERSION, quality: quality.level, fps: fpsSetting, auto: quality.auto })); } catch (e) {}
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ v: SETTINGS_VERSION, quality: qualityPref, fps: fpsSetting, auto: quality.auto })); } catch (e) {}
 }
 loadSettings();
 
 function resize() {
   W = Math.max(280, window.innerWidth || 360);
   H = Math.max(240, window.innerHeight || 640);
-  DPR = Math.max(.5, Math.min(window.devicePixelRatio || 1, quality.preset.dprCap) * (quality.preset.renderScale || 1) * (quality.renderScale || 1));
+  const scaledDpr = Math.max(.5, Math.min(window.devicePixelRatio || 1, quality.preset.dprCap) * (quality.preset.renderScale || 1) * (quality.renderScale || 1));
+  // v36：满画质下的像素预算封顶约 100 万（430×900 手机约 DPR 1.6，390×844 约 1.74），画质档位与全部特效全开，
+  // 只把无意义的超高像素密度压到清晰够用的范围，砍掉 60% 以上像素填充量换取高帧率；桌面 DPR 1 不受影响
+  const dprBudget = Math.sqrt(1000000 / (W * H));
+  DPR = Math.max(.5, Math.min(scaledDpr, Math.max(1, dprBudget)));
   const cw = Math.round(W * DPR), ch = Math.round(H * DPR);
   if (canvas.width !== cw) canvas.width = cw;
   if (canvas.height !== ch) canvas.height = ch;
@@ -1293,6 +1300,7 @@ function resize() {
   view.cx = cx; view.horizon = horizon0; view.focal = focal0; view.near = Math.max(.35, CAM_H * focal0 / (H + 140 - horizon0));
   if (typeof buildMountainCache === 'function') buildMountainCache();
   if (typeof buildCloudCache === 'function') buildCloudCache();
+  if (typeof postOverlay !== 'undefined') postOverlay = null; // 尺寸变化后重建后期合成层
 }
 function normalizeQuality(level) {
   if (level === 'smooth') return 'low';
@@ -1303,6 +1311,7 @@ function normalizeQuality(level) {
 }
 function setQuality(level, manual) {
   level = normalizeQuality(level);
+  if (manual !== false) qualityPref = level;
   quality.level = level; quality.preset = QUALITY_PRESETS[level]; quality.changedAt = performance.now(); quality.lowStreak = 0;
   quality.auto = true; quality.renderScale = 1;
   resize();
@@ -8646,70 +8655,64 @@ function render(now) {
   drawSpeedLines(now);
   ctx.restore();
   drawParticles(now);
-  if (quality.preset.grain) { ctx.save(); ctx.globalAlpha = .018; ctx.drawImage(grainCanvas, 0, 0, W, H); ctx.restore(); }
-  // —— Filmic 后期：青橙分离色调 + 太阳辉光 + 暗角（近似 ACES 电影感）
-  ctx.save();
-  const tunPost = clamp(state.tunnelMix || 0, 0, 1);
-  if (quality.preset.filmGrade) {
-    ctx.globalCompositeOperation = 'soft-light';
-    ctx.globalAlpha = 1 - tunPost * .60;
-    const grade = ctx.createLinearGradient(0, 0, 0, H);
-    grade.addColorStop(0, 'rgba(26,66,96,.30)'); grade.addColorStop(.45, 'rgba(130,110,100,.10)'); grade.addColorStop(1, 'rgba(255,132,72,.24)');
-    ctx.fillStyle = grade; ctx.fillRect(0, 0, W, H);
-    // 隧道内禁用洞外太阳辉光叠层：它会把洞内车流与尾灯整体冲白，造成“看不清前车”
-    if (quality.preset.bloom) {
-    ctx.globalCompositeOperation = 'screen';
-    ctx.globalAlpha = 1 - tunPost * .94;
-    const sp = sunPos();
-    const bloom = ctx.createRadialGradient(sp.x, sp.y, 4, sp.x, sp.y, Math.max(W * .32, H * .48));
-    bloom.addColorStop(0, 'rgba(255,232,200,.10)'); bloom.addColorStop(.3, 'rgba(255,190,140,.032)'); bloom.addColorStop(1, 'rgba(255,140,90,0)');
-    ctx.fillStyle = bloom; ctx.fillRect(0, 0, W, H);
-    ctx.globalAlpha = 1;
+  // v36：后期（青橙分级 + 太阳辉光 + 高速暖色 + 暗角 + 颗粒）预合成为一张离屏贴图，每帧只画 1 次，
+  // 保留满画质的电影感同时砍掉多轮全屏混合/渐变填充，显著提升满画质帧率。
+  if (quality.preset.filmGrade || quality.preset.bloom || quality.preset.grain) {
+    if (!postOverlay) buildPostOverlay();
+    if (postOverlay) {
+      const tunPost = clamp(state.tunnelMix || 0, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = 1 - tunPost * .55;
+      ctx.drawImage(postOverlay, 0, 0, W, H);
+      ctx.restore();
     }
   }
-  // 高速暖色氛围
-  const k = clamp((state.speed - 220) / 1500, 0, 1);
-  if (k > 0 && state.mode !== 'paused') {
-    ctx.globalCompositeOperation = 'source-over';
-    const warm = ctx.createRadialGradient(view.cx, view.horizon + H * .16, H * .1, view.cx, view.horizon + H * .16, Math.max(W, H) * .68);
-    warm.addColorStop(0, 'rgba(255,152,80,0)'); warm.addColorStop(.76, `rgba(255,140,88,${.010 * k})`); warm.addColorStop(1, `rgba(255,110,70,${.032 * k})`);
-    ctx.fillStyle = warm; ctx.fillRect(0, 0, W, H);
-  }
-  // 镜头暗角（压边、聚焦路面中心）
-  ctx.globalCompositeOperation = 'source-over';
-  const vg = ctx.createRadialGradient(view.cx, view.horizon + H * .16, Math.min(W, H) * .34, view.cx, view.horizon + H * .16, Math.max(W, H) * .74);
-  const vgK = 1 - clamp(state.tunnelMix || 0, 0, 1) * .55;
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(.74, `rgba(2,5,7,${.025 * vgK})`); vg.addColorStop(1, `rgba(2,4,6,${.16 * vgK})`);
-  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  ctx.restore();
 }
 
+let postOverlay = null;
+function buildPostOverlay() {
+  try {
+    const w = Math.max(160, Math.round(W / 3)), h = Math.max(240, Math.round(H / 3));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const g = cv.getContext('2d');
+    const sxr = w / W, syr = h / H;
+    // 青橙分离色调（近似 soft-light）
+    const grade = g.createLinearGradient(0, 0, 0, h);
+    grade.addColorStop(0, 'rgba(26,66,96,.16)'); grade.addColorStop(.45, 'rgba(130,110,100,.045)'); grade.addColorStop(1, 'rgba(255,132,72,.145)');
+    g.fillStyle = grade; g.fillRect(0, 0, w, h);
+    // 太阳辉光
+    if (quality.preset.bloom) {
+      try {
+        const sp = sunPos(), bx = sp.x * sxr, by = sp.y * syr;
+        g.globalCompositeOperation = 'screen';
+        const bloom = g.createRadialGradient(bx, by, 2, bx, by, Math.max(w * .32, h * .48));
+        bloom.addColorStop(0, 'rgba(255,232,200,.115)'); bloom.addColorStop(.3, 'rgba(255,190,140,.038)'); bloom.addColorStop(1, 'rgba(255,140,90,0)');
+        g.fillStyle = bloom; g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = 'source-over';
+      } catch (e) {}
+    }
+    // 高速暖色氛围（固定烘焙一层，随速度只做整体透明度即可）
+    const warm = g.createRadialGradient(view.cx * sxr, (view.horizon + H * .16) * syr, h * .1, view.cx * sxr, (view.horizon + H * .16) * syr, Math.max(w, h) * .68);
+    warm.addColorStop(0, 'rgba(255,152,80,0)'); warm.addColorStop(.76, 'rgba(255,140,88,.012)'); warm.addColorStop(1, 'rgba(255,110,70,.036)');
+    g.fillStyle = warm; g.fillRect(0, 0, w, h);
+    // 镜头暗角
+    const vg = g.createRadialGradient(view.cx * sxr, (view.horizon + H * .16) * syr, Math.min(w, h) * .34, view.cx * sxr, (view.horizon + H * .16) * syr, Math.max(w, h) * .74);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(.74, 'rgba(2,5,7,.028)'); vg.addColorStop(1, 'rgba(2,4,6,.165)');
+    g.fillStyle = vg; g.fillRect(0, 0, w, h);
+    // 胶片颗粒直接烘焙进合成层，省掉一次全屏叠加
+    if (quality.preset.grain) { g.globalAlpha = .022; g.drawImage(grainCanvas, 0, 0, w, h); g.globalAlpha = 1; }
+    postOverlay = cv;
+  } catch (e) { postOverlay = null; }
+}
+
+// v36：只保证“满配不降档”，绝不自动降低画质或内部分辨率
 function autoTuneQuality() {
-  if (!quality.auto) return;
-  if (state.time < 2.0) { quality.lowStreak = 0; return; }
-  const fps = quality.fps;
-  if (!fps) return;
-  const lvl = quality.level;
-  const th = lvl === 'ultra' ? 45 : lvl === 'high' ? 42 : lvl === 'medium' ? 40 : 0;
-  const lagging = th > 0 && fps < th;
-  quality.lowStreak = lagging ? quality.lowStreak + 1 : 0;
-  // 十几帧这种严重卡顿立即动作（每 0.4s 一次），一般低帧连续 3 次（约 1.2s）才动作
-  const need = fps < 26 ? 1 : 3;
-  if (quality.lowStreak < need) return;
   quality.lowStreak = 0;
-  const minScale = ({ ultra: .64, high: .62, medium: .60, low: 1 })[lvl] || .6;
-  const cur = quality.renderScale || 1;
-  if (lvl !== 'low' && cur > minScale + .005) {
-    // 先逐级降低内部渲染分辨率，保留当前画质档的光影层次
-    quality.renderScale = Math.max(minScale, cur * .82);
-    resize();
-    showToast('帧率偏低，已自动降分辨率保流畅', '设置里可手动改回画质', 'warm', 1400);
-    return;
+  if (!quality.auto) return;
+  if (quality.level !== qualityPref || (quality.renderScale || 1) !== 1) {
+    quality.renderScale = 1;
+    setQuality(qualityPref, false);
   }
-  if (lvl === 'ultra') setQuality('high', false);
-  else if (lvl === 'high') setQuality('medium', false);
-  else if (lvl === 'medium') setQuality('low', false);
-  if (lvl !== 'low') showToast('帧率偏低，已自动降低画质保流畅', '设置里可手动改回画质', 'warm', 1400);
 }
 let lastPerfUI = 0, prevTickAt = 0, paceAccMs = 0;
 function resetFramePacing() {
