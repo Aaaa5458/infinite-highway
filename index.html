@@ -159,9 +159,10 @@ body.touch.running .touch-controls{display:block;opacity:1}
 .panel.slim .eyebrow{justify-content:center}
 .panel.slim .title{font-size:clamp(36px,6vw,54px)}
 .panel.slim .lead{margin-left:auto;margin-right:auto}
-.crash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 4px;text-align:left}
+.crash-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:22px 0 4px;text-align:left}
+@media (min-width:560px){.crash-stats{grid-template-columns:repeat(4,1fr)}}
 .crash-stats div{border:1px solid rgba(255,255,255,.11);border-radius:11px;background:rgba(255,255,255,.04);padding:11px 12px}
-.crash-stats small{display:block;font-size:9px;letter-spacing:.12em;color:rgba(255,255,255,.52);margin-bottom:4px}
+.crash-stats small{display:block;font-size:9px;letter-spacing:.12em;color:rgba(255,255,255,.52);margin-bottom:4px;white-space:nowrap}
 .crash-stats strong{display:block;font-size:21px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums}
 .crash-stats strong em{font-style:normal;font-size:9px;font-weight:700;color:rgba(255,255,255,.46);margin-left:3px}
 .panel.danger::before{background:linear-gradient(90deg,var(--danger),rgba(255,122,47,.7),rgba(214,255,63,.6))}
@@ -892,7 +893,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
         <button class="set-opt on" data-fps="max" type="button">最高</button>
       </div>
     </div>
-    <p class="set-note">默认「极致画质 + 最高帧率」：按屏幕刷新率跑满 rAF，不再自动降频降档。切换立即生效并保存在本机；游戏中点顶部「设置」会先暂停，关闭后自动继续。</p>
+    <p class="set-note">自动适配设备性能：帧率持续偏低时先降内部分辨率，再逐档降画质保流畅；手动点选画质会从该档重新开始适配，卡顿仍会自动保护。切换立即生效并保存在本机。</p>
   </div>
 </section>
 
@@ -907,7 +908,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v34 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v35 · 2026-12-29 · 画质 4 档 / 自动适配帧率 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -998,7 +999,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v34 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v35 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -1025,7 +1026,8 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="crash-stats">
       <div><small>本局里程</small><strong><span id="crashDist">0.00</span><em>KM</em></strong></div>
       <div><small>最高时速</small><strong><span id="crashTop">0</span><em>KM/H</em></strong></div>
-      <div><small>超车 / 贴身</small><strong><span id="crashPass">0</span> / <span id="crashNear">0</span></strong></div>
+      <div><small>平均时速</small><strong><span id="crashAvg">0</span><em>KM/H</em></strong></div>
+      <div><small>超车/贴身</small><strong><span id="crashPass">0</span> / <span id="crashNear">0</span></strong></div>
     </div>
     <div class="crash-score">
       <small>本局总积分 / RUN SCORE</small>
@@ -1233,7 +1235,7 @@ const DASH_LEN = 6.4;
 const LOOP = 7600;
 const DRAW_FAR = 430;
 /* 画质 4 档（流畅 / 标准 / 高清 / 极致）与帧率上限（60 / 90 / 120 / 最高不封顶）
-   默认均为最高，不自动降档；每档通过内部分辨率 + 云层/远山/路纹/阴影/反射/泛光/粒子/抗锯齿产生肉眼可见差异 */
+   默认极致；开启自动适配后，持续低帧会先降内部分辨率再逐档降画质，避免低端机卡成幻灯片 */
 const QUALITY_PRESETS = {
   low: { label: '流畅', dprCap: 1.0, renderScale: .50, roadBands: 10, grassBands: 5,  speedLines: 6,  particles: 6,  cloudLayers: 0, mountainLayers: 3, cracks: false, trafficLights: false, mirrorDetail: false, shadows: false, reflections: false, glow: false, bloom: false, grain: false, filmGrade: false, antialias: false, fogBias: 1.45 },
   medium: { label: '标准', dprCap: 1.1, renderScale: .68, roadBands: 16, grassBands: 9,  speedLines: 12, particles: 12, cloudLayers: 1, mountainLayers: 4, cracks: true,  trafficLights: false, mirrorDetail: false, shadows: true,  reflections: false, glow: false, bloom: false, grain: false, filmGrade: true,  antialias: true,  fogBias: 1.20 },
@@ -1243,24 +1245,25 @@ const QUALITY_PRESETS = {
 const QUALITY_ORDER = ['low', 'medium', 'high', 'ultra'];
 const FPS_CAPS = ['60', '90', '120', 'max'];
 const SETTINGS_KEY = 'ih_settings_v1';
-const SETTINGS_VERSION = 2;
-const quality = { level: 'ultra', preset: QUALITY_PRESETS.ultra, auto: false, renderScale: 1, fps: 0, frames: 0, acc: 0, lowStreak: 0, changedAt: 0 };
+const SETTINGS_VERSION = 3;
+const quality = { level: 'ultra', preset: QUALITY_PRESETS.ultra, auto: true, renderScale: 1, fps: 0, frames: 0, acc: 0, lowStreak: 0, changedAt: 0 };
 let fpsSetting = 'max';
 function loadSettings() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); } catch (e) {}
   if (st) {
     if (st.quality && QUALITY_PRESETS[st.quality]) quality.level = st.quality;
-    // v20：旧版设置（无 v 字段）曾把帧率锁在 60；升级后一次性忽略旧 fps 并默认放开到“最高帧率”，之后用户主动选择仍会记住
-    if (Number(st.v) === SETTINGS_VERSION && st.fps != null && FPS_CAPS.includes(String(st.fps))) fpsSetting = String(st.fps);
+    // v20：旧版设置（无 v 字段）曾把帧率锁在 60；v2 起默认放开到“最高帧率”，用户主动选择仍会记住
+    if (Number(st.v) >= 2 && st.fps != null && FPS_CAPS.includes(String(st.fps))) fpsSetting = String(st.fps);
   }
   quality.preset = QUALITY_PRESETS[quality.level] || QUALITY_PRESETS.ultra;
-  quality.auto = false;
+  // 自动适配始终开启：即使手动选了最高画质，持续低帧时也会自动降内部分辨率/降档保流畅
+  quality.auto = true;
   quality.renderScale = 1;
   if (st && Number(st.v) !== SETTINGS_VERSION) saveSettings();
 }
 function saveSettings() {
-  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ v: SETTINGS_VERSION, quality: quality.level, fps: fpsSetting })); } catch (e) {}
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ v: SETTINGS_VERSION, quality: quality.level, fps: fpsSetting, auto: quality.auto })); } catch (e) {}
 }
 loadSettings();
 
@@ -1301,7 +1304,7 @@ function normalizeQuality(level) {
 function setQuality(level, manual) {
   level = normalizeQuality(level);
   quality.level = level; quality.preset = QUALITY_PRESETS[level]; quality.changedAt = performance.now(); quality.lowStreak = 0;
-  quality.auto = false; quality.renderScale = 1;
+  quality.auto = true; quality.renderScale = 1;
   resize();
   saveSettings();
   if (typeof resetFramePacing === 'function') resetFramePacing();
@@ -4418,7 +4421,7 @@ async function submitScore(auto) {
   setSubmitRetry(false);
   const s = state.crashStats || { top: state.topSpeed, dist: state.distance, score: liveScore() };
   const sScore = s.score == null ? liveScore() : s.score;
-  const runAvg = state.time > 1 && +s.dist > 0 ? clamp(Math.round((+s.dist * 3.6) / state.time), 0, MAX_SPEED) : 0;
+  const runAvg = s.avg != null ? clamp(Math.round(+s.avg || 0), 0, MAX_SPEED) : (state.time > 1 && +s.dist > 0 ? clamp(Math.round((+s.dist * 3.6) / state.time), 0, MAX_SPEED) : 0);
   recordFor(playerId, playerName, s.top, s.dist, sScore, runAvg || (lbPlayers[playerId] && lbPlayers[playerId].avg) || 0);
   const rec = sanitizeRec(Object.assign({}, lbPlayers[playerId], { n: playerName, top: clamp(Math.round(+s.top || 0), 0, MAX_SPEED), avg: runAvg || (lbPlayers[playerId] && lbPlayers[playerId].avg) || 0, dist: Math.max(0, +s.dist || 0), score: sScore, at: Date.now() }));
   lbPlayers[playerId] = rec;
@@ -4707,21 +4710,47 @@ function mpCheckCleanFinish() {
     crash('finish', { clean: true });
   }
 }
+function mpRivalState(p) {
+  const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  let st = mp.rstate[p.i];
+  const rawX = clamp(+p.x || 0, -8, 8);
+  if (!st) {
+    st = { x: rawX, tx: rawX, at: now, wasC: !!p.c, wasF: !!p.f, d: null, v: clamp(+p.v || 0, 0, MAX_SPEED), err: 0, rx: 0, dAt: now };
+    mp.rstate[p.i] = st;
+  }
+  return st;
+}
 function mpRivalDistance(p) {
   const target = +(mp.room.set && mp.room.set.dist) || 0;
-  let d = +p.d || 0;
-  if (mp.room.st === 'racing' && !p.f && !p.c) {
-    const age = clamp((Date.now() - (mp.lastRoomAt || Date.now())) / 1000, 0, 0.35);
-    d += (+p.v || 0) / 3.6 * age;
+  const raw = +p.d || 0;
+  if (mp.room.st !== 'racing' || p.f || p.c) return target > 0 ? Math.min(raw, target) : raw;
+  const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  const st = mpRivalState(p);
+  const rx = +p._rx || 0;
+  if (st.d == null) {
+    st.d = raw; st.v = clamp(+p.v || 0, 0, MAX_SPEED); st.err = 0; st.rx = rx; st.dAt = now;
+  } else if (rx && st.rx !== rx) {
+    st.rx = rx;
+    const nv = clamp(+p.v || 0, 0, MAX_SPEED);
+    st.v += (nv - st.v) * .35;
+    // 把「新快照位置 + 传输耗时」和当前显示位置之间的误差攒起来，由每一帧平滑吸收，不再每 0.1 秒跳一下
+    const since = Math.max(0, (now - rx) / 1000);
+    const predicted = raw + (nv / 3.6) * Math.min(since, .35);
+    st.err = clamp(predicted - st.d, -12, 12);
   }
-  if (target > 0) d = Math.min(d, target);
-  return d;
+  let dt = Math.max(0, (now - st.dAt) / 1000);
+  st.dAt = now;
+  dt = Math.min(dt, .06); // 切后台回来不瞬移
+  if (now - st.rx > 650) st.v *= Math.exp(-dt * 8); // 断线时预测逐步停下，不无限前飘
+  st.d += (st.v / 3.6) * dt;
+  const k = 1 - Math.exp(-dt * 8);
+  st.d += st.err * k;
+  st.err *= (1 - k);
+  return target > 0 ? Math.min(st.d, target) : st.d;
 }
 function mpRivalSmoothX(p, now) {
   const raw = clamp(+p.x || 0, -8, 8);
-  const pid = p.i;
-  let st = mp.rstate[pid];
-  if (!st) { st = { x: raw, tx: raw, at: now || performance.now() }; mp.rstate[pid] = st; }
+  const st = mpRivalState(p);
   const tNow = now || performance.now();
   const dt = Math.min(0.06, Math.max(0, (tNow - st.at) / 1000));
   st.at = tNow; st.tx = raw;
@@ -4735,11 +4764,19 @@ function mpCheckRivalCollision() {
   const pid = mpPid();
   const ps = mp.room.ps || [];
   for (const p of ps) {
-    if (p.i === pid || !p.on || p.f || p.c) continue;
+    if (p.i === pid || !p.on) continue;
+    const st = mpRivalState(p);
     const rd = mpRivalDistance(p) - state.distance;
-    if (Math.abs(rd) >= 2.0) continue;
     const dx = (+p.x || 0) - state.bikeX;
-    if (Math.abs(dx) < 0.76) { crash('rival'); return; }
+    const hit = Math.abs(rd) < 2.0 && Math.abs(dx) < 0.76;
+    const justCrashed = !!p.c && !st.wasC;
+    st.wasC = !!p.c; st.wasF = !!p.f;
+    if (p.c || p.f) {
+      // 对手刚撞车/被撞：如果两车此刻正贴在一起，视为互相碰撞，自己也一起撞车（避免先算到的那一方单方面“死”）
+      if (justCrashed && hit) { crash('rival'); return; }
+      continue;
+    }
+    if (hit) { crash('rival'); return; }
   }
 }
 function mpOnLocalFinish(clean) {
@@ -4778,6 +4815,13 @@ function mpOnMessage(msg) {
   mp.inRoom = true;
   mp.room = msg;
   mp.lastRoomAt = Date.now();
+  // 给每个玩家标记本机收到快照的时间，用于对手位置的平滑外推（避免 10Hz 快照一顿一顿）
+  const rxAt = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  if (Array.isArray(msg.ps)) {
+    for (const pp of msg.ps) {
+      try { pp._rx = rxAt; } catch (e) {}
+    }
+  }
   mpUnbusy();
   if (msg.st === 'countdown') {
     if (mp.raceId !== msg.rid && mp.cdRid !== msg.rid) {
@@ -4996,14 +5040,15 @@ function drawMpRivals(now) {
   const list = [];
   for (const p of mp.room.ps) {
     if (p.i === pid || !p.on || p.f || p.c) continue;
-    const fd = mpRivalDistance(p) - state.distance;
-    if (fd > 1.35 && fd < 330) list.push({ p, fd });
+    const dRv = mpRivalDistance(p);
+    const fd = dRv - state.distance;
+    if (fd > 1.35 && fd < 330) list.push({ p, fd, dRv });
   }
   list.sort((a, b) => b.fd - a.fd);
-  for (const { p, fd } of list) {
+  for (const { p, fd, dRv } of list) {
     const color = MP_RIVAL_COLORS[((p.rk || 1) - 1) % MP_RIVAL_COLORS.length];
     const rx = mpRivalSmoothX(p, now);
-    const car = { x: rx, worldW: 0.94, bodyL: 2.35, mstyle: 0, color: color, lc: false };
+    const car = { x: rx, worldW: 0.94, bodyL: 2.35, mstyle: 0, color: color, lc: false, s: dRv };
     const alpha = clamp((330 - fd) / 70, 0, 1) * 0.94;
     if (alpha <= 0.01) continue;
     drawMoto(car, fd, alpha);
@@ -5164,7 +5209,8 @@ function crash(reason, finishInfo) {
   state.crashAt = performance.now();
   const cBase = runBaseScore(state), cPick = Math.min(MAX_TOTAL_SCORE, state.pickupScore || 0), cStunt = Math.min(MAX_TOTAL_SCORE, state.stuntScore || 0);
   const cScore = Math.min(MAX_TOTAL_SCORE, cBase + cPick + cStunt);
-  state.crashStats = { dist: state.distance, top: state.topSpeed, pass: state.overtakes, near: state.nearMisses, base: cBase, pickup: cPick, stunt: cStunt, score: cScore, reward: 0, finishClean: cleanFinish };
+  const cAvg = state.time > 1 && state.distance > 0 ? clamp(Math.round((state.distance * 3.6) / state.time), 0, MAX_SPEED) : 0;
+  state.crashStats = { dist: state.distance, top: state.topSpeed, avg: cAvg, pass: state.overtakes, near: state.nearMisses, base: cBase, pickup: cPick, stunt: cStunt, score: cScore, reward: 0, finishClean: cleanFinish };
   // 结算瞬间入账“可用积分”钱包（只入账一次；不扣排行榜历史最高；失败回归不重复入账）
   state.crashStats.reward = bankRunReward(cScore);
   if (typeof mpOnLocalFinish === 'function') mpOnLocalFinish(cleanFinish);
@@ -5198,6 +5244,7 @@ function crash(reason, finishInfo) {
     }
     $('crashDist').textContent = (s.dist / 1000).toFixed(2);
     $('crashTop').textContent = fmtInt(s.top);
+    const avgEl = $('crashAvg'); if (avgEl) avgEl.textContent = fmtInt(s.avg == null ? 0 : s.avg);
     $('crashPass').textContent = s.pass;
     $('crashNear').textContent = s.near;
     const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
@@ -8639,29 +8686,30 @@ function render(now) {
 
 function autoTuneQuality() {
   if (!quality.auto) return;
-  if (state.time < 2.5) { quality.lowStreak = 0; return; }
+  if (state.time < 2.0) { quality.lowStreak = 0; return; }
   const fps = quality.fps;
-  const lagging = quality.level === 'high' ? fps < 42 : quality.level === 'medium' ? fps < 40 : false;
+  if (!fps) return;
+  const lvl = quality.level;
+  const th = lvl === 'ultra' ? 45 : lvl === 'high' ? 42 : lvl === 'medium' ? 40 : 0;
+  const lagging = th > 0 && fps < th;
   quality.lowStreak = lagging ? quality.lowStreak + 1 : 0;
-  if (quality.lowStreak >= 3) {
-    quality.lowStreak = 0;
-    if (quality.level === 'high') {
-      // 桌面高画质：先动态降低内部渲染分辨率，保留云层/裂缝/灯光等写实特性，不粗暴掉档
-      if ((quality.renderScale || 1) > .64) {
-        quality.renderScale = Math.max(.62, (quality.renderScale || 1) * .82);
-        resize();
-        showToast('已自动调整内部分辨率保流畅', 'ADAPTIVE RESOLUTION · HIGH', '', 1800);
-      } else {
-        quality.level = 'medium'; quality.preset = QUALITY_PRESETS.medium;
-        resize();
-        showToast('已切换均衡画质保流畅', 'AUTO QUALITY · MEDIUM', '', 1800);
-      }
-    } else if (quality.level === 'medium') {
-      quality.level = 'low'; quality.preset = QUALITY_PRESETS.low;
-      resize();
-      showToast('已切换流畅画质保帧率', 'AUTO QUALITY · LOW', '', 1800);
-    }
+  // 十几帧这种严重卡顿立即动作（每 0.4s 一次），一般低帧连续 3 次（约 1.2s）才动作
+  const need = fps < 26 ? 1 : 3;
+  if (quality.lowStreak < need) return;
+  quality.lowStreak = 0;
+  const minScale = ({ ultra: .64, high: .62, medium: .60, low: 1 })[lvl] || .6;
+  const cur = quality.renderScale || 1;
+  if (lvl !== 'low' && cur > minScale + .005) {
+    // 先逐级降低内部渲染分辨率，保留当前画质档的光影层次
+    quality.renderScale = Math.max(minScale, cur * .82);
+    resize();
+    showToast('帧率偏低，已自动降分辨率保流畅', '设置里可手动改回画质', 'warm', 1400);
+    return;
   }
+  if (lvl === 'ultra') setQuality('high', false);
+  else if (lvl === 'high') setQuality('medium', false);
+  else if (lvl === 'medium') setQuality('low', false);
+  if (lvl !== 'low') showToast('帧率偏低，已自动降低画质保流畅', '设置里可手动改回画质', 'warm', 1400);
 }
 let lastPerfUI = 0, prevTickAt = 0, paceAccMs = 0;
 function resetFramePacing() {
@@ -8692,6 +8740,7 @@ function frame(now) {
       quality.fps = cap > 0 ? Math.min(measured, cap + 1) : Math.min(measured, 999);
       quality.acc = 0; quality.frames = 0;
       updatePerfUI();
+      if (state.mode === 'running') { try { autoTuneQuality(); } catch (e) {} }
     }
   }
   update(dt, now);
@@ -8721,7 +8770,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
 
 // 调试 / 自动化测试接口（不影响游戏）
 window.__game = {
-  state, traffic, world, quality, TEX, setQuality, resize, setFpsCap, openSettingsPanel, closeSettingsPanel, updatePerfUI,
+  state, traffic, world, quality, TEX, setQuality, resize, setFpsCap, openSettingsPanel, closeSettingsPanel, updatePerfUI, autoTuneQuality, mpRivalDistance, mpCheckRivalCollision,
   getSettings: () => ({ quality: quality.level, fps: fpsSetting }),
   start: startGame, startRun: startRun, restart: restartGame, pause: pauseGame, crash,
   perf: () => ({ fps: quality.fps, level: quality.level, fpsCap: fpsSetting, auto: quality.auto, renderScale: +(quality.renderScale || 1).toFixed(2), W, H, DPR: +DPR.toFixed(2), canvas: [canvas.width, canvas.height], preset: quality.preset, portrait }),
