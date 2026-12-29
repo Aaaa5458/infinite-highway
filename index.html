@@ -901,7 +901,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v20 · 2026-12-29 · 画质 4 档 / 帧率最高 · 阿里云主同步 + 备用 / 回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v24 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v23 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v24 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -2443,19 +2443,19 @@ function pickTrafficSprite(lane, forceVariant) {
     if (r < .62) pool = trafficSprites.filter(t => t.variant === 'moto');
     else pool = trafficSprites.filter(t => ['car', 'sports', 'suv', 'van', 'pickup', 'minitruck', 'moto', 'hatch', 'coupe'].includes(t.variant) && t.worldW <= 2.35);
   }
-  else if (r < 0.12) pool = trafficSprites.filter(t => t.variant === 'flatbed');
-  else if (r < 0.18) pool = trafficSprites.filter(t => t.variant === 'truck');
-  else if (r < 0.25) pool = trafficSprites.filter(t => t.variant === 'bus');
-  else if (r < 0.33) pool = trafficSprites.filter(t => t.variant === 'van');
-  else if (r < 0.40) pool = trafficSprites.filter(t => t.variant === 'pickup');
-  else if (r < 0.47) pool = trafficSprites.filter(t => t.variant === 'minitruck');
-  else if (r < 0.55) pool = trafficSprites.filter(t => t.variant === 'hatch');
-  else if (r < 0.62) pool = trafficSprites.filter(t => t.variant === 'coupe');
-  else if (r < 0.67) pool = trafficSprites.filter(t => t.variant === 'limo');
-  else if (r < 0.73) pool = trafficSprites.filter(t => t.variant === 'rv');
-  else if (r < 0.82) pool = trafficSprites.filter(t => t.variant === 'suv');
-  else if (r < 0.90) pool = trafficSprites.filter(t => t.variant === 'sports');
-  else if (r < 0.95) pool = trafficSprites.filter(t => t.variant === 'moto');
+  else if (r < 0.20) pool = trafficSprites.filter(t => t.variant === 'flatbed');
+  else if (r < 0.26) pool = trafficSprites.filter(t => t.variant === 'truck');
+  else if (r < 0.33) pool = trafficSprites.filter(t => t.variant === 'bus');
+  else if (r < 0.41) pool = trafficSprites.filter(t => t.variant === 'van');
+  else if (r < 0.48) pool = trafficSprites.filter(t => t.variant === 'pickup');
+  else if (r < 0.55) pool = trafficSprites.filter(t => t.variant === 'minitruck');
+  else if (r < 0.63) pool = trafficSprites.filter(t => t.variant === 'hatch');
+  else if (r < 0.70) pool = trafficSprites.filter(t => t.variant === 'coupe');
+  else if (r < 0.75) pool = trafficSprites.filter(t => t.variant === 'limo');
+  else if (r < 0.80) pool = trafficSprites.filter(t => t.variant === 'rv');
+  else if (r < 0.87) pool = trafficSprites.filter(t => t.variant === 'suv');
+  else if (r < 0.93) pool = trafficSprites.filter(t => t.variant === 'sports');
+  else if (r < 0.97) pool = trafficSprites.filter(t => t.variant === 'moto');
   else pool = trafficSprites.filter(t => t.variant === 'car');
   if (!pool || !pool.length) pool = trafficSprites.filter(t => t.variant === 'car');
   return pool[Math.floor(trafficRnd() * pool.length)] || trafficSprites[0];
@@ -2568,6 +2568,7 @@ function resetTraffic() {
     { d: 420, v: 'flatbed', l: 0 }, { d: 470, v: 'moto', l: 4 }, { d: 540, v: 'truck', l: 0 },
     { d: 640, v: 'bus', l: 3 }, { d: 705, v: 'flatbed', l: 1 },
     { d: 760, v: 'sports', l: 2 }, { d: 860, v: 'car', l: 5 }, { d: 940, v: 'minitruck', l: 4 },
+    { d: 1030, v: 'flatbed', l: 3 }, { d: 1260, v: 'flatbed', l: 2 }, { d: 1480, v: 'flatbed', l: 1 },
   ];
   for (const it of init) {
     if (typeof mpEdgeEnabled === 'function' && !mpEdgeEnabled() && it.l >= 4) continue;
@@ -3892,10 +3893,10 @@ function updateRankStatus() {
   const mine = rows.findIndex(p => p.pid === playerId);
   const base = '共 ' + rows.length + ' 位玩家' + (mine >= 0 ? ' · 我的排名 第 ' + (mine + 1) + ' 名' : ' · 你还没有上榜');
   let txt;
-  if (lbSyncState === 'syncing') txt = '同步中… 正在重试/核验中 · 本机缓存 ' + rows.length + ' 条';
-  else if (lbSyncState === 'ok') txt = '已同步到阿里云服务器 · ' + base;
-  else if (lbSyncState === 'backup') txt = '已同步到备用线路（非阿里云服务器），正在补齐阿里云主榜 · ' + base;
-  else if (navigator.onLine === false || lbSyncState === 'offline') txt = '当前离线 · 显示本机 ' + rows.length + ' 条成绩；联网后会自动同步';
+  if (lbSyncState === 'syncing') txt = '正在同步至服务器数据库… · 本机缓存 ' + rows.length + ' 条';
+  else if (lbSyncState === 'ok') txt = '已同步至服务器数据库 · ' + base;
+  else if (lbSyncState === 'backup') txt = '已同步至服务器数据库 · ' + base;
+  else if (navigator.onLine === false || lbSyncState === 'offline') txt = '当前离线 · 显示本机 ' + rows.length + ' 条成绩；联网后会自动同步至服务器数据库';
   else if (lbSyncState === 'error') {
     const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
     txt = (to ? '排行榜响应超时' : '排行榜服务暂时连不上') + ' · 显示本机缓存 ' + rows.length + ' 条';
@@ -4174,7 +4175,7 @@ async function runAllSync(reason) {
   lbLastErr = null;
   lbSyncState = 'syncing';
   updateRankStatus(); syncButtons();
-  if (wasSubmit) { setSubmitHint('正在同步…', ''); setSubmitRetry(false); }
+  if (wasSubmit) { setSubmitHint('正在同步至服务器数据库…', ''); setSubmitRetry(false); }
   try {
     const rr = await readRemoteLB();
     const hadAnomaly = rr.rawAnomaly;
@@ -4200,7 +4201,7 @@ async function runAllSync(reason) {
     }
     saveLocalLB(); renderRank();
     const needWrite = hadPending || hadAnomaly || anyBehind || lbBackupBehind;
-    if (wasSubmit) setSubmitHint('正在同步…（阿里云主榜提交并回读核验）', '');
+    if (wasSubmit) setSubmitHint('正在同步至服务器数据库…（提交并回读核验）', '');
     if (needWrite) {
       const explicit = hadPending ? snapshot : sanitizePlayers(lbPlayers);
       const res = await putLB(explicit);
@@ -4220,9 +4221,9 @@ async function runAllSync(reason) {
     if (wasSubmit || hadPending) {
       const mine = sortedLB().findIndex(p => p.pid === playerId);
       if (lbSyncState === 'backup') {
-        setSubmitHint('已同步到备用线路（非阿里云服务器）' + (mine >= 0 ? ' · 当前第 ' + (mine + 1) + ' 名' : ''), 'ok');
+        setSubmitHint('已同步至服务器数据库' + (mine >= 0 ? ' · 当前第 ' + (mine + 1) + ' 名' : ''), 'ok');
       } else {
-        setSubmitHint(mine >= 0 ? ('已同步到阿里云服务器 · 成绩已上榜！当前全网第 ' + (mine + 1) + ' 名') : '已同步到阿里云服务器 · 成绩已记录', 'ok');
+        setSubmitHint(mine >= 0 ? ('已同步至服务器数据库 · 成绩已上榜！当前全网第 ' + (mine + 1) + ' 名') : '已同步至服务器数据库 · 成绩已记录', 'ok');
       }
       setSubmitRetry(false);
     }
@@ -4253,10 +4254,10 @@ async function fetchLB() {
 async function retrySync() {
   if (lbBusy) return false;
   const hadPending = pendingCount() > 0;
-  if (hadPending) setSubmitHint('正在同步…', '');
+  if (hadPending) setSubmitHint('正在同步至服务器数据库…', '');
   const ok = await allSync(hadPending ? 'submit' : 'fetch');
   if (!ok && hadPending) {
-    if (navigator.onLine === false || lbSyncState === 'offline') setSubmitHint('当前离线，本机成绩已保存；联网后会自动同步', 'err');
+    if (navigator.onLine === false || lbSyncState === 'offline') setSubmitHint('当前离线，本机成绩已保存；联网后会自动同步至服务器数据库', 'err');
     else {
       const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
       setSubmitHint((to ? '排行榜线路响应超时' : '排行榜暂时连不上') + '，本机已保存，稍后自动补传', 'err');
@@ -4279,7 +4280,7 @@ async function submitScore(auto) {
   if (inp) inp.value = playerName;
   const ca = $('crashAuto'); if (ca) ca.textContent = '成绩自动提交排行榜 · 昵称：' + playerName;
   // 提交前先让用户看到“正在同步…”，再进入读取远端/写入流程
-  setSubmitHint('正在同步…', '');
+  setSubmitHint('正在同步至服务器数据库…', '');
   setSubmitRetry(false);
   const s = state.crashStats || { top: state.topSpeed, dist: state.distance, score: liveScore() };
   const sScore = s.score == null ? liveScore() : s.score;
@@ -4301,7 +4302,7 @@ function onRunEnd() {
   recordFor(playerId, playerName, s.top, s.dist, s.score == null ? liveScore() : s.score, runAvgEnd);
   const ca = $('crashAuto'); if (ca) ca.textContent = '成绩自动提交排行榜 · 昵称：' + playerName;
   // 撞车结算自动提交：先显示「正在同步…」，失败由 pendingRec 持久化并自动补传
-  setSubmitHint('正在同步…', '');
+  setSubmitHint('正在同步至服务器数据库…', '');
   submitScore(true).catch(() => {});
 }
 /* ============================================================
@@ -7332,7 +7333,7 @@ function drawCockpitProcedural(now) {
   const sp = run ? state.speed : 0;
   const vib = run ? clamp(sp / 1800, 0, 1) : 0;
   const bob = Math.sin(t * 43) * 1.3 * vib + Math.sin(t * 67 + 1.3) * .6 * vib + (Math.random() - .5) * state.shake * 8;
-  const lean = state.steer * (portrait ? .07 : .055);
+  const lean = state.steer * (portrait ? .038 : .030);
   const cxShift = state.steer * 5;
   ctx.save();
   ctx.translate(view.cx + cxShift + (Math.random() - .5) * state.shake * 6, H + 24 + bob);
@@ -7842,51 +7843,63 @@ function shopCss(c, a, mixW, mixB) {
   if (mixB) { r *= (1 - mixB); g *= (1 - mixB); b *= (1 - mixB); }
   return `rgba(${Math.round(r)},${Math.round(g)},${Math.round(b)},${a == null ? 1 : a})`;
 }
-/* 第一视角真实手套/袖口：握把处可见的护块手套 + 骑行服袖口（随装备换色，布局不挡视野中心） */
+/* 第一视角真实手套/袖口：手套真正包住握把，随车把转向一起联动（随装备换色） */
 function drawRiderGlove(g, cx, cy, gw, gh, side, cfg) {
   const gc = shopRgb(cfg.glove.color), gac = cfg.glove.accent, sc = shopRgb(cfg.suit.color), sac = cfg.suit.accent;
-  g.save(); g.translate(cx, cy); g.rotate(side * .13);
-  // 骑行服袖口：从画面下缘伸向手腕（外下侧）
-  const sx = side * gw * .10;
-  g.beginPath(); g.moveTo(sx - gw * .42, gh * .10); g.lineTo(sx + gw * .42, gh * .03); g.lineTo(sx + gw * .70, gh * 1.95); g.lineTo(sx - gw * .62, gh * 2.05); g.closePath();
-  const sg = g.createLinearGradient(-gw * .5, gh * .1, gw * .5, gh * 1.6);
-  sg.addColorStop(0, shopCss(sc, 1, .16)); sg.addColorStop(.45, shopCss(sc, 1, .04)); sg.addColorStop(1, shopCss(sc, 1, 0, .45));
+  g.save(); g.translate(cx, cy);
+  // 骑行服袖口：从画面下外缘伸向手腕，在握把下方自然收口
+  const sleeve = [[-gw * .40, gh * .16], [gw * .40, gh * .10], [side * gw * 1.02 + gw * .46, gh * 2.35], [side * gw * 1.02 - gw * .46, gh * 2.35]];
+  g.beginPath(); g.moveTo(sleeve[0][0], sleeve[0][1]); for (let i = 1; i < sleeve.length; i++) g.lineTo(sleeve[i][0], sleeve[i][1]); g.closePath();
+  const sg = g.createLinearGradient(-gw * .5, gh * .1, side * gw * .8, gh * 1.8);
+  sg.addColorStop(0, shopCss(sc, 1, .22)); sg.addColorStop(.38, shopCss(sc, 1, .06)); sg.addColorStop(1, shopCss(sc, 1, 0, .52));
   g.fillStyle = sg; g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = Math.max(1.2, gw * .028); g.stroke();
-  g.strokeStyle = shopCss(shopRgb(sac), .92); g.lineWidth = Math.max(1.8, gw * .055); g.beginPath(); g.moveTo(sx - gw * .32, gh * .42); g.lineTo(sx + gw * .36, gh * .33); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = Math.max(1, gw * .022); g.beginPath(); g.moveTo(sx - gw * .27, gh * .54); g.lineTo(sx + gw * .34, gh * .46); g.stroke();
-  // 投影
-  g.fillStyle = 'rgba(0,0,0,.34)'; g.beginPath(); g.ellipse(-side * gw * .02, gh * .18, gw * .50, gh * .48, 0, 0, TAU); g.fill();
-  // 手掌 + 手指（俯视握把）：主色渐变保留高光
-  const pg = g.createLinearGradient(-gw * .5, -gh * .6, gw * .42, gh * .55);
-  pg.addColorStop(0, shopCss(gc, 1, .34)); pg.addColorStop(.28, shopCss(gc, 1, .12)); pg.addColorStop(.62, shopCss(gc, 1, 0)); pg.addColorStop(1, shopCss(gc, 1, 0, .48));
-  g.fillStyle = pg; rr(g, -gw * .48, -gh * .56, gw * .98, gh * 1.02, gw * .23); g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.62)'; g.lineWidth = Math.max(1.3, gw * .032); rr(g, -gw * .48, -gh * .56, gw * .98, gh * 1.02, gw * .23); g.stroke();
-  // 四指（卷握把的圆柱指节）
+  g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = Math.max(1.2, gw * .03); g.stroke();
+  // 袖口反光条与缝线
+  g.strokeStyle = shopCss(shopRgb(sac), .95); g.lineWidth = Math.max(1.8, gw * .058); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-gw * .26 + side * gw * .12, gh * .52); g.lineTo(gw * .24 + side * gw * .28, gh * .44); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = Math.max(1, gw * .024); g.beginPath(); g.moveTo(-gw * .22 + side * gw * .16, gh * .64); g.lineTo(gw * .18 + side * gw * .32, gh * .56); g.stroke();
+  // 手腕投影：压住握把上沿，表现手是握在车把上而不是悬空
+  g.fillStyle = 'rgba(0,0,0,.42)'; g.beginPath(); g.ellipse(0, gh * .06, gw * .53, gh * .30, 0, 0, TAU); g.fill();
+  // 手套本体沿握把角度旋转，四指顺握把向下包覆
+  g.save(); g.rotate(side * .20);
+  // 手背主体（深色护块 + 高光，保留皮质体积感）
+  const pg = g.createLinearGradient(-gw * .52, -gh * .62, gw * .42, gh * .42);
+  pg.addColorStop(0, shopCss(gc, 1, .38)); pg.addColorStop(.25, shopCss(gc, 1, .15)); pg.addColorStop(.62, shopCss(gc, 1, .02)); pg.addColorStop(1, shopCss(gc, 1, 0, .52));
+  g.fillStyle = pg; rr(g, -gw * .46, -gh * .55, gw * .92, gh * .74, gw * .19); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.66)'; g.lineWidth = Math.max(1.3, gw * .034); rr(g, -gw * .46, -gh * .55, gw * .92, gh * .74, gw * .19); g.stroke();
+  // 四指：圆柱指节包住握把下半圈（长短错落、指缝暗线、指背高光）
   for (let i = 0; i < 4; i++) {
-    const fx = -gw * .39 + i * gw * .225, fy = gh * .26 + Math.abs(i - 1.5) * gh * .03;
-    const fg = g.createLinearGradient(fx, fy, fx + gw * .2, fy + gh * .3);
-    fg.addColorStop(0, shopCss(gc, 1, .22)); fg.addColorStop(.55, shopCss(gc, 1, .02)); fg.addColorStop(1, shopCss(gc, 1, 0, .5));
-    g.fillStyle = fg; rr(g, fx, fy, gw * .20, gh * .34, gw * .075); g.fill();
-    g.strokeStyle = 'rgba(0,0,0,.52)'; g.lineWidth = Math.max(1, gw * .026); rr(g, fx, fy, gw * .20, gh * .34, gw * .075); g.stroke();
-    g.fillStyle = shopCss(gc, .55, .55); rr(g, fx + gw * .025, fy + gh * .035, gw * .15, gh * .055, gw * .03); g.fill(); // 指背高光
+    const fx = -gw * .43 + i * gw * .215, fl = gh * (.34 + (i === 1 || i === 2 ? .06 : 0));
+    const fy = gh * .06 + Math.abs(i - 1.5) * gh * .018;
+    const fg = g.createLinearGradient(fx + gw * .02, fy, fx + gw * .21, fy + fl);
+    fg.addColorStop(0, shopCss(gc, 1, .30)); fg.addColorStop(.36, shopCss(gc, 1, .08)); fg.addColorStop(.72, shopCss(gc, 1, 0)); fg.addColorStop(1, shopCss(gc, 1, 0, .58));
+    g.fillStyle = fg; rr(g, fx, fy, gw * .205, fl, gw * .085); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,.62)'; g.lineWidth = Math.max(1, gw * .026); rr(g, fx, fy, gw * .205, fl, gw * .085); g.stroke();
+    g.fillStyle = shopCss(gc, .62, .56); rr(g, fx + gw * .035, fy + gh * .035, gw * .135, gh * .050, gw * .025); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.36)'; rr(g, fx + gw * .045, fy + fl * .70, gw * .12, gh * .028, gw * .014); g.fill(); // 指节折痕
   }
-  // 拇指（内侧）
-  g.save(); g.rotate(-side * .48); const tg = g.createLinearGradient(-gw * .2, 0, gw * .25, gh * .4);
-  tg.addColorStop(0, shopCss(gc, 1, .24)); tg.addColorStop(1, shopCss(gc, 1, 0, .42)); g.fillStyle = tg; rr(g, side * gw * .32, -gh * .48, gw * .26, gh * .58, gw * .12); g.fill(); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = Math.max(1, gw * .026); rr(g, side * gw * .32, -gh * .48, gw * .26, gh * .58, gw * .12); g.stroke(); g.restore();
-  // 碳纤护块 / 指关节护壳 + 涂装色饰线
-  g.fillStyle = 'rgba(8,11,13,.86)'; rr(g, -gw * .38, -gh * .48, gw * .72, gh * .32, gw * .10); g.fill();
-  g.fillStyle = shopCss(shopRgb(gac), .9); rr(g, -gw * .34, -gh * .45, gw * .64, gh * .065, gw * .03); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.28)'; rr(g, -gw * .33, -gh * .39, gw * .56, gh * .05, gw * .025); g.fill();
-  g.fillStyle = shopCss(gc, .95, .48); g.beginPath(); g.ellipse(-side * gw * .16, gh * .06, gw * .16, gh * .15, -.25, 0, TAU); g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = Math.max(1, gw * .022); g.stroke();
+  // 拇指（内侧压住握把上圈）
+  g.save(); g.rotate(-side * .42);
+  const tg = g.createLinearGradient(-gw * .2, 0, gw * .25, gh * .4); tg.addColorStop(0, shopCss(gc, 1, .30)); tg.addColorStop(1, shopCss(gc, 1, 0, .46));
+  g.fillStyle = tg; rr(g, -side * gw * .58, -gh * .38, gw * .28, gh * .58, gw * .13); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.56)'; g.lineWidth = Math.max(1, gw * .028); rr(g, -side * gw * .58, -gh * .38, gw * .28, gh * .58, gw * .13); g.stroke();
+  g.restore();
+  // 碳纤指节护壳 + 涂装色饰线 + 铆钉高光
+  g.fillStyle = 'rgba(7,10,12,.92)'; rr(g, -gw * .38, -gh * .47, gw * .72, gh * .29, gw * .10); g.fill();
+  g.strokeStyle = 'rgba(190,210,225,.28)'; g.lineWidth = Math.max(1, gw * .018); rr(g, -gw * .36, -gh * .45, gw * .68, gh * .25, gw * .085); g.stroke();
+  g.fillStyle = shopCss(shopRgb(gac), .95); rr(g, -gw * .33, -gh * .43, gw * .62, gh * .062, gw * .03); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.34)'; rr(g, -gw * .32, -gh * .37, gw * .54, gh * .042, gw * .021); g.fill();
+  g.fillStyle = shopCss(gc, .96, .50); g.beginPath(); g.ellipse(side * gw * .12, gh * .007, gw * .15, gh * .12, -.25, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.36)'; g.lineWidth = Math.max(1, gw * .022); g.stroke();
+  g.restore();
   g.restore();
 }
 function drawCockpitGloves(g, dw, dh, portraitMode, cfg) {
-  const w = portraitMode ? dw * .105 : dw * .070;
-  const h = portraitMode ? dh * .070 : dh * .082;
-  const lx = portraitMode ? -dw * .32 : -dw * .285, rx = portraitMode ? dw * .32 : dw * .285;
-  const y = portraitMode ? -dh * .335 : -dh * .305;
+  // 坐标直接对齐素材里的左右握把中心（见 cockpit_portrait / cockpit_wide），手套不再悬在车把上方
+  const w = portraitMode ? dw * .100 : dw * .086;
+  const h = portraitMode ? dh * .086 : dh * .105;
+  const lx = portraitMode ? -dw * .369 : -dw * .266, rx = portraitMode ? dw * .360 : dw * .256;
+  const y = portraitMode ? -dh * .2625 : -dh * .167;
   drawRiderGlove(g, lx, y, w, h, -1, cfg);
   drawRiderGlove(g, rx, y, w, h, 1, cfg);
 }
@@ -7899,11 +7912,11 @@ function drawCockpit(now) {
   const run = state.mode === 'running' || state.mode === 'crash';
   const vib = run ? clamp(state.speed / 1800, 0, 1) : 0;
   const bob = Math.sin(t * 43) * 1.3 * vib + Math.sin(t * 67 + 1.3) * .6 * vib + (Math.random() - .5) * state.shake * 8;
-  const lean = state.steer * (portrait ? .07 : .055);
-  const cxShift = state.steer * 5;
+  const lean = state.steer * (portrait ? .018 : .016);
+  const cxShift = -state.steer * 16;
   const iw = ci.naturalWidth, ih = ci.naturalHeight;
   // 写实仿赛座舱（碳纤车把/上三星/金色前叉盖/熏黑风挡/TFT/后视镜/油箱绿条）：按画幅满宽铺底，保持同一透视构图
-  const dw = W * (portrait ? 1.04 : 1.0);
+  const dw = W * (portrait ? 1.06 : 1.02);
   const dh = dw * ih / iw;
   const airH = state.air ? state.air.h : 0;
   const airK = clamp(airH / 2.2, 0, 1);
@@ -7913,6 +7926,10 @@ function drawCockpit(now) {
   ctx.rotate(lean * (1 - airK * .6) + (state.air ? Math.sin(t * 4.2) * .012 * airK : 0));
   const cscale = 1 - airK * .07;
   ctx.scale(cscale, cscale);
+  // 整组座舱绕三星柱中心随转向转动：车把、牛角、反光镜和握持手套一起联动，画面无缝衔接
+  const pivotY = -(1 - (portrait ? .665 : .705)) * dh;
+  const steerAng = state.steer * (portrait ? .115 : .095) + clamp(state.railTilt || 0, -1, 1) * .02;
+  ctx.translate(0, pivotY); ctx.rotate(steerAng); ctx.translate(0, -pivotY);
   ctx.drawImage(ciSpr || ci, -dw / 2, -dh, dw, dh);
   drawCockpitKit(ctx, cfgNow.model.kit, dw, dh, portrait, cfgNow.paint);
   drawCockpitGloves(ctx, dw, dh, portrait, cfgNow);
