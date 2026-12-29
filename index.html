@@ -631,6 +631,55 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   .score-break{gap:2px 9px;margin-top:3px;font-size:9px}
   .bank-note{margin-top:4px;padding-top:4px;font-size:8.5px}
 }
+
+/* ===== v15：性能档位 / 设置面板 / 撞车单按钮 ===== */
+.brand{flex-wrap:wrap;row-gap:1px;max-width:min(240px,58vw)}
+.brand-perf{flex:0 0 100%;font-size:7.5px;line-height:1.1;letter-spacing:.07em;color:rgba(214,255,63,.68);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settings-btn{padding:0 10px}
+.settings-btn .fps-tag{font-size:8px;font-weight:900;letter-spacing:.02em;color:var(--lime);font-variant-numeric:tabular-nums}
+.overlay.settings-overlay{z-index:82;background:rgba(4,8,10,.52)}
+.settings-panel{width:min(430px,100%)!important;padding:16px 18px 14px!important;border-radius:18px!important;background:rgba(8,14,16,.82)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-height:calc(100vh - 18px);overflow:auto}
+.settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.settings-head .title{font-size:clamp(28px,5vw,40px)!important;margin:2px 0 0}
+.settings-head .eyebrow{margin:0}
+.set-live{display:flex;align-items:center;gap:12px;margin:10px 0 12px;padding:9px 11px;border:1px solid rgba(214,255,63,.22);border-radius:12px;background:rgba(214,255,63,.06)}
+.set-fps{font-size:28px;font-weight:900;font-style:italic;color:var(--lime);font-variant-numeric:tabular-nums;line-height:1;min-width:96px}
+.set-live b{display:block;font-size:12px;letter-spacing:.04em}
+.set-live small{display:block;font-size:9px;color:rgba(255,255,255,.52);margin-top:3px;font-variant-numeric:tabular-nums}
+.set-row{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-top:9px}
+.set-label b{display:block;font-size:12px;letter-spacing:.08em}
+.set-label small{display:block;font-size:8px;line-height:1.35;color:rgba(255,255,255,.45);margin-top:2px}
+.set-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.set-opt{height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.045);color:rgba(255,255,255,.82);font-size:11px;font-weight:800;letter-spacing:.04em;padding:0 4px}
+.set-opt.on{color:#0a1008;background:var(--lime);border-color:var(--lime);box-shadow:0 0 14px rgba(214,255,63,.22)}
+.set-note{margin:11px 0 0;font-size:9px;line-height:1.5;color:rgba(255,255,255,.48)}
+.ghost.xs{width:auto!important;height:30px!important;margin:0!important;padding:0 12px!important;font-size:10px!important;border-radius:8px!important}
+.crash-auto{margin-top:7px;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.58);text-align:center}
+#crashOverlay .submit-hint{text-align:center;margin:5px 0 0;min-height:16px}
+#crashOverlay #restartBtn{margin-top:15px}
+#crashOverlay .panel-tools,#crashOverlay .crash-rank,#crashOverlay .submit-hint-row{display:none!important}
+@media (max-width:560px){
+ .brand-perf{font-size:6.5px;letter-spacing:.02em;max-width:150px}
+ .settings-btn{padding:0 7px}
+ .settings-btn .fps-tag{font-size:7px}
+ .set-live{margin:7px 0 8px;padding:7px 9px}
+ .set-fps{font-size:22px;min-width:78px}
+ .set-row{grid-template-columns:1fr;gap:4px;margin-top:7px}
+ .set-label small{display:none}
+ .set-opt{height:32px;font-size:10px}
+ .settings-panel{padding:12px 14px 10px!important}
+}
+@media (max-height:480px){
+ .settings-panel{padding:10px 14px 9px!important}
+ .settings-head .title{font-size:24px!important}
+ .set-live{margin:5px 0 6px;padding:5px 8px}
+ .set-fps{font-size:20px}
+ .set-row{margin-top:5px;grid-template-columns:92px 1fr}
+ .set-label small{display:none}
+ .set-opt{height:29px;font-size:10px}
+ .set-note{display:none}
+ .crash-stats div{padding:4px 6px}
+}
 </style>
 </head>
 <body>
@@ -648,7 +697,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <div class="hud-top">
     <div class="brand">
       <div class="brand-mark">G<em>500</em></div>
-      <div class="brand-copy"><strong>高速骑行</strong><small>HIGHWAY 500</small></div>
+      <div class="brand-copy"><strong>高速骑行</strong><small>HIGHWAY 500</small></div><div class="brand-perf" id="perfMini">FPS -- · 极致画质 · 最高帧率</div>
     </div>
     <div class="speed-cluster">
       <div class="speed-tag"><i></i>极速 500 km/h · TOP SPEED 500</div>
@@ -661,6 +710,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
       <button class="hud-btn" id="cruiseBtn" type="button" title="自动油门（C）"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="14" r="1.3"/></svg><span class="label-long" id="cruiseLabel">巡航</span></button>
       <button class="hud-btn on" id="soundBtn" type="button" title="声音（M）"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></svg><span class="label-long">声音</span></button>
       <button class="hud-btn" id="pauseBtn" type="button" title="暂停（P）"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span class="label-long">暂停</span></button>
+      <button class="hud-btn settings-btn" id="settingsBtn" type="button" title="设置：画质与帧率" aria-label="设置画质与帧率"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg><span class="label-long">设置</span><span class="fps-tag" id="fpsTag">--FPS</span></button>
       <button class="hud-btn help-btn" id="helpBtn" type="button" title="玩法 / 帮助" aria-label="玩法与帮助" aria-expanded="false" aria-controls="helpPop"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4.4 2.3c-.9.7-1.7 1.2-1.7 2.4"/><circle cx="12" cy="17.3" r=".9" fill="currentColor" stroke="none"/></svg></button>
     </div>
   </div>
@@ -716,6 +766,39 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   </div>
 </section>
 
+<!-- ===== 设置：画质 / 帧率（紧凑半透明；游戏中打开自动暂停，关闭恢复） ===== -->
+<section class="overlay settings-overlay" id="settingsOverlay" aria-hidden="true">
+  <div class="panel settings-panel" role="dialog" aria-modal="true" aria-label="画质与帧率设置">
+    <div class="settings-head">
+      <div><p class="eyebrow">DISPLAY · 画质与帧率</p><h2 class="title">设置</h2></div>
+      <button class="ghost xs" id="settingsCloseBtn" type="button">关闭</button>
+    </div>
+    <div class="set-live">
+      <strong class="set-fps" id="setFpsLive">-- FPS</strong>
+      <div><b id="setGearLive">极致画质 · 最高帧率</b><small id="setResLive">内部分辨率 --</small></div>
+    </div>
+    <div class="set-row">
+      <div class="set-label"><b>画质</b><small>分辨率 · 光影 · 反射 · 粒子 · 雾</small></div>
+      <div class="set-grid" id="qualityGrid" role="group" aria-label="画质档位">
+        <button class="set-opt" data-quality="low" type="button">流畅</button>
+        <button class="set-opt" data-quality="medium" type="button">标准</button>
+        <button class="set-opt" data-quality="high" type="button">高清</button>
+        <button class="set-opt on" data-quality="ultra" type="button">极致</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <div class="set-label"><b>帧率上限</b><small>rAF 节流，默认最高不封顶</small></div>
+      <div class="set-grid" id="fpsGrid" role="group" aria-label="帧率上限">
+        <button class="set-opt" data-fps="60" type="button">60</button>
+        <button class="set-opt" data-fps="90" type="button">90</button>
+        <button class="set-opt" data-fps="120" type="button">120</button>
+        <button class="set-opt on" data-fps="max" type="button">最高</button>
+      </div>
+    </div>
+    <p class="set-note">默认「极致画质 + 最高帧率」：按屏幕刷新率跑满 rAF，不再自动降频降档。切换立即生效并保存在本机；游戏中点顶部「设置」会先暂停，关闭后自动继续。</p>
+  </div>
+</section>
+
 <!-- ===== LEADERBOARD OVERLAY ===== -->
 <section class="overlay" id="rankOverlay">
   <div class="panel slim rank-panel">
@@ -726,7 +809,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v14.1 · 2026-12-29 · 读取超时 15s / 写入 18s · 直连主接口</div>
+    <div class="rank-ver">v16 · 2026-12-29 · 画质 4 档 / 帧率最高 · 主备双云端 / 回读核验 · 读取 12s / 写入 15s</div>
   </div>
 </section>
 
@@ -815,9 +898,9 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     </div>
     </div>
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
-    <div class="panel-tools"><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
+    <div class="panel-tools"><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v14.1 · 2026-12-29 更新 · 路面净化清晰版</div>
+    <div class="app-ver" id="appVer">v16 · 2026-12-29 更新 · 主备双云端防冲突同步版</div>
   </div>
 </section>
 
@@ -831,7 +914,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
       <button class="primary" id="resumeBtn" type="button">继续狂飙 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
       <button class="ghost" id="menuBtn" type="button">回到主界面</button>
     </div>
-    <div class="panel-tools"><button class="ghost sm" id="rankOpenPause" type="button">🏆 排行榜</button><button class="ghost sm" id="garageOpenPause" type="button">🏍 车库商城</button></div>
+    <div class="panel-tools"><button class="ghost sm" id="rankOpenPause" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenPause" type="button">⚙ 设置</button></div>
   </div>
 </section>
 
@@ -852,10 +935,9 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
       <div class="score-break"><span>基础 <b id="crashBase">0</b></span><span>拾取 <b id="crashPick">0</b></span><span>特技 <b id="crashStunt">0</b></span></div>
       <div class="bank-note" id="crashBank">本局积分将自动存入可用积分钱包</div>
     </div>
-    <div class="crash-rank"><input id="playerName" type="text" maxlength="12" placeholder="输入昵称，记录最佳成绩" autocomplete="off"><button class="primary" id="submitScoreBtn" type="button">记录成绩</button></div>
-    <div class="submit-hint-row"><div class="submit-hint" id="submitHint"></div><button class="primary sm" id="retrySyncBtn" type="button" style="display:none">重试同步</button></div>
+    <div class="crash-auto" id="crashAuto">成绩自动提交排行榜 · 昵称：小言</div>
+    <div class="submit-hint" id="submitHint"></div>
     <button class="primary" id="restartBtn" type="button">立刻重开 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
-    <div class="panel-tools"><button class="ghost sm" id="rankOpenCrash" type="button">🏆 查看排行榜</button></div>
     <div class="crash-hint">按 空格 / 回车 也可立即重开</div>
   </div>
 </section>
@@ -937,31 +1019,51 @@ const DASH_CYCLE = 12;
 const DASH_LEN = 6.4;
 const LOOP = 7600;
 const DRAW_FAR = 430;
-/* 画质档位：桌面高画质，手机默认均衡并随实测帧率自动降档，保证可玩流畅 */
+/* 画质 4 档（流畅 / 标准 / 高清 / 极致）与帧率上限（60 / 90 / 120 / 最高不封顶）
+   默认均为最高，不自动降档；每档通过内部分辨率 + 云层/远山/路纹/阴影/反射/泛光/粒子/抗锯齿产生肉眼可见差异 */
 const QUALITY_PRESETS = {
-  high:   { dprCap: 2,    roadBands: 30, grassBands: 18, speedLines: 28, particles: 24, cloudLayers: 2, cracks: true,  trafficLights: true,  mirrorDetail: true },
-  medium: { dprCap: 1.5,  roadBands: 20, grassBands: 12, speedLines: 18, particles: 16, cloudLayers: 1, cracks: true,  trafficLights: true,  mirrorDetail: false },
-  low:    { dprCap: 1.0,  roadBands: 12, grassBands: 6,  speedLines: 10, particles: 8,  cloudLayers: 0, cracks: false, trafficLights: false, mirrorDetail: false },
+  low: { label: '流畅', dprCap: 1.0, renderScale: .50, roadBands: 10, grassBands: 5,  speedLines: 6,  particles: 6,  cloudLayers: 0, mountainLayers: 3, cracks: false, trafficLights: false, mirrorDetail: false, shadows: false, reflections: false, glow: false, bloom: false, grain: false, filmGrade: false, antialias: false, fogBias: 1.45 },
+  medium: { label: '标准', dprCap: 1.1, renderScale: .68, roadBands: 16, grassBands: 9,  speedLines: 12, particles: 12, cloudLayers: 1, mountainLayers: 4, cracks: true,  trafficLights: false, mirrorDetail: false, shadows: true,  reflections: false, glow: false, bloom: false, grain: false, filmGrade: true,  antialias: true,  fogBias: 1.20 },
+  high: { label: '高清', dprCap: 1.75, renderScale: .82, roadBands: 24, grassBands: 14, speedLines: 22, particles: 20, cloudLayers: 2, mountainLayers: 5, cracks: true,  trafficLights: true,  mirrorDetail: true,  shadows: true,  reflections: true,  glow: true,  bloom: true,  grain: true,  filmGrade: true,  antialias: true,  fogBias: 1.05 },
+  ultra: { label: '极致', dprCap: 3, renderScale: 1.0, roadBands: 36, grassBands: 22, speedLines: 36, particles: 34, cloudLayers: 3, mountainLayers: 5, cracks: true,  trafficLights: true,  mirrorDetail: true,  shadows: true,  reflections: true,  glow: true,  bloom: true,  grain: true,  filmGrade: true,  antialias: true,  fogBias: .90 },
 };
-const quality = { level: 'high', preset: QUALITY_PRESETS.high, auto: true, renderScale: 1, fps: 60, frames: 0, acc: 0, lowStreak: 0, changedAt: 0 };
-function detectDeviceTier() {
-  let coarse = false;
-  try { coarse = matchMedia('(pointer: coarse)').matches; } catch (e) {}
-  const shortSide = Math.min(window.innerWidth || screen.width || 900, window.innerHeight || screen.height || 900);
-  if (coarse || shortSide < 600) return 'medium';
-  return 'high';
+const QUALITY_ORDER = ['low', 'medium', 'high', 'ultra'];
+const FPS_CAPS = ['60', '90', '120', 'max'];
+const SETTINGS_KEY = 'ih_settings_v1';
+const quality = { level: 'ultra', preset: QUALITY_PRESETS.ultra, auto: false, renderScale: 1, fps: 0, frames: 0, acc: 0, lowStreak: 0, changedAt: 0 };
+let fpsSetting = 'max';
+function loadSettings() {
+  try {
+    const st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+    if (st) {
+      if (st.quality && QUALITY_PRESETS[st.quality]) quality.level = st.quality;
+      if (st.fps != null && FPS_CAPS.includes(String(st.fps))) fpsSetting = String(st.fps);
+    }
+  } catch (e) {}
+  quality.preset = QUALITY_PRESETS[quality.level] || QUALITY_PRESETS.ultra;
+  quality.auto = false;
+  quality.renderScale = 1;
 }
-quality.level = detectDeviceTier(); quality.preset = QUALITY_PRESETS[quality.level]; quality.auto = true;
+function saveSettings() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ quality: quality.level, fps: fpsSetting })); } catch (e) {}
+}
+loadSettings();
 
 function resize() {
   W = Math.max(280, window.innerWidth || 360);
   H = Math.max(240, window.innerHeight || 640);
-  DPR = Math.min(window.devicePixelRatio || 1, quality.preset.dprCap) * (quality.renderScale || 1);
+  DPR = Math.max(.5, Math.min(window.devicePixelRatio || 1, quality.preset.dprCap) * (quality.preset.renderScale || 1) * (quality.renderScale || 1));
   const cw = Math.round(W * DPR), ch = Math.round(H * DPR);
   if (canvas.width !== cw) canvas.width = cw;
   if (canvas.height !== ch) canvas.height = ch;
   canvas.style.width = W + 'px';
   canvas.style.height = H + 'px';
+  const aa = quality.preset.antialias !== false;
+  try {
+    ctx.imageSmoothingEnabled = aa;
+    ctx.imageSmoothingQuality = aa ? 'high' : 'low';
+    canvas.style.imageRendering = aa ? 'auto' : 'pixelated';
+  } catch (e) {}
   portrait = W / H < 0.82;
   const aspect = W / H, shortLand = H < 540 && W > H;
   cx = W / 2;
@@ -974,11 +1076,30 @@ function resize() {
   if (typeof buildMountainCache === 'function') buildMountainCache();
   if (typeof buildCloudCache === 'function') buildCloudCache();
 }
+function normalizeQuality(level) {
+  if (level === 'smooth') return 'low';
+  if (level === 'standard') return 'medium';
+  if (level === 'hd') return 'high';
+  if (level === 'max' || level === 'best') return 'ultra';
+  return QUALITY_PRESETS[level] ? level : 'ultra';
+}
 function setQuality(level, manual) {
-  if (!QUALITY_PRESETS[level]) level = 'high';
+  level = normalizeQuality(level);
   quality.level = level; quality.preset = QUALITY_PRESETS[level]; quality.changedAt = performance.now(); quality.lowStreak = 0;
-  if (manual) { quality.auto = false; quality.renderScale = 1; }
+  quality.auto = false; quality.renderScale = 1;
   resize();
+  saveSettings();
+  if (typeof resetFramePacing === 'function') resetFramePacing();
+  if (typeof syncSettingsUI === 'function') syncSettingsUI();
+  return level;
+}
+function setFpsCap(v) {
+  v = String(v);
+  if (!FPS_CAPS.includes(v)) v = 'max';
+  fpsSetting = v; saveSettings();
+  if (typeof resetFramePacing === 'function') resetFramePacing();
+  if (typeof syncSettingsUI === 'function') syncSettingsUI();
+  return v;
 }
 window.addEventListener('resize', resize, { passive: true });
 window.addEventListener('orientationchange', () => setTimeout(resize, 220));
@@ -1054,12 +1175,13 @@ function setTouch(name, on) {
 window.addEventListener('keydown', e => {
   const tag = e.target && e.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA') {
-    if (e.code === 'Enter' && e.target.id === 'playerName') { e.preventDefault(); submitScore(false); }
+    if (e.code === 'Enter' && e.target.id === 'playerName') { e.preventDefault(); if (e.target.value.trim()) submitScore(false); }
     else if (e.code === 'Enter' && e.target.id === 'rankNameInput') { e.preventDefault(); saveRankName(); }
     else if (e.code === 'Enter' && e.target.id === 'cruiseInput') { e.preventDefault(); applyCruise(); }
     else if (e.code === 'Escape') { e.target.blur(); e.preventDefault(); }
     return;
   }
+  if ($('settingsOverlay') && $('settingsOverlay').classList.contains('show')) { if (e.code === 'Escape') { closeSettingsPanel(true); e.preventDefault(); } return; }
   if (e.code === 'Escape' && $('shopConfirmOverlay').classList.contains('show')) { closeShopConfirm(); e.preventDefault(); return; }
   if (e.code === 'Escape' && $('shopOverlay').classList.contains('show')) { closeShop(); e.preventDefault(); return; }
   if ($('shopOverlay').classList.contains('show')) return;
@@ -2360,14 +2482,15 @@ function pickupScreenPos(p, d) {
 }
 function spawnPickupBurst(kind, px, py, big) {
   const wx = clamp(px / Math.max(1, W), 0, 1), wy = clamp(py / Math.max(1, H), 0, 1);
-  const n = big ? 13 : 8;
+  const pScale = clamp((quality.preset.particles || 12) / 34, .18, 1.2);
+  const n = Math.max(2, Math.round((big ? 13 : 8) * pScale));
   const colA = kind === 'star' ? '150,237,255' : (Math.random() < .5 ? '255,216,100' : '255,244,190');
   const colB = kind === 'star' ? '255,247,190' : '255,255,230';
   for (let i = 0; i < n; i++) {
     const ang = (i / n) * TAU + Math.random() * .45, sp = (.13 + Math.random() * .28) * (big ? 1.12 : 1);
     state.particles.push({ x: wx, y: wy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp * .72 - .10, grav: .42, life: .28 + Math.random() * .30, max: .62, size: .0015 + Math.random() * .0020, col: i % 3 ? colA : colB });
   }
-  state.bursts.push({ x: wx, y: wy, life: .42, max: .42, r0: .008, r1: big ? .036 : .024, col: kind === 'star' ? '170,242,255' : '255,222,130' });
+  state.bursts.push({ x: wx, y: wy, life: .42, max: .42, r0: .006, r1: (big ? .036 : .024) * (quality.preset.glow ? 1 : .55), col: kind === 'star' ? '170,242,255' : '255,222,130' });
   if (state.bursts.length > 8) state.bursts.shift();
   if (state.particles.length > 180) state.particles.splice(0, state.particles.length - 180);
 }
@@ -2449,11 +2572,13 @@ function drawPickups(now) {
     const cy = sp.y - r * .10 * hoverPulse;
     // 外发光：严格收在本体 1.2–1.5 倍内，低透明度、普通合成，不盖路面
     ctx.save();
-    const glowR = r * (tunK > .08 ? 1.5 : 1.35) * (1 + hoverPulse * .025);
+    if (quality.preset.glow) {
+const glowR = r * (tunK > .08 ? 1.5 : 1.35) * (1 + hoverPulse * .025);
     const gg = ctx.createRadialGradient(sp.x, cy, r * .62, sp.x, cy, glowR);
     if (isStar) { gg.addColorStop(0, `rgba(190,246,255,${(.22 + tunK * .06) * fade})`); gg.addColorStop(.55, `rgba(110,220,255,${(.10 + tunK * .04) * fade})`); gg.addColorStop(1, 'rgba(70,180,255,0)'); }
     else { gg.addColorStop(0, `rgba(255,232,156,${(.22 + tunK * .05) * fade})`); gg.addColorStop(.55, `rgba(255,200,84,${(.10 + tunK * .03) * fade})`); gg.addColorStop(1, 'rgba(255,170,40,0)'); }
     ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(sp.x, cy, glowR, 0, TAU); ctx.fill();
+    }
     ctx.restore();
     if (isStar) {
       const R1 = r * 1.04, R2 = r * .47, rot = spin * .46;
@@ -2574,6 +2699,41 @@ function toggleCruise() {
 function syncCruiseOpts() {
   document.querySelectorAll('.cruise-opt').forEach(b => b.classList.toggle('on', (+b.dataset.cruise) === (+cruiseSel || 0)));
   const inp = $('cruiseInput'); if (inp && +inp.value !== +cruiseSel && +cruiseSel > 0) inp.value = cruiseSel;
+}
+/* ===== v15 设置面板：画质 / 帧率上限 / 实时 FPS ===== */
+let settingsWasRunning = false;
+const QUALITY_LABEL = { low: '流畅', medium: '标准', high: '高清', ultra: '极致' };
+function updatePerfUI() {
+  const fps = Number(quality.fps) || 0;
+  const q = quality.level || 'ultra';
+  const ql = QUALITY_LABEL[q] || '极致';
+  const f = fpsSetting;
+  const fs = f === 'max' ? '最高帧率' : ('≤' + f + ' 帧');
+  const fshort = f === 'max' ? '最高帧' : ('≤' + f + '帧');
+  const tag = $('fpsTag'); if (tag) tag.textContent = fps + 'FPS';
+  const mini = $('perfMini'); if (mini) mini.textContent = 'FPS ' + fps + ' · ' + ql + '画质 · ' + fshort;
+  const live = $('setFpsLive'); if (live) live.textContent = fps + ' FPS';
+  const gear = $('setGearLive'); if (gear) gear.textContent = ql + '画质 · ' + fs;
+  const res = $('setResLive'); if (res) res.textContent = '内部分辨率 ' + canvas.width + '×' + canvas.height + ' · DPR ' + (+DPR || 1).toFixed(2);
+}
+function syncSettingsUI() {
+  document.querySelectorAll('#qualityGrid .set-opt').forEach(b => b.classList.toggle('on', b.dataset.quality === quality.level));
+  document.querySelectorAll('#fpsGrid .set-opt').forEach(b => b.classList.toggle('on', b.dataset.fps === fpsSetting));
+  updatePerfUI();
+}
+function openSettingsPanel() {
+  settingsWasRunning = state.mode === 'running';
+  if (settingsWasRunning) pauseGame();
+  setHelp(false);
+  syncSettingsUI();
+  $('settingsOverlay').classList.add('show');
+  $('settingsOverlay').setAttribute('aria-hidden', 'false');
+}
+function closeSettingsPanel(resume) {
+  const ov = $('settingsOverlay'); if (!ov || !ov.classList.contains('show')) return;
+  ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true');
+  if (resume && settingsWasRunning && state.mode === 'paused') resumeGame();
+  settingsWasRunning = false;
 }
 function openCruisePanel() {
   cruiseWasRunning = state.mode === 'running';
@@ -3180,8 +3340,9 @@ function renderShop() {
   grid.querySelectorAll('canvas.shop-thumb').forEach(cv => drawShopThumb(cv, cv.dataset.thumbCat, shopItem(cv.dataset.thumbCat, cv.dataset.thumbId)));
 }
 function openShop() {
-  // 行驶中不直接弹商城：若由调试/快捷入口触发，先暂停再打开车库
-  if (state.mode === 'running') pauseGame();
+  // v15：商城入口只在开始界面/主菜单可用；行驶中、暂停中、撞车结算后一律不打开
+  if (state.mode !== 'menu') return;
+  if (!$('startOverlay').classList.contains('show')) return;
   setHelp(false);
   shopTab = 'models'; renderShop();
   shopOpen = true;
@@ -3245,7 +3406,6 @@ function initShopUI() {
   });
   $('shopCloseBtn') && $('shopCloseBtn').addEventListener('click', closeShop);
   $('garageOpenMenu') && $('garageOpenMenu').addEventListener('click', openShop);
-  $('garageOpenPause') && $('garageOpenPause').addEventListener('click', openShop);
   $('shopConfirmCancel') && $('shopConfirmCancel').addEventListener('click', closeShopConfirm);
   $('shopConfirmBuy') && $('shopConfirmBuy').addEventListener('click', confirmShopPurchase);
   $('shopConfirmOverlay') && $('shopConfirmOverlay').addEventListener('click', e => { if (e.target === $('shopConfirmOverlay')) closeShopConfirm(); });
@@ -3257,17 +3417,24 @@ function initShopUI() {
 
 /* ===== 全网排行榜（匿名共享 JSON + 本机缓存兜底；真实同步状态 + 超时重试 + 多路回退 + 500 钳制） ===== */
 const LB_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2bc79cf3f35cf';
-const LB_KEY = 'ih_lb_v1', PID_KEY = 'ih_pid_v1', NAME_KEY = 'ih_name_v1', PENDING_KEY = 'ih_lb_pending_v1';
-const LB_TIMEOUT = 15000, LB_SAVE_TIMEOUT = 18000;
+const LB_BACKUP_URL = 'https://mantledb.sh/v2/aaaa5458-highway-lb/players';
+const LB_KEY = 'ih_lb_v1', PID_KEY = 'ih_pid_v1', NAME_KEY = 'ih_name_v1', PENDING_KEY = 'ih_lb_pending_v1', PENDING_Q_KEY = 'ih_lb_pending_q_v1';
+const LB_TIMEOUT = 12000, LB_SAVE_TIMEOUT = 15000; // 双后端并发读各 12s 超时；写 15s；至少一个成功即可
 const LB_RETRY_DELAYS = [600, 1500]; // 2 次重试退避：600ms / 1500ms
 let lbPlayers = {}, playerId = '', playerName = '', lbBusy = false, lbLastErr = null;
-let lbSyncState = 'idle'; // idle | syncing | ok | offline | error
-let pendingRec = null;    // { pid, rec } 待同步到全网的本机成绩
+let lbSyncState = 'idle'; // idle | syncing | ok | backup | offline | error
+let lbBackupBehind = false; // 主榜已确认但备用尚未确认时，后台自动补写备用
+let pendingRec = null;    // { pid, rec } 最近一条待同步成绩（兼容旧版单记录键）
+let pendingQueue = [];    // [{ pid, rec }] 多局待同步队列：按玩家保留最优，不互相覆盖
 try {
   playerName = localStorage.getItem(NAME_KEY) || '';
   playerId = localStorage.getItem(PID_KEY) || '';
   pendingRec = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
   if (!(pendingRec && pendingRec.pid && pendingRec.rec && typeof pendingRec.rec === 'object')) pendingRec = null;
+  const q = JSON.parse(localStorage.getItem(PENDING_Q_KEY) || '[]');
+  if (Array.isArray(q)) pendingQueue = q.filter(it => it && it.pid && it.rec && typeof it.rec === 'object');
+  if (!pendingQueue.length && pendingRec) pendingQueue = [pendingRec];
+  pendingRec = pendingQueue.length ? pendingQueue[pendingQueue.length - 1] : pendingRec;
 } catch (e) {}
 if (!playerId) {
   playerId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
@@ -3326,7 +3493,47 @@ function loadLocalLB() {
   saveLocalLB();
 }
 function saveLocalLB() { try { localStorage.setItem(LB_KEY, JSON.stringify({ players: sanitizePlayers(lbPlayers) })); } catch (e) {} }
-function savePending() { try { if (pendingRec) localStorage.setItem(PENDING_KEY, JSON.stringify(pendingRec)); else localStorage.removeItem(PENDING_KEY); } catch (e) {} }
+function pendingBestMap() {
+  const map = {};
+  const put = (it) => {
+    if (!it || !it.pid || !it.rec) return;
+    const r = sanitizeRec(it.rec); if (!r) return;
+    const cur = map[it.pid];
+    if (!cur || r.score > cur.score || (r.score === cur.score && r.at >= cur.at)) map[it.pid] = r;
+  };
+  for (const it of pendingQueue) put(it);
+  if (pendingRec) put(pendingRec);
+  return map;
+}
+function pendingCount() { return Object.keys(pendingBestMap()).length; }
+function savePending() {
+  try {
+    const map = pendingBestMap();
+    pendingQueue = Object.keys(map).map(pid => ({ pid, rec: map[pid] }));
+    pendingRec = pendingQueue.length ? { pid: pendingQueue[pendingQueue.length - 1].pid, rec: pendingQueue[pendingQueue.length - 1].rec } : null;
+    if (pendingQueue.length) localStorage.setItem(PENDING_Q_KEY, JSON.stringify(pendingQueue)); else localStorage.removeItem(PENDING_Q_KEY);
+    if (pendingRec) localStorage.setItem(PENDING_KEY, JSON.stringify(pendingRec)); else localStorage.removeItem(PENDING_KEY);
+  } catch (e) {}
+}
+function upsertPending(pid, rec) {
+  const r = sanitizeRec(rec); if (!pid || !r) return;
+  pendingRec = { pid, rec: r };
+  pendingQueue.push({ pid, rec: r });
+  savePending();
+}
+function clearPendingCovered(snapshot) {
+  pendingQueue = pendingQueue.filter(it => {
+    const s = snapshot[it.pid]; if (!s) return true;
+    const r = sanitizeRec(it.rec); if (!r) return false;
+    return r.score > s.score || r.at > s.at;
+  });
+  if (pendingRec) {
+    const s = snapshot[pendingRec.pid];
+    const r = sanitizeRec(pendingRec.rec);
+    if (s && r && r.score <= s.score && r.at <= s.at) pendingRec = null;
+  }
+  savePending();
+}
 function recordFor(pid, name, top, dist, total) {
   const safeTop = clamp(Math.round(+top || 0), 0, MAX_SPEED);
   const safeDist = Math.max(0, +dist || 0);
@@ -3366,8 +3573,9 @@ function updateRankStatus() {
   const mine = rows.findIndex(p => p.pid === playerId);
   const base = '共 ' + rows.length + ' 位玩家' + (mine >= 0 ? ' · 我的排名 第 ' + (mine + 1) + ' 名' : ' · 你还没有上榜');
   let txt;
-  if (lbSyncState === 'syncing') txt = '同步中… · 本机缓存 ' + rows.length + ' 条';
+  if (lbSyncState === 'syncing') txt = '同步中… 正在重试/核验中 · 本机缓存 ' + rows.length + ' 条';
   else if (lbSyncState === 'ok') txt = '已同步 · ' + base;
+  else if (lbSyncState === 'backup') txt = '已保存到备用云端，正在重试主榜 · ' + base;
   else if (navigator.onLine === false || lbSyncState === 'offline') txt = '当前离线 · 显示本机 ' + rows.length + ' 条成绩；联网后会自动同步';
   else if (lbSyncState === 'error') {
     const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
@@ -3381,7 +3589,7 @@ function setRankStatus(t) { const e = $('rankStatus'); if (e) e.textContent = t;
 function setSubmitHint(txt, cls) { const e = $('submitHint'); if (!e) return; e.textContent = txt || ''; e.className = 'submit-hint' + (cls ? ' ' + cls : ''); }
 function setSubmitRetry(show) { const b = $('retrySyncBtn'); if (b) b.style.display = show ? '' : 'none'; }
 function syncButtons() {
-  const r = $('rankRefreshBtn'); if (r) { r.disabled = lbBusy; r.textContent = lbBusy ? '同步中…' : '刷新'; }
+  const r = $('rankRefreshBtn'); if (r) { r.disabled = lbBusy; r.textContent = lbBusy ? '同步中… 正在重试' : '刷新'; }
   const rr = $('rankRetryBtn'); if (rr) { rr.disabled = lbBusy; rr.style.display = (!lbBusy && (lbSyncState === 'error' || lbSyncState === 'offline')) ? '' : 'none'; }
   const sr = $('retrySyncBtn'); if (sr) { sr.disabled = lbBusy; sr.textContent = lbBusy ? '同步中…' : '重试同步'; }
 }
@@ -3411,38 +3619,101 @@ async function lbReadUrl(url, timeout) {
   if (!p) throw new Error('排行榜数据无效');
   return p;
 }
-/* 读取：直连主存储（15s 超时，2 次重试退避 600ms/1500ms）；已移除失效代理，避免 4 秒误判失败 */
+/* ---------- 双后端读写原语：主 restful-api.dev（PUT 包装 data.players）/ 备 mantledb.sh（POST {players}） ---------- */
+async function lbReadPrimaryOnce() { return sanitizePlayers(await lbReadRawPrimary()); }
+async function lbReadBackupOnce() { return sanitizePlayers(await lbReadRawBackup()); }
+async function lbReadRawPrimary() {
+  if (!lbOnline()) throw offlineErr();
+  return await lbReadUrl(LB_URL + '?t=' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), LB_TIMEOUT);
+}
+async function lbReadRawBackup() {
+  if (!lbOnline()) throw offlineErr();
+  return await lbReadUrl(LB_BACKUP_URL + '?t=' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), LB_TIMEOUT);
+}
+async function lbWriteRaw(url, opt) {
+  if (!lbOnline()) throw offlineErr();
+  const ctl = new AbortController();
+  const timer = setTimeout(() => { try { ctl.abort(); } catch (e) {} }, LB_SAVE_TIMEOUT);
+  try {
+    const r = await fetch(url, Object.assign({ cache: 'no-store' }, opt, { signal: ctl.signal }));
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+    return true;
+  } catch (e) {
+    if (e && (e.name === 'AbortError' || /aborted/.test(e.message || ''))) { const te = new Error('请求超时'); te.timeout = true; throw te; }
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+async function lbWritePrimary(players) {
+  const body = JSON.stringify({ name: 'infinite-highway-leaderboard', data: { players: sanitizePlayers(players) } });
+  return lbWriteRaw(LB_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body });
+}
+async function lbWriteBackup(players) {
+  const body = JSON.stringify({ players: sanitizePlayers(players) });
+  return lbWriteRaw(LB_BACKUP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+}
+/* 读取：主、备并发（各 12s 超时）；至少一个成功即成功；仅当两边都失败时再并行重试一轮。
+   能连上的都参与 union-merge（每 pid 取更高一局，top 钳制 <=500，不拼数据）；保留原始 top>500 异常标记。 */
 async function readRemoteLB() {
   if (!lbOnline()) throw offlineErr();
-  let lastErr = null;
-  for (let k = 0; k < 3; k++) {
-    try { return await lbReadUrl(LB_URL + '?t=' + Date.now(), LB_TIMEOUT); }
-    catch (e) {
-      lastErr = e;
-      if (!lbOnline()) throw offlineErr();
-      if (k < 2) await lbSleep(LB_RETRY_DELAYS[k]);
-    }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw offlineErr();
+  let rp = await Promise.allSettled([lbReadRawPrimary(), lbReadRawBackup()]);
+  if (rp[0].status === 'rejected' && rp[1].status === 'rejected') {
+    if (!lbOnline()) throw offlineErr();
+    await lbSleep(500);
+    if (!lbOnline()) throw offlineErr();
+    rp = await Promise.allSettled([lbReadRawPrimary(), lbReadRawBackup()]);
   }
-  throw lastErr || new Error('排行榜服务暂时连不上');
+  const primaryOk = rp[0].status === 'fulfilled', backupOk = rp[1].status === 'fulfilled';
+  if (!primaryOk && !backupOk) {
+    if (!lbOnline()) throw offlineErr();
+    const e = rp[0].reason || rp[1].reason || new Error('排行榜服务暂时连不上');
+    throw e;
+  }
+  const rawP = primaryOk ? rp[0].value : {}, rawB = backupOk ? rp[1].value : {};
+  const rawAnomaly = Object.keys(rawP).some(k => (+rawP[k].top || 0) > MAX_SPEED) || Object.keys(rawB).some(k => (+rawB[k].top || 0) > MAX_SPEED);
+  const players = mergeLB(rawP, rawB);
+  return { players, primaryPlayers: sanitizePlayers(rawP), primaryOk, backupOk, rawAnomaly };
 }
-/* 多路写入：主存储 3 次指数退避重试，写入前后均清洗并再次钳制 500 */
-async function putLB() {
+/* 写入并回读核验（双后端）：并发写主+备，等 600ms 后并发回读主+备；至少一个确认包含本机全部快照记录才成功。
+   若主/备回读发现被并发旧快照覆盖，则 merge 回读结果 + 本地全部记录重新双写，最多 3 轮；仍失败保留 pending。
+   PUT/POST 超时或响应丢失时同样靠回读确认：已在远端就按成功处理。 */
+async function putLB(expectedOverride) {
   if (!lbOnline()) throw offlineErr();
-  const clean = sanitizePlayers(lbPlayers);
-  const body = JSON.stringify({ name: 'infinite-highway-leaderboard', data: { players: clean } });
-  let lastErr = null;
-  for (let k = 0; k < 3; k++) {
-    try {
-      await lbFetchJson(LB_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body }, LB_SAVE_TIMEOUT);
-      lbPlayers = clean;
-      return true;
-    } catch (e) {
-      lastErr = e;
-      if (!lbOnline()) throw offlineErr();
-      if (k < 2) await lbSleep(LB_RETRY_DELAYS[k]);
+  const snapshot = expectedOverride && Object.keys(expectedOverride).length ? expectedOverride : pendingBestMap();
+  const snapKeys = Object.keys(snapshot);
+  let lastErr = null, primaryReachable = false, backupReachable = false;
+  const verify = (remote) => {
+    if (!remote) return false;
+    if (Object.keys(remote).some(k => (+remote[k].top || 0) > MAX_SPEED)) return false;
+    for (const pid of snapKeys) {
+      const r = remote[pid], ex = snapshot[pid];
+      if (!r || r.score < ex.score || r.at < ex.at - 1500) return false;
     }
+    return true;
+  };
+  for (let round = 0; round < 3; round++) {
+    if (!lbOnline()) throw offlineErr();
+    const clean = sanitizePlayers(lbPlayers);
+    const [wp, wb] = await Promise.allSettled([lbWritePrimary(clean), lbWriteBackup(clean)]);
+    if (wp.status === 'rejected') lastErr = wp.reason;
+    if (wb.status === 'rejected') lastErr = wb.reason;
+    // 等 600ms 让并发写入落地
+    await lbSleep(600);
+    const [rp, rb] = await Promise.allSettled([lbReadPrimaryOnce(), lbReadBackupOnce()]);
+    const pm = rp.status === 'fulfilled' ? rp.value : null;
+    const bm = rb.status === 'fulfilled' ? rb.value : null;
+    primaryReachable = !!pm; backupReachable = !!bm;
+    if (pm) lbPlayers = mergeLB(lbPlayers, pm);
+    if (bm) lbPlayers = mergeLB(lbPlayers, bm);
+    const pOk = verify(pm), bOk = verify(bm);
+    if (pOk || bOk) return { primary: pOk, backup: bOk, primaryReachable, backupReachable };
+    // 冲突或尚未落地：把远端最新 + 本地全部 + pending 快照重新合并再双写
+    for (const pid of snapKeys) lbPlayers[pid] = mergeLB({ [pid]: lbPlayers[pid] || {} }, { [pid]: snapshot[pid] })[pid];
+    lastErr = new Error('写入回读校验未通过（并发覆盖），正在重试'); lastErr.conflict = true;
+    if (round < 2) await lbSleep(550);
   }
-  throw lastErr || new Error('写入失败');
+  lastErr = lastErr || new Error('双后端写入核验失败'); lastErr.primaryReachable = primaryReachable; lastErr.backupReachable = backupReachable;
+  throw lastErr;
 }
 let lbChain = Promise.resolve();
 function allSync(reason) {
@@ -3453,32 +3724,56 @@ function allSync(reason) {
 }
 async function runAllSync(reason) {
   lbBusy = true;
-  const hadPending = !!(pendingRec && pendingRec.pid && pendingRec.rec);
-  const wasSubmit = reason === 'submit';
+  const snapshot = pendingBestMap();
+  const hadPending = Object.keys(snapshot).length > 0;
+  const wasSubmit = reason === 'submit' || hadPending;
   lbLastErr = null;
   lbSyncState = 'syncing';
   updateRankStatus(); syncButtons();
-  if (wasSubmit) { setSubmitHint('正在同步全网排行榜…', ''); setSubmitRetry(false); }
+  if (wasSubmit) { setSubmitHint('正在同步…', ''); setSubmitRetry(false); }
   try {
-    const remote = await readRemoteLB();
-    const hadAnomaly = Object.keys(remote).some(k => (+remote[k].top || 0) > MAX_SPEED);
-    lbPlayers = mergeLB(lbPlayers, remote);
+    const rr = await readRemoteLB();
+    const hadAnomaly = rr.rawAnomaly;
+    lbPlayers = mergeLB(lbPlayers, rr.players);
     if (hadPending) {
-      const pr = pendingRec;
-      const safe = sanitizeRec(Object.assign({}, pr.rec, { n: playerName || pr.rec.n }));
-      if (safe) lbPlayers[pr.pid] = mergeLB({ [pr.pid]: lbPlayers[pr.pid] || {} }, { [pr.pid]: safe })[pr.pid];
+      for (const pid of Object.keys(snapshot)) {
+        const safe = sanitizeRec(Object.assign({}, snapshot[pid], { n: (pid === playerId && playerName) || snapshot[pid].n }));
+        if (safe) lbPlayers[pid] = mergeLB({ [pid]: lbPlayers[pid] || {} }, { [pid]: safe })[pid];
+      }
+    }
+    let primaryBehind = false;
+    if (rr.primaryOk) {
+      for (const pid of Object.keys(lbPlayers)) {
+        const cur = lbPlayers[pid], pm = rr.primaryPlayers[pid];
+        if (!pm || (+pm.score || 0) < (+cur.score || 0) || (+pm.at || 0) < (+cur.at || 0) - 1500) { primaryBehind = true; break; }
+      }
     }
     saveLocalLB(); renderRank();
-    if (wasSubmit) setSubmitHint('正在同步全网排行榜…（读取远端并写入本局总分）', '');
-    if (hadPending || hadAnomaly) {
-      await putLB();
-      pendingRec = null; savePending(); saveLocalLB();
+    const needWrite = hadPending || hadAnomaly || primaryBehind || lbBackupBehind;
+    if (wasSubmit) setSubmitHint('正在同步…（主备双写后回读核验）', '');
+    if (needWrite) {
+      const explicit = hadPending ? snapshot : sanitizePlayers(lbPlayers);
+      const res = await putLB(explicit);
+      if (res.primary) {
+        clearPendingCovered(snapshot);
+        lbBackupBehind = !res.backup;
+        lbSyncState = 'ok';
+      } else {
+        lbBackupBehind = false;
+        lbSyncState = 'backup';
+      }
+      saveLocalLB(); renderRank();
+    } else {
+      lbSyncState = 'ok';
     }
-    lbSyncState = 'ok';
     updateRankStatus(); syncButtons();
     if (wasSubmit || hadPending) {
       const mine = sortedLB().findIndex(p => p.pid === playerId);
-      setSubmitHint(mine >= 0 ? ('成绩已上榜！当前全网第 ' + (mine + 1) + ' 名') : '成绩已记录', 'ok');
+      if (lbSyncState === 'backup') {
+        setSubmitHint('已保存到备用云端，正在重试主榜' + (mine >= 0 ? ' · 备用列表当前第 ' + (mine + 1) + ' 名' : ''), 'ok');
+      } else {
+        setSubmitHint(mine >= 0 ? ('已同步 · 成绩已上榜！当前全网第 ' + (mine + 1) + ' 名') : '已同步 · 成绩已记录', 'ok');
+      }
       setSubmitRetry(false);
     }
     return true;
@@ -3489,9 +3784,9 @@ async function runAllSync(reason) {
     lbSyncState = off ? 'offline' : 'error';
     updateRankStatus(); syncButtons();
     if (wasSubmit || hadPending) {
-      if (off) setSubmitHint('当前离线，本机成绩已保存；联网后会自动同步', 'err');
-      else if (isTimeout) setSubmitHint('排行榜响应超时，本机成绩已保存 · 请点「重试同步」', 'err');
-      else setSubmitHint('排行榜服务暂时连不上，本机成绩已保存 · 请点「重试同步」', 'err');
+      if (off) setSubmitHint('当前离线，本机成绩已保存；联网后会自动补传', 'err');
+      else if (isTimeout) setSubmitHint('主榜与备用云端均响应超时，本机已保存，稍后自动补传', 'err');
+      else setSubmitHint('主榜与备用云端暂时都连不上，本机已保存，稍后自动补传', 'err');
       setSubmitRetry(true);
     }
     return false;
@@ -3506,47 +3801,56 @@ async function fetchLB() {
   return lbPlayers;
 }
 async function retrySync() {
-  const hadPending = !!(pendingRec && pendingRec.pid && pendingRec.rec);
+  if (lbBusy) return false;
+  const hadPending = pendingCount() > 0;
+  if (hadPending) setSubmitHint('正在同步…', '');
   const ok = await allSync(hadPending ? 'submit' : 'fetch');
-  if (!ok) {
-    if (hadPending) {
-      if (navigator.onLine === false || lbSyncState === 'offline') setSubmitHint('当前离线，本机成绩已保存；联网后会自动同步', 'err');
-      else {
-        const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
-        setSubmitHint((to ? '排行榜响应超时' : '排行榜服务暂时连不上') + '，本机成绩已保存 · 请稍后再点「重试同步」', 'err');
-      }
-      setSubmitRetry(true);
+  if (!ok && hadPending) {
+    if (navigator.onLine === false || lbSyncState === 'offline') setSubmitHint('当前离线，本机成绩已保存；联网后会自动同步', 'err');
+    else {
+      const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
+      setSubmitHint((to ? '主榜与备用云端均响应超时' : '主榜与备用云端暂时都连不上') + '，本机已保存，稍后自动补传', 'err');
     }
   }
   return ok;
 }
 async function submitScore(auto) {
   const inp = $('playerName');
-  const nm = ((inp && inp.value) || playerName || '').trim().slice(0, 12);
+  let nm = ((inp && inp.value) || playerName || '').trim().slice(0, 12);
   if (!nm) {
-    if (!auto) { setSubmitHint('先输入一个昵称，再点「记录成绩」上榜', 'err'); setSubmitRetry(false); inp && inp.focus(); }
-    return false;
+    if (auto) nm = '小言';
+    else {
+      setSubmitHint('本机成绩已保存；排行榜将自动以「小言」提交', '');
+      nm = '小言';
+    }
   }
   playerName = nm;
   try { localStorage.setItem(NAME_KEY, playerName); } catch (e) {}
   if (inp) inp.value = playerName;
+  const ca = $('crashAuto'); if (ca) ca.textContent = '成绩自动提交排行榜 · 昵称：' + playerName;
+  // 提交前先让用户看到“正在同步…”，再进入读取远端/写入流程
+  setSubmitHint('正在同步…', '');
+  setSubmitRetry(false);
   const s = state.crashStats || { top: state.topSpeed, dist: state.distance, score: liveScore() };
   const sScore = s.score == null ? liveScore() : s.score;
   recordFor(playerId, playerName, s.top, s.dist, sScore);
   const rec = sanitizeRec(Object.assign({}, lbPlayers[playerId], { n: playerName, top: clamp(Math.round(+s.top || 0), 0, MAX_SPEED), dist: Math.max(0, +s.dist || 0), score: sScore, at: Date.now() }));
   lbPlayers[playerId] = rec;
-  pendingRec = { pid: playerId, rec };
-  savePending(); saveLocalLB(); renderRank();
-  if (!auto) setSubmitHint('正在同步全网排行榜…', '');
-  setSubmitRetry(false);
+  upsertPending(playerId, rec);
+  saveLocalLB(); renderRank();
+  if (inp) inp.value = playerName;
   return await allSync('submit');
 }
 function onRunEnd() {
   const s = state.crashStats; if (!s) return;
-  recordFor(playerId, playerName || '玩家', s.top, s.dist, s.score == null ? liveScore() : s.score);
-  $('playerName').value = playerName;
-  if (playerName) { submitScore(true).catch(() => {}); }
-  else { setSubmitHint('输入昵称并点「记录成绩」，即可把本局最佳成绩记入全网排行榜', ''); setSubmitRetry(false); }
+  const nm = ((playerName || '').trim() || '小言').slice(0, 12);
+  playerName = nm;
+  try { localStorage.setItem(NAME_KEY, playerName); } catch (e) {}
+  recordFor(playerId, playerName, s.top, s.dist, s.score == null ? liveScore() : s.score);
+  const ca = $('crashAuto'); if (ca) ca.textContent = '成绩自动提交排行榜 · 昵称：' + playerName;
+  // 撞车结算自动提交：先显示「正在同步…」，失败由 pendingRec 持久化并自动补传
+  setSubmitHint('正在同步…', '');
+  submitScore(true).catch(() => {});
 }
 function openRank() {
   setHelp(false);
@@ -3554,7 +3858,7 @@ function openRank() {
   $('rankOverlay').classList.add('show');
   renderRank();
   // 每次打开排行榜：若存在待同步成绩，自动补传，否则读取最新榜单
-  if (pendingRec && pendingRec.pid && pendingRec.rec) retrySync().catch(() => {});
+  if (pendingCount() > 0) retrySync().catch(() => {});
   else fetchLB().catch(() => {});
 }
 function closeRank() { $('rankOverlay').classList.remove('show'); }
@@ -3565,7 +3869,7 @@ function saveRankName() {
   const cur = lbPlayers[playerId];
   if (cur) {
     cur.n = playerName; cur.score = sanitizeRec(cur).score; saveLocalLB(); renderRank();
-    pendingRec = { pid: playerId, rec: sanitizeRec(cur) }; savePending();
+    upsertPending(playerId, sanitizeRec(cur));
     allSync('name');
   }
   $('rankNameInput').blur();
@@ -3645,6 +3949,8 @@ function restartGame() {
 }
 function crash(reason) {
   if (state.mode !== 'running') return;
+  try { if (shopOpen) closeShop(); } catch (e) {}
+  closeSettingsPanel(false);
   state.mode = 'crash';
   state.crashReason = reason || 'car';
   state.crashT = 0; state.crashDir = state.steer >= 0 ? 1 : -1;
@@ -3692,6 +3998,13 @@ $('restartBtn').addEventListener('click', restartGame);
 $('resumeBtn').addEventListener('click', resumeGame);
 $('menuBtn').addEventListener('click', toMenu);
 $('pauseBtn').addEventListener('click', pauseGame);
+$('settingsBtn') && $('settingsBtn').addEventListener('click', openSettingsPanel);
+$('settingsOpenPause') && $('settingsOpenPause').addEventListener('click', openSettingsPanel);
+$('settingsOpenMenu') && $('settingsOpenMenu').addEventListener('click', openSettingsPanel);
+$('settingsCloseBtn') && $('settingsCloseBtn').addEventListener('click', () => closeSettingsPanel(true));
+$('settingsOverlay') && $('settingsOverlay').addEventListener('click', e => { if (e.target === $('settingsOverlay')) closeSettingsPanel(true); });
+document.querySelectorAll('#qualityGrid .set-opt').forEach(b => b.addEventListener('click', () => { setQuality(b.dataset.quality, true); updatePerfUI(); }));
+document.querySelectorAll('#fpsGrid .set-opt').forEach(b => b.addEventListener('click', () => { setFpsCap(b.dataset.fps); updatePerfUI(); }));
 $('soundBtn').addEventListener('click', toggleSound);
 $('viewBtn').addEventListener('click', toggleView);
 $('hornBtn').addEventListener('click', honkHorn);
@@ -3708,7 +4021,7 @@ document.querySelectorAll('.cruise-opt').forEach(b => b.addEventListener('click'
   syncCruiseOpts();
   $('cruiseApply').textContent = cruiseSel > 0 ? ('定速 ' + cruiseSel + ' km/h') : '开启自动油门';
 }));
-$('submitScoreBtn').addEventListener('click', () => submitScore(false));
+$('submitScoreBtn') && $('submitScoreBtn').addEventListener('click', () => submitScore(false));
 $('rankOpenMenu') && $('rankOpenMenu').addEventListener('click', openRank);
 $('rankOpenPause') && $('rankOpenPause').addEventListener('click', openRank);
 $('rankOpenCrash') && $('rankOpenCrash').addEventListener('click', openRank);
@@ -3716,17 +4029,19 @@ $('rankCloseBtn').addEventListener('click', closeRank);
 $('rankRefreshBtn').addEventListener('click', () => { fetchLB().catch(() => {}); });
 $('rankRetryBtn') && $('rankRetryBtn').addEventListener('click', () => { retrySync(); });
 $('retrySyncBtn') && $('retrySyncBtn').addEventListener('click', () => { retrySync(); });
-window.addEventListener('online', () => { if (pendingRec || lbSyncState === 'offline' || lbSyncState === 'error') retrySync(); });
+window.addEventListener('online', () => { if (pendingCount() > 0 || lbSyncState === 'offline' || lbSyncState === 'error' || lbSyncState === 'backup' || lbBackupBehind) retrySync(); });
 window.addEventListener('offline', () => { if (navigator.onLine === false) { lbSyncState = 'offline'; updateRankStatus(); syncButtons(); } });
 document.addEventListener('visibilitychange', () => {
   // 微信/手机切回前台：若本机仍有待同步成绩，立即自动补传（不阻塞 UI）
-  if (document.visibilityState === 'visible' && pendingRec && pendingRec.pid && pendingRec.rec && !lbBusy) retrySync();
+  if (document.visibilityState === 'visible' && (pendingCount() > 0 || lbSyncState === 'error' || lbSyncState === 'backup' || lbBackupBehind) && !lbBusy) retrySync();
 });
 window.addEventListener('pageshow', () => {
-  if (pendingRec && pendingRec.pid && pendingRec.rec && !lbBusy) setTimeout(() => retrySync(), 400);
+  if ((pendingCount() > 0 || lbSyncState === 'error' || lbSyncState === 'backup' || lbBackupBehind) && !lbBusy) setTimeout(() => retrySync(), 400);
 });
-// 启动后自动检查待同步成绩（微信重开后 pendingRec 从 localStorage 恢复，自动补传不丢）
-setTimeout(() => { if (pendingRec && pendingRec.pid && pendingRec.rec && !lbBusy) retrySync(); }, 900);
+// 启动后自动检查待同步成绩（微信重开后 pendingQ 从 localStorage 恢复）+ 从备用恢复主榜
+setTimeout(() => { if ((pendingCount() > 0 || lbSyncState === 'error' || lbSyncState === 'backup' || lbBackupBehind) && !lbBusy) retrySync(); }, 900);
+// 自动补传：页面可见且在线时若 pending / 上次失败 / 仅备用 / 备用落后，每 8 秒重试一次
+setInterval(() => { if (document.visibilityState === 'visible' && navigator.onLine !== false && !lbBusy && (pendingCount() > 0 || lbSyncState === 'error' || lbSyncState === 'backup' || lbBackupBehind)) retrySync(); }, 8000);
 $('rankSaveName').addEventListener('click', saveRankName);
 $('rankOverlay').addEventListener('click', e => { if (e.target === $('rankOverlay')) closeRank(); });
 $('cruiseOverlay').addEventListener('click', e => { if (e.target === $('cruiseOverlay')) closeCruisePanel(true); });
@@ -3988,6 +4303,16 @@ const cloudList = [
   { x: .82, y: .52, s: 1.35, c: 'warm' }, { x: .48, y: .15, s: .7, c: 'cool' }, { x: .04, y: .16, s: 1.1, c: 'cool' },
   { x: .56, y: .62, s: 1.5, c: 'warm' }, { x: .93, y: .34, s: .8, c: 'cool' },
 ];
+const cloudSpriteCache = {};
+function cloudPuffSprite(col) {
+  if (cloudSpriteCache[col]) return cloudSpriteCache[col];
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 1, 64, 64, 64);
+  gr.addColorStop(0, `rgba(${col},1)`); gr.addColorStop(.52, `rgba(${col},.55)`); gr.addColorStop(1, `rgba(${col},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  cloudSpriteCache[col] = cv; return cv;
+}
 function buildCloudCache() { ensureWorldTextures(); }
 function buildMountainCache() {
   ensureWorldTextures();
@@ -4062,23 +4387,29 @@ function drawSky(now) {
   ctx.restore();
   // 体积云：白天洁白积云、黄昏暖边、夜晚暗蓝；云量随区域平滑插值
   const cloudK = clamp(state.env.cloud || 1, .3, 1.35);
-  ctx.save();
-  const puffCol = isNight ? '186,204,236' : (day > .5 ? '255,255,255' : '255,214,176');
-  for (const c of cloudList) {
-    const scl = c.s * (portrait ? W * .26 : W * .145) * .58 * cloudK;
-    const x = c.x * W + Math.sin(t * .012 + c.x * 12) * 24 - view.camX * .7;
-    const y = hy * (c.y * .92 + .02);
-    const puffs = quality.level === 'low' ? 2 : 4;
-    for (let i = 0; i < puffs; i++) {
-      const ox = (i - (puffs - 1) / 2) * scl * .52, cy = y - Math.abs(i - (puffs - 1) / 2) * scl * .11, rx = scl * (.55 + (i % 2) * .22), ry = scl * .22;
-      ctx.save(); ctx.translate(x + ox, cy); ctx.scale(1, ry / rx);
-      const gr = ctx.createRadialGradient(0, 0, 1, 0, 0, rx);
-      const al = (day > .45 ? .50 : .28) * (isNight ? .22 : 1) * clamp(cloudK, .6, 1.2);
-      gr.addColorStop(0, `rgba(${puffCol},${al})`); gr.addColorStop(.52, `rgba(${puffCol},${al * .55})`); gr.addColorStop(1, `rgba(${puffCol},0)`);
-      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, rx, 0, TAU); ctx.fill(); ctx.restore();
+  const clCount = quality.preset.cloudLayers | 0;
+  const cloudN = clCount <= 0 ? 0 : clCount === 1 ? 3 : clCount === 2 ? Math.min(6, cloudList.length) : cloudList.length;
+  const puffs = quality.level === 'low' ? 0 : quality.level === 'medium' ? 3 : quality.level === 'high' ? 4 : 5;
+  if (cloudN > 0 && puffs > 0) {
+    ctx.save();
+    const puffCol = isNight ? '186,204,236' : (day > .5 ? '255,255,255' : '255,214,176');
+    const sprite = cloudPuffSprite(puffCol);
+    const al = (day > .5 ? .46 : .24) * (isNight ? .20 : 1) * clamp(cloudK, .6, 1.2);
+    for (let ci = 0; ci < cloudN; ci++) {
+      const c = cloudList[ci];
+      const scl = c.s * (portrait ? W * .26 : W * .145) * .58 * cloudK;
+      const x = c.x * W + Math.sin(t * .012 + c.x * 12) * 24 - view.camX * .7;
+      const y = hy * (c.y * .92 + .02);
+      for (let i = 0; i < puffs; i++) {
+        const ox = (i - (puffs - 1) / 2) * scl * .52, cy = y - Math.abs(i - (puffs - 1) / 2) * scl * .11, rx = scl * (.55 + (i % 2) * .22), ry = scl * .22;
+        ctx.save(); ctx.translate(x + ox, cy); ctx.scale(1, ry / rx);
+        ctx.globalAlpha = al * (i === 0 || i === puffs - 1 ? .72 : 1);
+        ctx.drawImage(sprite, -rx, -rx, rx * 2, rx * 2);
+        ctx.restore();
+      }
     }
+    ctx.restore();
   }
-  ctx.restore();
   // 远处飞鸟（白天/黄昏可见的小剪影，增加纵深）
   if (day + dusk > .3 && quality.level !== 'low') {
     ctx.save(); ctx.strokeStyle = `rgba(20,30,38,${.34 * clamp(day + dusk, 0, 1)})`; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
@@ -4096,7 +4427,8 @@ function drawMountains() {
   const dayTop = ['#8fb3c9', '#7ea2b9', '#678a9f', '#56778c'], dayBot = ['#c8dce6', '#b4cedb', '#93b4c4', '#7595a7'];
   const duskTop = ['#b98f8d', '#917885', '#637377', '#39595c'], duskBot = ['#807085', '#545b6b', '#344d59', '#223e44'];
   const nightTop = ['#0c1930', '#0a1529', '#081122', '#060e1c'], nightBot = ['#14233d', '#101d34', '#0d182b', '#0a1424'];
-  for (let li = 0; li < mountainLayers.length; li++) {
+  const mlCount = Math.min(mountainLayers.length, quality.preset.mountainLayers || mountainLayers.length);
+  for (let li = 0; li < mlCount; li++) {
     const L = mountainLayers[li], idx = Math.min(li, 3);
     const cT = mix3(dayTop[idx], duskTop[idx], nightTop[idx]), cB = mix3(dayBot[idx], duskBot[idx], nightBot[idx]);
     const topY = hy - H * L.amp * 1.02;
@@ -4127,7 +4459,7 @@ function drawMountains() {
   const fogC = mix3('#e8f4ff', '#ffb074', '#1c2c4a');
   const haze = ctx.createLinearGradient(0, hy - H * .045, 0, hy + H * .055);
   haze.addColorStop(0, fogC.replace('rgb(', 'rgba(').replace(')', ',0)'));
-  haze.addColorStop(.5, fogC.replace('rgb(', 'rgba(').replace(')', ',' + (0.028 + (state.env.fog || 0) * .30).toFixed(3) + ')'));
+  haze.addColorStop(.5, fogC.replace('rgb(', 'rgba(').replace(')', ',' + (0.024 + (state.env.fog || 0) * .30 * (quality.preset.fogBias || 1)).toFixed(3) + ')'));
   haze.addColorStop(1, fogC.replace('rgb(', 'rgba(').replace(')', ',0)'));
   ctx.fillStyle = haze; ctx.fillRect(0, hy - H * .045, W, H * .10);
 }
@@ -4306,7 +4638,7 @@ function drawGroundAndRoad(now) {
       fillQuad(quadWorld(sx - .08, sx + .08, d1, d2), `rgba(222,212,188,${.24 * clamp(1 - d / 230, .1, 1)})`);
     }
   }
-  // 路面太阳镜面高光：拉长的暖色反射 + 细碎亮点
+  if (quality.preset.reflections) {
   ctx.save();
   const roadClip = quadWorld(-inner, inner, near, 880);
   ctx.beginPath(); ctx.moveTo(roadClip[0][0], roadClip[0][1]); for (let i = 1; i < 4; i++) ctx.lineTo(roadClip[i][0], roadClip[i][1]); ctx.closePath(); ctx.clip();
@@ -4322,6 +4654,7 @@ function drawGroundAndRoad(now) {
   const tw0 = W * .01, tw1 = W * .05;
   ctx.moveTo(sp.x - tw0, hy + 4); ctx.lineTo(sp.x + tw0, hy + 4); ctx.lineTo(sp.x + tw1, H * .88); ctx.lineTo(sp.x - tw1, H * .88); ctx.closePath(); ctx.fill();
   ctx.restore();
+  }
   // 近景沥青细粒（强化速度感）
   const grainPhase = (rd * 3.2) % 1;
   for (let i = 0; i < 38; i++) {
@@ -5162,12 +5495,14 @@ function draw3DCar(car, d, srcImg, srcW, srcH, cropH, meta, alpha) {
   const RY = yw => gy - yw * sx;
 
   ctx.save(); ctx.globalAlpha = alpha;
-  // 车底投影
-  const sW = Wc * f / d, gyC = hy + CAM_H * f / d, pxC = view.cx + (car.x - camX) * f / d;
-  const sh = ctx.createRadialGradient(pxC + sW * .14, gyC, 1, pxC + sW * .14, gyC, sW * .84);
-  sh.addColorStop(0, 'rgba(3,5,6,.74)'); sh.addColorStop(.5, 'rgba(3,5,6,.38)'); sh.addColorStop(1, 'rgba(3,5,6,0)');
-  ctx.save(); ctx.translate(pxC + sW * .14, gyC); ctx.scale(1.6, .24); ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, sW * .84, 0, TAU); ctx.fill(); ctx.restore();
-  ctx.fillStyle = 'rgba(3,5,6,.58)'; ctx.beginPath(); ctx.ellipse(pxC, gyC, sW * .56, Math.max(1.4, sW * .055), 0, 0, TAU); ctx.fill();
+  if (quality.preset.shadows) {
+    // 车底投影
+    const sW = Wc * f / d, gyC = hy + CAM_H * f / d, pxC = view.cx + (car.x - camX) * f / d;
+    const sh = ctx.createRadialGradient(pxC + sW * .14, gyC, 1, pxC + sW * .14, gyC, sW * .84);
+    sh.addColorStop(0, 'rgba(3,5,6,.74)'); sh.addColorStop(.5, 'rgba(3,5,6,.38)'); sh.addColorStop(1, 'rgba(3,5,6,0)');
+    ctx.save(); ctx.translate(pxC + sW * .14, gyC); ctx.scale(1.6, .24); ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, sW * .84, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.fillStyle = 'rgba(3,5,6,.58)'; ctx.beginPath(); ctx.ellipse(pxC, gyC, sW * .56, Math.max(1.4, sW * .055), 0, 0, TAU); ctx.fill();
+  }
 
   // 后轮（先画，随后被车尾和侧身自然遮挡）
   for (const side of [-1, 1]) {
@@ -6534,12 +6869,13 @@ function drawEnvGrade() {
   ctx.globalCompositeOperation = 'source-over';
   if (night > .02) { ctx.fillStyle = `rgba(7,12,30,${.34 * night})`; ctx.fillRect(0, 0, W, H); }
   // 地平线雾气（缩短范围、降低浓度，保持前方道路通透）
-  const fog = clamp(e.fog || 0, 0, .5);
+  const fog = clamp((e.fog || 0) * (quality.preset.fogBias || 1), 0, .62);
   if (fog > .005) {
     const hy = view.horizon + 2;
     const fg = ctx.createLinearGradient(0, hy - H * .05, 0, hy + H * .13);
     const tr = e.tint ? e.tint[0] | 0 : 200, tg = e.tint ? e.tint[1] | 0 : 220, tb = e.tint ? e.tint[2] | 0 : 255;
-    fg.addColorStop(0, `rgba(${tr},${tg},${tb},0)`); fg.addColorStop(.42, `rgba(${tr},${tg},${tb},${clamp(fog * 1.0, 0, .24)})`); fg.addColorStop(1, `rgba(${tr},${tg},${tb},0)`);
+    fg.addColorStop(0, `rgba(${tr},${tg},${tb},0)`); fg.addColorStop(.42, `rgba(${tr},${tg},${tb},${clamp(fog * 1.0, 0, .30)})`);
+    fg.addColorStop(1, `rgba(${tr},${tg},${tb},0)`); fg.addColorStop(1, `rgba(${tr},${tg},${tb},0)`);
     ctx.fillStyle = fg; ctx.fillRect(0, hy - H * .06, W, H * .19);
   }
   // 隧道整体轻度压暗（洞内照明仍保证可辨识）
@@ -6727,17 +7063,18 @@ function render(now) {
   drawSpeedLines(now);
   ctx.restore();
   drawParticles(now);
-  if (quality.level !== 'low') { ctx.save(); ctx.globalAlpha = .018; ctx.drawImage(grainCanvas, 0, 0, W, H); ctx.restore(); }
+  if (quality.preset.grain) { ctx.save(); ctx.globalAlpha = .018; ctx.drawImage(grainCanvas, 0, 0, W, H); ctx.restore(); }
   // —— Filmic 后期：青橙分离色调 + 太阳辉光 + 暗角（近似 ACES 电影感）
   ctx.save();
   const tunPost = clamp(state.tunnelMix || 0, 0, 1);
-  if (quality.level !== 'low') {
+  if (quality.preset.filmGrade) {
     ctx.globalCompositeOperation = 'soft-light';
     ctx.globalAlpha = 1 - tunPost * .60;
     const grade = ctx.createLinearGradient(0, 0, 0, H);
     grade.addColorStop(0, 'rgba(26,66,96,.30)'); grade.addColorStop(.45, 'rgba(130,110,100,.10)'); grade.addColorStop(1, 'rgba(255,132,72,.24)');
     ctx.fillStyle = grade; ctx.fillRect(0, 0, W, H);
     // 隧道内禁用洞外太阳辉光叠层：它会把洞内车流与尾灯整体冲白，造成“看不清前车”
+    if (quality.preset.bloom) {
     ctx.globalCompositeOperation = 'screen';
     ctx.globalAlpha = 1 - tunPost * .94;
     const sp = sunPos();
@@ -6745,6 +7082,7 @@ function render(now) {
     bloom.addColorStop(0, 'rgba(255,232,200,.10)'); bloom.addColorStop(.3, 'rgba(255,190,140,.032)'); bloom.addColorStop(1, 'rgba(255,140,90,0)');
     ctx.fillStyle = bloom; ctx.fillRect(0, 0, W, H);
     ctx.globalAlpha = 1;
+    }
   }
   // 高速暖色氛围
   const k = clamp((state.speed - 220) / 1500, 0, 1);
@@ -6789,23 +7127,39 @@ function autoTuneQuality() {
     }
   }
 }
-let lastPerfUI = 0;
+let lastPerfUI = 0, prevTickAt = 0, paceAccMs = 0;
+function resetFramePacing() {
+  prevTickAt = 0; paceAccMs = 0;
+  lastFrame = performance.now();
+  quality.acc = 0; quality.frames = 0;
+}
 function frame(now) {
+  requestAnimationFrame(frame);
+  // rAF 节流：按真实时间累加器跳过部分刷新，使 60/90/120 上限在 144Hz 等屏幕上也能得到准确平均帧率；最高档不节流
+  const tick = prevTickAt ? Math.min(now - prevTickAt, 250) : 16.667;
+  prevTickAt = now;
+  const cap = fpsSetting === 'max' ? 0 : (parseFloat(fpsSetting) || 0);
+  if (cap > 0) {
+    const interval = 1000 / cap;
+    paceAccMs += tick;
+    if (paceAccMs < interval - 1.2) return;
+    paceAccMs -= interval;
+    if (paceAccMs > interval) paceAccMs = 0;
+  } else paceAccMs = 0;
   const raw = (now - lastFrame) / 1000;
   const dt = clamp(raw, 0, 0.05);
   lastFrame = now;
-  if (raw > 0.0005 && raw < 0.5) {
+  if (raw > 0.0003 && raw < 0.6) {
     quality.acc += raw; quality.frames++;
-    if (quality.acc >= 1) {
-      quality.fps = Math.round(quality.frames / quality.acc);
+    if (quality.acc >= 0.4) {
+      const measured = Math.round(quality.frames / quality.acc);
+      quality.fps = cap > 0 ? Math.min(measured, cap + 1) : Math.min(measured, 999);
       quality.acc = 0; quality.frames = 0;
-      if (quality.auto && state.mode === 'running') autoTuneQuality();
-      if (now - lastPerfUI > 60000) lastPerfUI = now;
+      updatePerfUI();
     }
   }
   update(dt, now);
   render(now);
-  requestAnimationFrame(frame);
 }
 
 /* ============================================================
@@ -6821,13 +7175,17 @@ renderBest();
 state.bikeX = LANES[1];
 resetTraffic();
 updateHUD(true);
-requestAnimationFrame(now => { lastFrame = now; frame(now); });
+syncSettingsUI();
+resize();
+lastFrame = performance.now();
+requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); });
 
 // 调试 / 自动化测试接口（不影响游戏）
 window.__game = {
-  state, traffic, world, quality, TEX, setQuality, resize,
+  state, traffic, world, quality, TEX, setQuality, resize, setFpsCap, openSettingsPanel, closeSettingsPanel, updatePerfUI,
+  getSettings: () => ({ quality: quality.level, fps: fpsSetting }),
   start: startGame, restart: restartGame, pause: pauseGame, crash,
-  perf: () => ({ fps: quality.fps, level: quality.level, auto: quality.auto, renderScale: +(quality.renderScale || 1).toFixed(2), W, H, DPR: +DPR.toFixed(2), canvas: [canvas.width, canvas.height], preset: quality.preset, portrait }),
+  perf: () => ({ fps: quality.fps, level: quality.level, fpsCap: fpsSetting, auto: quality.auto, renderScale: +(quality.renderScale || 1).toFixed(2), W, H, DPR: +DPR.toFixed(2), canvas: [canvas.width, canvas.height], preset: quality.preset, portrait }),
   getState: () => ({ mode: state.mode, speed: state.speed, top: state.topSpeed, distance: state.distance, x: state.bikeX, passes: state.overtakes, near: state.nearMisses, traffic: traffic.map(c => ({ d: +(c.s - state.distance).toFixed(1), lane: c.lane })) }),
   setSpeed: v => { state.speed = clamp(v, 0, MAX_SPEED); state.topSpeed = Math.max(state.topSpeed, state.speed); },
   BIKE_LIM, RAIL_X, ROAD_HALF, launchTest: () => { state.air = { h: .02, vy: 6.2 + clamp(state.speed, 60, 760) * .004, t: 0 }; state.shake = Math.max(state.shake, .4); },
