@@ -685,6 +685,93 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
  .set-note{display:none}
  .crash-stats div{padding:4px 6px}
 }
+
+/* ===================== 好友房联机 ===================== */
+#mpOverlay{z-index:70;overflow:auto;padding:14px}
+.mp-panel{width:min(720px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;border-color:rgba(214,255,63,.24);box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(214,255,63,.08) inset}
+.mp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mp-head .title{margin:5px 0 0;font-size:clamp(30px,7vw,46px)}
+.mp-head .title span{color:#d6ff3f}
+.mp-close{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e6f0f2;font-size:24px;line-height:1;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center}
+.mp-close:active{background:rgba(255,255,255,.14)}
+.mp-namerow{margin-top:14px}
+.mp-label{display:block;margin:0 0 5px;color:#9fb1b8;font-size:11px;letter-spacing:.03em}
+.mp-input,.mp-select{width:100%;height:40px;border-radius:11px;border:1px solid rgba(180,220,230,.22);background:rgba(4,10,12,.55);color:#eef7f9;font:inherit;font-size:13px;padding:0 11px;outline:none;box-sizing:border-box}
+.mp-input::placeholder{color:rgba(157,177,184,.55)}
+.mp-input:focus,.mp-select:focus{border-color:rgba(214,255,63,.65);box-shadow:0 0 0 3px rgba(214,255,63,.09)}
+.mp-select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a8bdc4 50%),linear-gradient(135deg,#a8bdc4 50%,transparent 50%);background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
+.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mp-card{border:1px solid rgba(170,205,215,.16);border-radius:16px;background:rgba(7,13,16,.56);padding:14px}
+.mp-card h3{margin:0 0 10px;font-size:15px;color:#eaf4f6;letter-spacing:.02em}
+.mp-card .mp-label{margin-top:8px}
+.mp-card .mp-row{margin-top:8px}
+.mp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mp-row>div{min-width:0}
+.mp-btn{width:100%;margin-top:12px}
+.mp-note{margin:12px 0 0;color:#8fa2a9;font-size:11.5px;line-height:1.55}
+.mp-status{min-height:20px;margin-top:10px;text-align:center;font-size:12px;color:#c8e8b4;line-height:1.5}
+.mp-status.err{color:#ff9b89}
+.mp-room-top{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:linear-gradient(120deg,rgba(214,255,63,.11),rgba(90,150,165,.08));border:1px solid rgba(214,255,63,.2);flex-wrap:wrap}
+.mp-code-box{display:flex;flex-direction:column;gap:2px;padding-right:12px;border-right:1px solid rgba(255,255,255,.12)}
+.mp-code-box small{font-size:10px;color:#9cafb5;letter-spacing:.12em}
+.mp-code{font-size:32px;line-height:1.1;letter-spacing:.12em;color:#d6ff3f;font-weight:800;font-variant-numeric:tabular-nums}
+.mp-room-meta{flex:1;min-width:120px}
+.mp-room-meta h3{margin:0;color:#f2fafb;font-size:16px}
+.mp-room-meta p{margin:4px 0 0;color:#93a7ae;font-size:11.5px;line-height:1.5}
+.mp-settings{margin-top:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(170,205,215,.16);background:rgba(7,13,16,.45)}
+.mp-set-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.mp-set-head b{font-size:13px;color:#e8f3f5}
+.mp-set-head small{font-size:10px;color:#8a9da4}
+.mp-apply{margin-top:10px;width:100%}
+.mp-players{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:250px;overflow-y:auto;padding-right:2px}
+.mp-player{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);font-size:12.5px;color:#dfecef}
+.mp-player.self{background:rgba(214,255,63,.09);border-color:rgba(214,255,63,.33)}
+.mp-player.off{opacity:.55}
+.mp-pr{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:none;border-radius:50%;background:rgba(255,255,255,.08);color:#d6ff3f;font-weight:800;font-size:11px;font-variant-numeric:tabular-nums}
+.mp-player:nth-child(1) .mp-pr{background:#d6ff3f;color:#10170f}
+.mp-pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-pn i{font-style:normal;color:#d6ff3f;font-size:10px}
+.mp-pn b{font-weight:700;color:#ffd36b;font-size:10px}
+.mp-pn em{font-style:normal;color:#ff9b89;font-size:10px}
+.mp-pd{font-size:11px;color:#a8bcc2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp-empty{padding:14px;text-align:center;color:#8ea3aa;font-size:12px}
+.mp-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mp-actions .mp-start{flex:1;min-width:150px;margin:0}
+.mp-actions .ghost{margin:0}
+.mp-actions [hidden]{display:none!important}
+.mp-room-status{min-height:20px;margin-top:9px;text-align:center;font-size:12px;color:#b9d6ad;line-height:1.5}
+.mp-room-status.err{color:#ff9b89}
+.mp-countdown{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(2,6,8,.48);color:#d6ff3f;font-size:clamp(110px,34vw,220px);font-weight:900;line-height:1;letter-spacing:-.04em;text-shadow:0 0 42px rgba(214,255,63,.55),0 10px 40px rgba(0,0,0,.7);pointer-events:none;font-variant-numeric:tabular-nums}
+.mp-countdown[hidden]{display:none!important}
+.mp-countdown.pop{animation:mpCdPop .4s ease-out}
+@keyframes mpCdPop{0%{transform:scale(1.35);opacity:.25}100%{transform:scale(1);opacity:1}}
+#mpOverlay [hidden]{display:none!important}
+.mp-hud{position:fixed;right:10px;top:max(94px,calc(env(safe-area-inset-top) + 86px));width:152px;z-index:66;pointer-events:none;border-radius:12px;border:1px solid rgba(214,255,63,.25);background:linear-gradient(160deg,rgba(6,12,15,.82),rgba(4,9,11,.68));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 8px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.mp-hud[hidden]{display:none!important}
+.mp-hud-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px;font-size:9.5px;color:#b8cbd0;letter-spacing:.02em}
+.mp-hud-top b{color:#d6ff3f;font-weight:800}
+.mp-hud-top i{font-style:normal;color:#9fb3b9;font-size:9px}
+.mp-hrow{display:flex;align-items:center;gap:4px;padding:2px 3px;border-radius:5px;font-size:10px;line-height:1.25;color:#dfecef}
+.mp-hrow b{width:15px;flex:none;color:#a6bdc3;font-size:9.5px;font-variant-numeric:tabular-nums}
+.mp-hrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-hrow i{font-style:normal;font-size:9px;color:#a8bcc2;font-variant-numeric:tabular-nums}
+.mp-hrow.self{background:rgba(214,255,63,.11)}
+.mp-hrow.self span{color:#efffc8;font-weight:700}
+.mp-hrow.self b{color:#d6ff3f}
+@media (max-width:640px){
+ .mp-panel{padding:18px 14px 16px}
+ .mp-grid{grid-template-columns:1fr}
+ .mp-card{padding:12px}
+ .mp-room-top{gap:8px;padding:10px}
+ .mp-code{font-size:27px}
+ .mp-hud{top:max(202px,calc(env(safe-area-inset-top) + 192px));width:134px;padding:6px 7px}
+ .mp-hrow{font-size:9.5px}
+}
+@media (max-height:520px){
+ .mp-panel{max-height:calc(100dvh - 16px)}
+ .mp-players{max-height:120px}
+}
+
 </style>
 </head>
 <body>
@@ -903,9 +990,9 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     </div>
     </div>
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
-    <div class="panel-tools"><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
+    <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v20 · 2026-12-29 更新 · 阿里云排行榜同步版</div>
+    <div class="app-ver" id="appVer">v21 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -950,6 +1037,97 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     </div>
   </div>
 </section>
+
+<!-- ===== FRIEND ROOM OVERLAY ===== -->
+<section class="overlay mp-overlay" id="mpOverlay">
+  <div class="panel mp-panel">
+    <div class="mp-head">
+      <div><p class="eyebrow">FRIEND ROOM · 好友房联机</p><h2 class="title">好友<span>联机</span></h2></div>
+      <button class="mp-close" id="mpCloseBtn" type="button" aria-label="关闭">×</button>
+    </div>
+    <div id="mpEntry">
+      <div class="mp-namerow"><label class="mp-label" for="mpNameInput">我的昵称</label><input class="mp-input" id="mpNameInput" maxlength="12" placeholder="小言" autocomplete="off"></div>
+      <div class="mp-grid">
+        <div class="mp-card">
+          <h3>创建好友房</h3>
+          <label class="mp-label" for="mpRoomName">房间名</label>
+          <input class="mp-input" id="mpRoomName" maxlength="18" placeholder="小言的好友房" autocomplete="off">
+          <div class="mp-row">
+            <div><label class="mp-label" for="mpMaxPlayers">人数上限</label><select class="mp-select" id="mpMaxPlayers"><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8" selected>8 人</option></select></div>
+            <div><label class="mp-label" for="mpDistance">目标里程</label><select class="mp-select" id="mpDistance"><option value="3000">3 KM</option><option value="5000" selected>5 KM</option><option value="10000">10 KM</option><option value="0">耐力赛</option></select></div>
+          </div>
+          <div class="mp-row">
+            <div><label class="mp-label" for="mpTraffic">车流密度</label><select class="mp-select" id="mpTraffic"><option value="low">稀疏</option><option value="normal" selected>标准</option><option value="high">密集</option></select></div>
+            <div><label class="mp-label" for="mpCountdown">发车倒计时</label><select class="mp-select" id="mpCountdown"><option value="3" selected>3 秒</option><option value="5">5 秒</option></select></div>
+          </div>
+          <div class="mp-row">
+            <div><label class="mp-label" for="mpSpeedLimit">车速上限</label><select class="mp-select" id="mpSpeedLimit"><option value="350">350 KM/H</option><option value="420">420 KM/H</option><option value="500" selected>500 KM/H</option></select></div>
+            <div><label class="mp-label" for="mpTrafficSpeed">车流速度</label><select class="mp-select" id="mpTrafficSpeed"><option value="slow">慢速</option><option value="normal" selected>标准</option><option value="fast">快速</option></select></div>
+          </div>
+          <div class="mp-row">
+            <div><label class="mp-label" for="mpEdgeTraffic">路肩车流</label><select class="mp-select" id="mpEdgeTraffic"><option value="1" selected>开启（更刺激）</option><option value="0">关闭（更好躲）</option></select></div>
+            <div><label class="mp-label" for="mpCreatePwd">房间密码</label><input class="mp-input" id="mpCreatePwd" maxlength="16" placeholder="可选，留空无密码" autocomplete="off"></div>
+          </div>
+          <button class="primary mp-btn" id="mpCreateBtn" type="button">创建好友房</button>
+        </div>
+        <div class="mp-card">
+          <h3>加入好友房</h3>
+          <label class="mp-label" for="mpJoinCode">4 位房间号</label>
+          <input class="mp-input" id="mpJoinCode" inputmode="numeric" maxlength="4" placeholder="例如 1234" autocomplete="off">
+          <label class="mp-label" for="mpJoinPwd">房间密码（如有）</label>
+          <input class="mp-input" id="mpJoinPwd" maxlength="16" placeholder="没有密码可留空" autocomplete="off">
+          <button class="primary mp-btn" id="mpJoinBtn" type="button">加入好友房</button>
+          <p class="mp-note">房主创建后把 4 位房间号发给你即可。一个人创建、好友加入，房主一键发车；进入房间后可自定义目标里程、车流密度、倒计时、人数上限与密码。比赛采用真实同屏碰撞对抗：对手摩托同屏可见，可互相碰撞导致撞车；撞车或冲线立即结束本局，等房主开下一局。</p>
+        </div>
+      </div>
+      <div class="mp-status" id="mpEntryStatus"></div>
+    </div>
+    <div id="mpRoom" hidden>
+      <div class="mp-room-top">
+        <div class="mp-code-box"><small>房间号</small><strong class="mp-code" id="mpCode">0000</strong></div>
+        <div class="mp-room-meta"><h3 id="mpRoomTitle">好友房</h3><p id="mpRoomSummary"></p></div>
+        <button class="ghost xs" id="mpCopyBtn" type="button">复制房号</button>
+      </div>
+      <div class="mp-settings" id="mpSettingsBox" hidden>
+        <div class="mp-set-head"><b>自定义本局规则</b><small>仅房主可改 · 改完点应用</small></div>
+        <div class="mp-row">
+          <div><label class="mp-label" for="mpEditName">房间名</label><input class="mp-input" id="mpEditName" maxlength="18"></div>
+          <div><label class="mp-label" for="mpEditMax">人数上限</label><select class="mp-select" id="mpEditMax"><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option></select></div>
+        </div>
+        <div class="mp-row">
+          <div><label class="mp-label" for="mpEditDist">目标里程</label><select class="mp-select" id="mpEditDist"><option value="3000">3 KM</option><option value="5000">5 KM</option><option value="10000">10 KM</option><option value="0">耐力赛</option></select></div>
+          <div><label class="mp-label" for="mpEditTraffic">车流密度</label><select class="mp-select" id="mpEditTraffic"><option value="low">稀疏</option><option value="normal">标准</option><option value="high">密集</option></select></div>
+        </div>
+        <div class="mp-row">
+          <div><label class="mp-label" for="mpEditSpd">车速上限</label><select class="mp-select" id="mpEditSpd"><option value="350">350 KM/H</option><option value="420">420 KM/H</option><option value="500">500 KM/H</option></select></div>
+          <div><label class="mp-label" for="mpEditTv">车流速度</label><select class="mp-select" id="mpEditTv"><option value="slow">慢速</option><option value="normal">标准</option><option value="fast">快速</option></select></div>
+        </div>
+        <div class="mp-row">
+          <div><label class="mp-label" for="mpEditCd">发车倒计时</label><select class="mp-select" id="mpEditCd"><option value="3">3 秒</option><option value="5">5 秒</option></select></div>
+          <div><label class="mp-label" for="mpEditEdge">路肩车流</label><select class="mp-select" id="mpEditEdge"><option value="1">开启（更刺激）</option><option value="0">关闭（更好躲）</option></select></div>
+        </div>
+        <div class="mp-row">
+          <div><label class="mp-label" for="mpEditPwd">房间密码</label><input class="mp-input" id="mpEditPwd" maxlength="16" placeholder="留空则无密码"></div>
+        </div>
+        <button class="ghost sm mp-apply" id="mpApplySettings" type="button">应用自定义规则</button>
+      </div>
+      <div class="mp-players" id="mpPlayers"></div>
+      <div class="mp-actions">
+        <button class="primary mp-start" id="mpStartBtn" type="button">开始比赛</button>
+        <button class="ghost sm" id="mpForceEndBtn" type="button" hidden>结束本局</button>
+        <button class="ghost sm" id="mpLeaveBtn" type="button">离开房间</button>
+      </div>
+      <div class="mp-room-status" id="mpRoomStatus">等待房主开始…</div>
+    </div>
+  </div>
+  <div class="mp-countdown" id="mpCountdownBig" hidden>3</div>
+</section>
+
+<!-- ===== FRIEND ROOM HUD ===== -->
+<div class="mp-hud" id="mpHud" hidden>
+  <div class="mp-hud-top"><span>好友房 <b id="mpHudCode">0000</b></span><i id="mpHudTarget">5 KM</i></div>
+  <div id="mpHudList"></div>
+</div>
 
 <script>/* MQTT.js client for Mosquitto WSS fallback leaderboard */
 "use strict";var mqtt=(()=>{var fs=Object.defineProperty;var Dg=Object.getOwnPropertyDescriptor;var jg=Object.getOwnPropertyNames;var Fg=Object.prototype.hasOwnProperty;var Ae=(t,e)=>()=>(t&&(e=t(t=0)),e);var O=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),Ar=(t,e)=>{for(var r in e)fs(t,r,{get:e[r],enumerable:!0})},Wg=(t,e,r,i)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of jg(e))!Fg.call(t,n)&&n!==r&&fs(t,n,{get:()=>e[n],enumerable:!(i=Dg(e,n))||i.enumerable});return t};var Q=t=>Wg(fs({},"__esModule",{value:!0}),t);var _=Ae(()=>{});var R={};Ar(R,{_debugEnd:()=>lu,_debugProcess:()=>au,_events:()=>Au,_eventsCount:()=>Iu,_exiting:()=>Wl,_fatalExceptions:()=>iu,_getActiveHandles:()=>zl,_getActiveRequests:()=>Vl,_kill:()=>Gl,_linkedBinding:()=>jl,_maxListeners:()=>Su,_preload_modules:()=>mu,_rawDebug:()=>Nl,_startProfilerIdleNotifier:()=>uu,_stopProfilerIdleNotifier:()=>cu,_tickCallback:()=>ou,abort:()=>pu,addListener:()=>Tu,allowedNodeEnvironmentFlags:()=>eu,arch:()=>Il,argv:()=>Cl,argv0:()=>_u,assert:()=>tu,binding:()=>Ol,chdir:()=>ql,config:()=>$l,cpuUsage:()=>Di,cwd:()=>Ll,debugPort:()=>wu,default:()=>Lu,dlopen:()=>Hl,domain:()=>Fl,emit:()=>Bu,emitWarning:()=>xl,env:()=>Rl,execArgv:()=>Pl,execPath:()=>yu,exit:()=>Xl,features:()=>ru,hasUncaughtExceptionCaptureCallback:()=>su,hrtime:()=>Ni,kill:()=>Jl,listeners:()=>Mu,memoryUsage:()=>Yl,moduleLoadList:()=>Dl,nextTick:()=>El,off:()=>Cu,on:()=>gt,once:()=>Ru,openStdin:()=>Zl,pid:()=>gu,platform:()=>Tl,ppid:()=>bu,prependListener:()=>xu,prependOnceListener:()=>Ou,reallyExit:()=>Kl,release:()=>Ul,removeAllListeners:()=>ku,removeListener:()=>Pu,resourceUsage:()=>Ql,setSourceMapsEnabled:()=>vu,setUncaughtExceptionCaptureCallback:()=>nu,stderr:()=>hu,stdin:()=>du,stdout:()=>fu,title:()=>Al,umask:()=>Ml,uptime:()=>Eu,version:()=>kl,versions:()=>Bl});function ps(t){throw new Error("Node.js process "+t+" is not supported by JSPM core outside of Node.js")}function $g(){!Ir||!Gt||(Ir=!1,Gt.length?pt=Gt.concat(pt):Ui=-1,pt.length&&vl())}function vl(){if(!Ir){var t=setTimeout($g,0);Ir=!0;for(var e=pt.length;e;){for(Gt=pt,pt=[];++Ui<e;)Gt&&Gt[Ui].run();Ui=-1,e=pt.length}Gt=null,Ir=!1,clearTimeout(t)}}function El(t){var e=new Array(arguments.length-1);if(arguments.length>1)for(var r=1;r<arguments.length;r++)e[r-1]=arguments[r];pt.push(new Sl(t,e)),pt.length===1&&!Ir&&setTimeout(vl,0)}function Sl(t,e){this.fun=t,this.array=e}function _e(){}function jl(t){ps("_linkedBinding")}function Hl(t){ps("dlopen")}function Vl(){return[]}function zl(){return[]}function tu(t,e){if(!t)throw new Error(e||"assertion error")}function su(){return!1}function Eu(){return kt.now()/1e3}function Ni(t){var e=Math.floor((Date.now()-kt.now())*.001),r=kt.now()*.001,i=Math.floor(r)+e,n=Math.floor(r%1*1e9);return t&&(i=i-t[0],n=n-t[1],n<0&&(i--,n+=ds)),[i,n]}function gt(){return Lu}function Mu(t){return[]}var pt,Ir,Gt,Ui,Al,Il,Tl,Rl,Cl,Pl,kl,Bl,xl,Ol,Ml,Ll,ql,Ul,Nl,Dl,Fl,Wl,$l,Kl,Gl,Di,Ql,Yl,Jl,Xl,Zl,eu,ru,iu,nu,ou,au,lu,uu,cu,fu,hu,du,pu,gu,bu,yu,wu,_u,mu,vu,kt,hs,ds,Su,Au,Iu,Tu,Ru,Cu,Pu,ku,Bu,xu,Ou,Lu,qu=Ae(()=>{_();v();m();pt=[],Ir=!1,Ui=-1;Sl.prototype.run=function(){this.fun.apply(null,this.array)};Al="browser",Il="x64",Tl="browser",Rl={PATH:"/usr/bin",LANG:navigator.language+".UTF-8",PWD:"/",HOME:"/home",TMP:"/tmp"},Cl=["/usr/bin/node"],Pl=[],kl="v16.8.0",Bl={},xl=function(t,e){console.warn((e?e+": ":"")+t)},Ol=function(t){ps("binding")},Ml=function(t){return 0},Ll=function(){return"/"},ql=function(t){},Ul={name:"node",sourceUrl:"",headersUrl:"",libUrl:""};Nl=_e,Dl=[];Fl={},Wl=!1,$l={};Kl=_e,Gl=_e,Di=function(){return{}},Ql=Di,Yl=Di,Jl=_e,Xl=_e,Zl=_e,eu={};ru={inspector:!1,debug:!1,uv:!1,ipv6:!1,tls_alpn:!1,tls_sni:!1,tls_ocsp:!1,tls:!1,cached_builtins:!0},iu=_e,nu=_e;ou=_e,au=_e,lu=_e,uu=_e,cu=_e,fu=void 0,hu=void 0,du=void 0,pu=_e,gu=2,bu=1,yu="/bin/usr/node",wu=9229,_u="node",mu=[],vu=_e,kt={now:typeof performance<"u"?performance.now.bind(performance):void 0,timing:typeof performance<"u"?performance.timing:void 0};kt.now===void 0&&(hs=Date.now(),kt.timing&&kt.timing.navigationStart&&(hs=kt.timing.navigationStart),kt.now=()=>Date.now()-hs);ds=1e9;Ni.bigint=function(t){var e=Ni(t);return typeof BigInt>"u"?e[0]*ds+e[1]:BigInt(e[0]*ds)+BigInt(e[1])};Su=10,Au={},Iu=0;Tu=gt,Ru=gt,Cu=gt,Pu=gt,ku=gt,Bu=_e,xu=gt,Ou=gt;Lu={version:kl,versions:Bl,arch:Il,platform:Tl,release:Ul,_rawDebug:Nl,moduleLoadList:Dl,binding:Ol,_linkedBinding:jl,_events:Au,_eventsCount:Iu,_maxListeners:Su,on:gt,addListener:Tu,once:Ru,off:Cu,removeListener:Pu,removeAllListeners:ku,emit:Bu,prependListener:xu,prependOnceListener:Ou,listeners:Mu,domain:Fl,_exiting:Wl,config:$l,dlopen:Hl,uptime:Eu,_getActiveRequests:Vl,_getActiveHandles:zl,reallyExit:Kl,_kill:Gl,cpuUsage:Di,resourceUsage:Ql,memoryUsage:Yl,kill:Jl,exit:Xl,openStdin:Zl,allowedNodeEnvironmentFlags:eu,assert:tu,features:ru,_fatalExceptions:iu,setUncaughtExceptionCaptureCallback:nu,hasUncaughtExceptionCaptureCallback:su,emitWarning:xl,nextTick:El,_tickCallback:ou,_debugProcess:au,_debugEnd:lu,_startProfilerIdleNotifier:uu,_stopProfilerIdleNotifier:cu,stdout:fu,stdin:du,stderr:hu,abort:pu,umask:Ml,chdir:ql,cwd:Ll,env:Rl,title:Al,argv:Cl,execArgv:Pl,pid:gu,ppid:bu,execPath:yu,debugPort:wu,hrtime:Ni,argv0:_u,_preload_modules:mu,setSourceMapsEnabled:vu}});var m=Ae(()=>{qu()});var ye={};Ar(ye,{Buffer:()=>x,INSPECT_MAX_BYTES:()=>Kg,default:()=>Bt,kMaxLength:()=>Gg});function Hg(){if(Uu)return si;Uu=!0,si.byteLength=a,si.toByteArray=f,si.fromByteArray=g;for(var t=[],e=[],r=typeof Uint8Array<"u"?Uint8Array:Array,i="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",n=0,o=i.length;n<o;++n)t[n]=i[n],e[i.charCodeAt(n)]=n;e[45]=62,e[95]=63;function s(b){var E=b.length;if(E%4>0)throw new Error("Invalid string. Length must be a multiple of 4");var w=b.indexOf("=");w===-1&&(w=E);var S=w===E?0:4-w%4;return[w,S]}function a(b){var E=s(b),w=E[0],S=E[1];return(w+S)*3/4-S}function u(b,E,w){return(E+w)*3/4-w}function f(b){var E,w=s(b),S=w[0],I=w[1],C=new r(u(b,S,I)),k=0,M=I>0?S-4:S,q;for(q=0;q<M;q+=4)E=e[b.charCodeAt(q)]<<18|e[b.charCodeAt(q+1)]<<12|e[b.charCodeAt(q+2)]<<6|e[b.charCodeAt(q+3)],C[k++]=E>>16&255,C[k++]=E>>8&255,C[k++]=E&255;return I===2&&(E=e[b.charCodeAt(q)]<<2|e[b.charCodeAt(q+1)]>>4,C[k++]=E&255),I===1&&(E=e[b.charCodeAt(q)]<<10|e[b.charCodeAt(q+1)]<<4|e[b.charCodeAt(q+2)]>>2,C[k++]=E>>8&255,C[k++]=E&255),C}function d(b){return t[b>>18&63]+t[b>>12&63]+t[b>>6&63]+t[b&63]}function h(b,E,w){for(var S,I=[],C=E;C<w;C+=3)S=(b[C]<<16&16711680)+(b[C+1]<<8&65280)+(b[C+2]&255),I.push(d(S));return I.join("")}function g(b){for(var E,w=b.length,S=w%3,I=[],C=16383,k=0,M=w-S;k<M;k+=C)I.push(h(b,k,k+C>M?M:k+C));return S===1?(E=b[w-1],I.push(t[E>>2]+t[E<<4&63]+"==")):S===2&&(E=(b[w-2]<<8)+b[w-1],I.push(t[E>>10]+t[E>>4&63]+t[E<<2&63]+"=")),I.join("")}return si}function Vg(){if(Nu)return ji;Nu=!0;return ji.read=function(t,e,r,i,n){var o,s,a=n*8-i-1,u=(1<<a)-1,f=u>>1,d=-7,h=r?n-1:0,g=r?-1:1,b=t[e+h];for(h+=g,o=b&(1<<-d)-1,b>>=-d,d+=a;d>0;o=o*256+t[e+h],h+=g,d-=8);for(s=o&(1<<-d)-1,o>>=-d,d+=i;d>0;s=s*256+t[e+h],h+=g,d-=8);if(o===0)o=1-f;else{if(o===u)return s?NaN:(b?-1:1)*(1/0);s=s+Math.pow(2,i),o=o-f}return(b?-1:1)*s*Math.pow(2,o-i)},ji.write=function(t,e,r,i,n,o){var s,a,u,f=o*8-n-1,d=(1<<f)-1,h=d>>1,g=n===23?Math.pow(2,-24)-Math.pow(2,-77):0,b=i?0:o-1,E=i?1:-1,w=e<0||e===0&&1/e<0?1:0;for(e=Math.abs(e),isNaN(e)||e===1/0?(a=isNaN(e)?1:0,s=d):(s=Math.floor(Math.log(e)/Math.LN2),e*(u=Math.pow(2,-s))<1&&(s--,u*=2),s+h>=1?e+=g/u:e+=g*Math.pow(2,1-h),e*u>=2&&(s++,u/=2),s+h>=d?(a=0,s=d):s+h>=1?(a=(e*u-1)*Math.pow(2,n),s=s+h):(a=e*Math.pow(2,h-1)*Math.pow(2,n),s=0));n>=8;t[r+b]=a&255,b+=E,a/=256,n-=8);for(s=s<<n|a,f+=n;f>0;t[r+b]=s&255,b+=E,s/=256,f-=8);t[r+b-E]|=w*128},ji}function zg(){if(Du)return Qt;Du=!0;let t=Hg(),e=Vg(),r=typeof Symbol=="function"&&typeof Symbol.for=="function"?Symbol.for("nodejs.util.inspect.custom"):null;Qt.Buffer=s,Qt.SlowBuffer=I,Qt.INSPECT_MAX_BYTES=50;let i=2147483647;Qt.kMaxLength=i,s.TYPED_ARRAY_SUPPORT=n(),!s.TYPED_ARRAY_SUPPORT&&typeof console<"u"&&typeof console.error=="function"&&console.error("This browser lacks typed array (Uint8Array) support which is required by `buffer` v5.x. Use `buffer` v4.x if you require old browser support.");function n(){try{let p=new Uint8Array(1),l={foo:function(){return 42}};return Object.setPrototypeOf(l,Uint8Array.prototype),Object.setPrototypeOf(p,l),p.foo()===42}catch{return!1}}Object.defineProperty(s.prototype,"parent",{enumerable:!0,get:function(){if(s.isBuffer(this))return this.buffer}}),Object.defineProperty(s.prototype,"offset",{enumerable:!0,get:function(){if(s.isBuffer(this))return this.byteOffset}});function o(p){if(p>i)throw new RangeError('The value "'+p+'" is invalid for option "size"');let l=new Uint8Array(p);return Object.setPrototypeOf(l,s.prototype),l}function s(p,l,c){if(typeof p=="number"){if(typeof l=="string")throw new TypeError('The "string" argument must be of type string. Received type number');return d(p)}return a(p,l,c)}s.poolSize=8192;function a(p,l,c){if(typeof p=="string")return h(p,l);if(ArrayBuffer.isView(p))return b(p);if(p==null)throw new TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type "+typeof p);if(Ge(p,ArrayBuffer)||p&&Ge(p.buffer,ArrayBuffer)||typeof SharedArrayBuffer<"u"&&(Ge(p,SharedArrayBuffer)||p&&Ge(p.buffer,SharedArrayBuffer)))return E(p,l,c);if(typeof p=="number")throw new TypeError('The "value" argument must not be of type number. Received type number');let y=p.valueOf&&p.valueOf();if(y!=null&&y!==p)return s.from(y,l,c);let A=w(p);if(A)return A;if(typeof Symbol<"u"&&Symbol.toPrimitive!=null&&typeof p[Symbol.toPrimitive]=="function")return s.from(p[Symbol.toPrimitive]("string"),l,c);throw new TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type "+typeof p)}s.from=function(p,l,c){return a(p,l,c)},Object.setPrototypeOf(s.prototype,Uint8Array.prototype),Object.setPrototypeOf(s,Uint8Array);function u(p){if(typeof p!="number")throw new TypeError('"size" argument must be of type number');if(p<0)throw new RangeError('The value "'+p+'" is invalid for option "size"')}function f(p,l,c){return u(p),p<=0?o(p):l!==void 0?typeof c=="string"?o(p).fill(l,c):o(p).fill(l):o(p)}s.alloc=function(p,l,c){return f(p,l,c)};function d(p){return u(p),o(p<0?0:S(p)|0)}s.allocUnsafe=function(p){return d(p)},s.allocUnsafeSlow=function(p){return d(p)};function h(p,l){if((typeof l!="string"||l==="")&&(l="utf8"),!s.isEncoding(l))throw new TypeError("Unknown encoding: "+l);let c=C(p,l)|0,y=o(c),A=y.write(p,l);return A!==c&&(y=y.slice(0,A)),y}function g(p){let l=p.length<0?0:S(p.length)|0,c=o(l);for(let y=0;y<l;y+=1)c[y]=p[y]&255;return c}function b(p){if(Ge(p,Uint8Array)){let l=new Uint8Array(p);return E(l.buffer,l.byteOffset,l.byteLength)}return g(p)}function E(p,l,c){if(l<0||p.byteLength<l)throw new RangeError('"offset" is outside of buffer bounds');if(p.byteLength<l+(c||0))throw new RangeError('"length" is outside of buffer bounds');let y;return l===void 0&&c===void 0?y=new Uint8Array(p):c===void 0?y=new Uint8Array(p,l):y=new Uint8Array(p,l,c),Object.setPrototypeOf(y,s.prototype),y}function w(p){if(s.isBuffer(p)){let l=S(p.length)|0,c=o(l);return c.length===0||p.copy(c,0,0,l),c}if(p.length!==void 0)return typeof p.length!="number"||cs(p.length)?o(0):g(p);if(p.type==="Buffer"&&Array.isArray(p.data))return g(p.data)}function S(p){if(p>=i)throw new RangeError("Attempt to allocate Buffer larger than maximum size: 0x"+i.toString(16)+" bytes");return p|0}function I(p){return+p!=p&&(p=0),s.alloc(+p)}s.isBuffer=function(l){return l!=null&&l._isBuffer===!0&&l!==s.prototype},s.compare=function(l,c){if(Ge(l,Uint8Array)&&(l=s.from(l,l.offset,l.byteLength)),Ge(c,Uint8Array)&&(c=s.from(c,c.offset,c.byteLength)),!s.isBuffer(l)||!s.isBuffer(c))throw new TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');if(l===c)return 0;let y=l.length,A=c.length;for(let T=0,P=Math.min(y,A);T<P;++T)if(l[T]!==c[T]){y=l[T],A=c[T];break}return y<A?-1:A<y?1:0},s.isEncoding=function(l){switch(String(l).toLowerCase()){case"hex":case"utf8":case"utf-8":case"ascii":case"latin1":case"binary":case"base64":case"ucs2":case"ucs-2":case"utf16le":case"utf-16le":return!0;default:return!1}},s.concat=function(l,c){if(!Array.isArray(l))throw new TypeError('"list" argument must be an Array of Buffers');if(l.length===0)return s.alloc(0);let y;if(c===void 0)for(c=0,y=0;y<l.length;++y)c+=l[y].length;let A=s.allocUnsafe(c),T=0;for(y=0;y<l.length;++y){let P=l[y];if(Ge(P,Uint8Array))T+P.length>A.length?(s.isBuffer(P)||(P=s.from(P)),P.copy(A,T)):Uint8Array.prototype.set.call(A,P,T);else if(s.isBuffer(P))P.copy(A,T);else throw new TypeError('"list" argument must be an Array of Buffers');T+=P.length}return A};function C(p,l){if(s.isBuffer(p))return p.length;if(ArrayBuffer.isView(p)||Ge(p,ArrayBuffer))return p.byteLength;if(typeof p!="string")throw new TypeError('The "string" argument must be one of type string, Buffer, or ArrayBuffer. Received type '+typeof p);let c=p.length,y=arguments.length>2&&arguments[2]===!0;if(!y&&c===0)return 0;let A=!1;for(;;)switch(l){case"ascii":case"latin1":case"binary":return c;case"utf8":case"utf-8":return us(p).length;case"ucs2":case"ucs-2":case"utf16le":case"utf-16le":return c*2;case"hex":return c>>>1;case"base64":return ml(p).length;default:if(A)return y?-1:us(p).length;l=(""+l).toLowerCase(),A=!0}}s.byteLength=C;function k(p,l,c){let y=!1;if((l===void 0||l<0)&&(l=0),l>this.length||((c===void 0||c>this.length)&&(c=this.length),c<=0)||(c>>>=0,l>>>=0,c<=l))return"";for(p||(p="utf8");;)switch(p){case"hex":return kg(this,l,c);case"utf8":case"utf-8":return Se(this,l,c);case"ascii":return as(this,l,c);case"latin1":case"binary":return Pg(this,l,c);case"base64":return Fe(this,l,c);case"ucs2":case"ucs-2":case"utf16le":case"utf-16le":return Bg(this,l,c);default:if(y)throw new TypeError("Unknown encoding: "+p);p=(p+"").toLowerCase(),y=!0}}s.prototype._isBuffer=!0;function M(p,l,c){let y=p[l];p[l]=p[c],p[c]=y}s.prototype.swap16=function(){let l=this.length;if(l%2!==0)throw new RangeError("Buffer size must be a multiple of 16-bits");for(let c=0;c<l;c+=2)M(this,c,c+1);return this},s.prototype.swap32=function(){let l=this.length;if(l%4!==0)throw new RangeError("Buffer size must be a multiple of 32-bits");for(let c=0;c<l;c+=4)M(this,c,c+3),M(this,c+1,c+2);return this},s.prototype.swap64=function(){let l=this.length;if(l%8!==0)throw new RangeError("Buffer size must be a multiple of 64-bits");for(let c=0;c<l;c+=8)M(this,c,c+7),M(this,c+1,c+6),M(this,c+2,c+5),M(this,c+3,c+4);return this},s.prototype.toString=function(){let l=this.length;return l===0?"":arguments.length===0?Se(this,0,l):k.apply(this,arguments)},s.prototype.toLocaleString=s.prototype.toString,s.prototype.equals=function(l){if(!s.isBuffer(l))throw new TypeError("Argument must be a Buffer");return this===l?!0:s.compare(this,l)===0},s.prototype.inspect=function(){let l="",c=Qt.INSPECT_MAX_BYTES;return l=this.toString("hex",0,c).replace(/(.{2})/g,"$1 ").trim(),this.length>c&&(l+=" ... "),"<Buffer "+l+">"},r&&(s.prototype[r]=s.prototype.inspect),s.prototype.compare=function(l,c,y,A,T){if(Ge(l,Uint8Array)&&(l=s.from(l,l.offset,l.byteLength)),!s.isBuffer(l))throw new TypeError('The "target" argument must be one of type Buffer or Uint8Array. Received type '+typeof l);if(c===void 0&&(c=0),y===void 0&&(y=l?l.length:0),A===void 0&&(A=0),T===void 0&&(T=this.length),c<0||y>l.length||A<0||T>this.length)throw new RangeError("out of range index");if(A>=T&&c>=y)return 0;if(A>=T)return-1;if(c>=y)return 1;if(c>>>=0,y>>>=0,A>>>=0,T>>>=0,this===l)return 0;let P=T-A,W=y-c,ae=Math.min(P,W),re=this.slice(A,T),le=l.slice(c,y);for(let J=0;J<ae;++J)if(re[J]!==le[J]){P=re[J],W=le[J];break}return P<W?-1:W<P?1:0};function q(p,l,c,y,A){if(p.length===0)return-1;if(typeof c=="string"?(y=c,c=0):c>2147483647?c=2147483647:c<-2147483648&&(c=-2147483648),c=+c,cs(c)&&(c=A?0:p.length-1),c<0&&(c=p.length+c),c>=p.length){if(A)return-1;c=p.length-1}else if(c<0)if(A)c=0;else return-1;if(typeof l=="string"&&(l=s.from(l,y)),s.isBuffer(l))return l.length===0?-1:G(p,l,c,y,A);if(typeof l=="number")return l=l&255,typeof Uint8Array.prototype.indexOf=="function"?A?Uint8Array.prototype.indexOf.call(p,l,c):Uint8Array.prototype.lastIndexOf.call(p,l,c):G(p,[l],c,y,A);throw new TypeError("val must be string, number or Buffer")}function G(p,l,c,y,A){let T=1,P=p.length,W=l.length;if(y!==void 0&&(y=String(y).toLowerCase(),y==="ucs2"||y==="ucs-2"||y==="utf16le"||y==="utf-16le")){if(p.length<2||l.length<2)return-1;T=2,P/=2,W/=2,c/=2}function ae(le,J){return T===1?le[J]:le.readUInt16BE(J*T)}let re;if(A){let le=-1;for(re=c;re<P;re++)if(ae(p,re)===ae(l,le===-1?0:re-le)){if(le===-1&&(le=re),re-le+1===W)return le*T}else le!==-1&&(re-=re-le),le=-1}else for(c+W>P&&(c=P-W),re=c;re>=0;re--){let le=!0;for(let J=0;J<W;J++)if(ae(p,re+J)!==ae(l,J)){le=!1;break}if(le)return re}return-1}s.prototype.includes=function(l,c,y){return this.indexOf(l,c,y)!==-1},s.prototype.indexOf=function(l,c,y){return q(this,l,c,y,!0)},s.prototype.lastIndexOf=function(l,c,y){return q(this,l,c,y,!1)};function F(p,l,c,y){c=Number(c)||0;let A=p.length-c;y?(y=Number(y),y>A&&(y=A)):y=A;let T=l.length;y>T/2&&(y=T/2);let P;for(P=0;P<y;++P){let W=parseInt(l.substr(P*2,2),16);if(cs(W))return P;p[c+P]=W}return P}function K(p,l,c,y){return qi(us(l,p.length-c),p,c,y)}function $(p,l,c,y){return qi(Lg(l),p,c,y)}function te(p,l,c,y){return qi(ml(l),p,c,y)}function dt(p,l,c,y){return qi(qg(l,p.length-c),p,c,y)}s.prototype.write=function(l,c,y,A){if(c===void 0)A="utf8",y=this.length,c=0;else if(y===void 0&&typeof c=="string")A=c,y=this.length,c=0;else if(isFinite(c))c=c>>>0,isFinite(y)?(y=y>>>0,A===void 0&&(A="utf8")):(A=y,y=void 0);else throw new Error("Buffer.write(string, encoding, offset[, length]) is no longer supported");let T=this.length-c;if((y===void 0||y>T)&&(y=T),l.length>0&&(y<0||c<0)||c>this.length)throw new RangeError("Attempt to write outside buffer bounds");A||(A="utf8");let P=!1;for(;;)switch(A){case"hex":return F(this,l,c,y);case"utf8":case"utf-8":return K(this,l,c,y);case"ascii":case"latin1":case"binary":return $(this,l,c,y);case"base64":return te(this,l,c,y);case"ucs2":case"ucs-2":case"utf16le":case"utf-16le":return dt(this,l,c,y);default:if(P)throw new TypeError("Unknown encoding: "+A);A=(""+A).toLowerCase(),P=!0}},s.prototype.toJSON=function(){return{type:"Buffer",data:Array.prototype.slice.call(this._arr||this,0)}};function Fe(p,l,c){return l===0&&c===p.length?t.fromByteArray(p):t.fromByteArray(p.slice(l,c))}function Se(p,l,c){c=Math.min(p.length,c);let y=[],A=l;for(;A<c;){let T=p[A],P=null,W=T>239?4:T>223?3:T>191?2:1;if(A+W<=c){let ae,re,le,J;switch(W){case 1:T<128&&(P=T);break;case 2:ae=p[A+1],(ae&192)===128&&(J=(T&31)<<6|ae&63,J>127&&(P=J));break;case 3:ae=p[A+1],re=p[A+2],(ae&192)===128&&(re&192)===128&&(J=(T&15)<<12|(ae&63)<<6|re&63,J>2047&&(J<55296||J>57343)&&(P=J));break;case 4:ae=p[A+1],re=p[A+2],le=p[A+3],(ae&192)===128&&(re&192)===128&&(le&192)===128&&(J=(T&15)<<18|(ae&63)<<12|(re&63)<<6|le&63,J>65535&&J<1114112&&(P=J))}}P===null?(P=65533,W=1):P>65535&&(P-=65536,y.push(P>>>10&1023|55296),P=56320|P&1023),y.push(P),A+=W}return vr(y)}let mr=4096;function vr(p){let l=p.length;if(l<=mr)return String.fromCharCode.apply(String,p);let c="",y=0;for(;y<l;)c+=String.fromCharCode.apply(String,p.slice(y,y+=mr));return c}function as(p,l,c){let y="";c=Math.min(p.length,c);for(let A=l;A<c;++A)y+=String.fromCharCode(p[A]&127);return y}function Pg(p,l,c){let y="";c=Math.min(p.length,c);for(let A=l;A<c;++A)y+=String.fromCharCode(p[A]);return y}function kg(p,l,c){let y=p.length;(!l||l<0)&&(l=0),(!c||c<0||c>y)&&(c=y);let A="";for(let T=l;T<c;++T)A+=Ug[p[T]];return A}function Bg(p,l,c){let y=p.slice(l,c),A="";for(let T=0;T<y.length-1;T+=2)A+=String.fromCharCode(y[T]+y[T+1]*256);return A}s.prototype.slice=function(l,c){let y=this.length;l=~~l,c=c===void 0?y:~~c,l<0?(l+=y,l<0&&(l=0)):l>y&&(l=y),c<0?(c+=y,c<0&&(c=0)):c>y&&(c=y),c<l&&(c=l);let A=this.subarray(l,c);return Object.setPrototypeOf(A,s.prototype),A};function be(p,l,c){if(p%1!==0||p<0)throw new RangeError("offset is not uint");if(p+l>c)throw new RangeError("Trying to access beyond buffer length")}s.prototype.readUintLE=s.prototype.readUIntLE=function(l,c,y){l=l>>>0,c=c>>>0,y||be(l,c,this.length);let A=this[l],T=1,P=0;for(;++P<c&&(T*=256);)A+=this[l+P]*T;return A},s.prototype.readUintBE=s.prototype.readUIntBE=function(l,c,y){l=l>>>0,c=c>>>0,y||be(l,c,this.length);let A=this[l+--c],T=1;for(;c>0&&(T*=256);)A+=this[l+--c]*T;return A},s.prototype.readUint8=s.prototype.readUInt8=function(l,c){return l=l>>>0,c||be(l,1,this.length),this[l]},s.prototype.readUint16LE=s.prototype.readUInt16LE=function(l,c){return l=l>>>0,c||be(l,2,this.length),this[l]|this[l+1]<<8},s.prototype.readUint16BE=s.prototype.readUInt16BE=function(l,c){return l=l>>>0,c||be(l,2,this.length),this[l]<<8|this[l+1]},s.prototype.readUint32LE=s.prototype.readUInt32LE=function(l,c){return l=l>>>0,c||be(l,4,this.length),(this[l]|this[l+1]<<8|this[l+2]<<16)+this[l+3]*16777216},s.prototype.readUint32BE=s.prototype.readUInt32BE=function(l,c){return l=l>>>0,c||be(l,4,this.length),this[l]*16777216+(this[l+1]<<16|this[l+2]<<8|this[l+3])},s.prototype.readBigUInt64LE=Pt(function(l){l=l>>>0,Sr(l,"offset");let c=this[l],y=this[l+7];(c===void 0||y===void 0)&&ni(l,this.length-8);let A=c+this[++l]*2**8+this[++l]*2**16+this[++l]*2**24,T=this[++l]+this[++l]*2**8+this[++l]*2**16+y*2**24;return BigInt(A)+(BigInt(T)<<BigInt(32))}),s.prototype.readBigUInt64BE=Pt(function(l){l=l>>>0,Sr(l,"offset");let c=this[l],y=this[l+7];(c===void 0||y===void 0)&&ni(l,this.length-8);let A=c*2**24+this[++l]*2**16+this[++l]*2**8+this[++l],T=this[++l]*2**24+this[++l]*2**16+this[++l]*2**8+y;return(BigInt(A)<<BigInt(32))+BigInt(T)}),s.prototype.readIntLE=function(l,c,y){l=l>>>0,c=c>>>0,y||be(l,c,this.length);let A=this[l],T=1,P=0;for(;++P<c&&(T*=256);)A+=this[l+P]*T;return T*=128,A>=T&&(A-=Math.pow(2,8*c)),A},s.prototype.readIntBE=function(l,c,y){l=l>>>0,c=c>>>0,y||be(l,c,this.length);let A=c,T=1,P=this[l+--A];for(;A>0&&(T*=256);)P+=this[l+--A]*T;return T*=128,P>=T&&(P-=Math.pow(2,8*c)),P},s.prototype.readInt8=function(l,c){return l=l>>>0,c||be(l,1,this.length),this[l]&128?(255-this[l]+1)*-1:this[l]},s.prototype.readInt16LE=function(l,c){l=l>>>0,c||be(l,2,this.length);let y=this[l]|this[l+1]<<8;return y&32768?y|4294901760:y},s.prototype.readInt16BE=function(l,c){l=l>>>0,c||be(l,2,this.length);let y=this[l+1]|this[l]<<8;return y&32768?y|4294901760:y},s.prototype.readInt32LE=function(l,c){return l=l>>>0,c||be(l,4,this.length),this[l]|this[l+1]<<8|this[l+2]<<16|this[l+3]<<24},s.prototype.readInt32BE=function(l,c){return l=l>>>0,c||be(l,4,this.length),this[l]<<24|this[l+1]<<16|this[l+2]<<8|this[l+3]},s.prototype.readBigInt64LE=Pt(function(l){l=l>>>0,Sr(l,"offset");let c=this[l],y=this[l+7];(c===void 0||y===void 0)&&ni(l,this.length-8);let A=this[l+4]+this[l+5]*2**8+this[l+6]*2**16+(y<<24);return(BigInt(A)<<BigInt(32))+BigInt(c+this[++l]*2**8+this[++l]*2**16+this[++l]*2**24)}),s.prototype.readBigInt64BE=Pt(function(l){l=l>>>0,Sr(l,"offset");let c=this[l],y=this[l+7];(c===void 0||y===void 0)&&ni(l,this.length-8);let A=(c<<24)+this[++l]*2**16+this[++l]*2**8+this[++l];return(BigInt(A)<<BigInt(32))+BigInt(this[++l]*2**24+this[++l]*2**16+this[++l]*2**8+y)}),s.prototype.readFloatLE=function(l,c){return l=l>>>0,c||be(l,4,this.length),e.read(this,l,!0,23,4)},s.prototype.readFloatBE=function(l,c){return l=l>>>0,c||be(l,4,this.length),e.read(this,l,!1,23,4)},s.prototype.readDoubleLE=function(l,c){return l=l>>>0,c||be(l,8,this.length),e.read(this,l,!0,52,8)},s.prototype.readDoubleBE=function(l,c){return l=l>>>0,c||be(l,8,this.length),e.read(this,l,!1,52,8)};function Ce(p,l,c,y,A,T){if(!s.isBuffer(p))throw new TypeError('"buffer" argument must be a Buffer instance');if(l>A||l<T)throw new RangeError('"value" argument is out of bounds');if(c+y>p.length)throw new RangeError("Index out of range")}s.prototype.writeUintLE=s.prototype.writeUIntLE=function(l,c,y,A){if(l=+l,c=c>>>0,y=y>>>0,!A){let W=Math.pow(2,8*y)-1;Ce(this,l,c,y,W,0)}let T=1,P=0;for(this[c]=l&255;++P<y&&(T*=256);)this[c+P]=l/T&255;return c+y},s.prototype.writeUintBE=s.prototype.writeUIntBE=function(l,c,y,A){if(l=+l,c=c>>>0,y=y>>>0,!A){let W=Math.pow(2,8*y)-1;Ce(this,l,c,y,W,0)}let T=y-1,P=1;for(this[c+T]=l&255;--T>=0&&(P*=256);)this[c+T]=l/P&255;return c+y},s.prototype.writeUint8=s.prototype.writeUInt8=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,1,255,0),this[c]=l&255,c+1},s.prototype.writeUint16LE=s.prototype.writeUInt16LE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,2,65535,0),this[c]=l&255,this[c+1]=l>>>8,c+2},s.prototype.writeUint16BE=s.prototype.writeUInt16BE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,2,65535,0),this[c]=l>>>8,this[c+1]=l&255,c+2},s.prototype.writeUint32LE=s.prototype.writeUInt32LE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,4,4294967295,0),this[c+3]=l>>>24,this[c+2]=l>>>16,this[c+1]=l>>>8,this[c]=l&255,c+4},s.prototype.writeUint32BE=s.prototype.writeUInt32BE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,4,4294967295,0),this[c]=l>>>24,this[c+1]=l>>>16,this[c+2]=l>>>8,this[c+3]=l&255,c+4};function dl(p,l,c,y,A){_l(l,y,A,p,c,7);let T=Number(l&BigInt(4294967295));p[c++]=T,T=T>>8,p[c++]=T,T=T>>8,p[c++]=T,T=T>>8,p[c++]=T;let P=Number(l>>BigInt(32)&BigInt(4294967295));return p[c++]=P,P=P>>8,p[c++]=P,P=P>>8,p[c++]=P,P=P>>8,p[c++]=P,c}function pl(p,l,c,y,A){_l(l,y,A,p,c,7);let T=Number(l&BigInt(4294967295));p[c+7]=T,T=T>>8,p[c+6]=T,T=T>>8,p[c+5]=T,T=T>>8,p[c+4]=T;let P=Number(l>>BigInt(32)&BigInt(4294967295));return p[c+3]=P,P=P>>8,p[c+2]=P,P=P>>8,p[c+1]=P,P=P>>8,p[c]=P,c+8}s.prototype.writeBigUInt64LE=Pt(function(l,c=0){return dl(this,l,c,BigInt(0),BigInt("0xffffffffffffffff"))}),s.prototype.writeBigUInt64BE=Pt(function(l,c=0){return pl(this,l,c,BigInt(0),BigInt("0xffffffffffffffff"))}),s.prototype.writeIntLE=function(l,c,y,A){if(l=+l,c=c>>>0,!A){let ae=Math.pow(2,8*y-1);Ce(this,l,c,y,ae-1,-ae)}let T=0,P=1,W=0;for(this[c]=l&255;++T<y&&(P*=256);)l<0&&W===0&&this[c+T-1]!==0&&(W=1),this[c+T]=(l/P>>0)-W&255;return c+y},s.prototype.writeIntBE=function(l,c,y,A){if(l=+l,c=c>>>0,!A){let ae=Math.pow(2,8*y-1);Ce(this,l,c,y,ae-1,-ae)}let T=y-1,P=1,W=0;for(this[c+T]=l&255;--T>=0&&(P*=256);)l<0&&W===0&&this[c+T+1]!==0&&(W=1),this[c+T]=(l/P>>0)-W&255;return c+y},s.prototype.writeInt8=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,1,127,-128),l<0&&(l=255+l+1),this[c]=l&255,c+1},s.prototype.writeInt16LE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,2,32767,-32768),this[c]=l&255,this[c+1]=l>>>8,c+2},s.prototype.writeInt16BE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,2,32767,-32768),this[c]=l>>>8,this[c+1]=l&255,c+2},s.prototype.writeInt32LE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,4,2147483647,-2147483648),this[c]=l&255,this[c+1]=l>>>8,this[c+2]=l>>>16,this[c+3]=l>>>24,c+4},s.prototype.writeInt32BE=function(l,c,y){return l=+l,c=c>>>0,y||Ce(this,l,c,4,2147483647,-2147483648),l<0&&(l=4294967295+l+1),this[c]=l>>>24,this[c+1]=l>>>16,this[c+2]=l>>>8,this[c+3]=l&255,c+4},s.prototype.writeBigInt64LE=Pt(function(l,c=0){return dl(this,l,c,-BigInt("0x8000000000000000"),BigInt("0x7fffffffffffffff"))}),s.prototype.writeBigInt64BE=Pt(function(l,c=0){return pl(this,l,c,-BigInt("0x8000000000000000"),BigInt("0x7fffffffffffffff"))});function gl(p,l,c,y,A,T){if(c+y>p.length)throw new RangeError("Index out of range");if(c<0)throw new RangeError("Index out of range")}function bl(p,l,c,y,A){return l=+l,c=c>>>0,A||gl(p,l,c,4),e.write(p,l,c,y,23,4),c+4}s.prototype.writeFloatLE=function(l,c,y){return bl(this,l,c,!0,y)},s.prototype.writeFloatBE=function(l,c,y){return bl(this,l,c,!1,y)};function yl(p,l,c,y,A){return l=+l,c=c>>>0,A||gl(p,l,c,8),e.write(p,l,c,y,52,8),c+8}s.prototype.writeDoubleLE=function(l,c,y){return yl(this,l,c,!0,y)},s.prototype.writeDoubleBE=function(l,c,y){return yl(this,l,c,!1,y)},s.prototype.copy=function(l,c,y,A){if(!s.isBuffer(l))throw new TypeError("argument should be a Buffer");if(y||(y=0),!A&&A!==0&&(A=this.length),c>=l.length&&(c=l.length),c||(c=0),A>0&&A<y&&(A=y),A===y||l.length===0||this.length===0)return 0;if(c<0)throw new RangeError("targetStart out of bounds");if(y<0||y>=this.length)throw new RangeError("Index out of range");if(A<0)throw new RangeError("sourceEnd out of bounds");A>this.length&&(A=this.length),l.length-c<A-y&&(A=l.length-c+y);let T=A-y;return this===l&&typeof Uint8Array.prototype.copyWithin=="function"?this.copyWithin(c,y,A):Uint8Array.prototype.set.call(l,this.subarray(y,A),c),T},s.prototype.fill=function(l,c,y,A){if(typeof l=="string"){if(typeof c=="string"?(A=c,c=0,y=this.length):typeof y=="string"&&(A=y,y=this.length),A!==void 0&&typeof A!="string")throw new TypeError("encoding must be a string");if(typeof A=="string"&&!s.isEncoding(A))throw new TypeError("Unknown encoding: "+A);if(l.length===1){let P=l.charCodeAt(0);(A==="utf8"&&P<128||A==="latin1")&&(l=P)}}else typeof l=="number"?l=l&255:typeof l=="boolean"&&(l=Number(l));if(c<0||this.length<c||this.length<y)throw new RangeError("Out of range index");if(y<=c)return this;c=c>>>0,y=y===void 0?this.length:y>>>0,l||(l=0);let T;if(typeof l=="number")for(T=c;T<y;++T)this[T]=l;else{let P=s.isBuffer(l)?l:s.from(l,A),W=P.length;if(W===0)throw new TypeError('The value "'+l+'" is invalid for argument "value"');for(T=0;T<y-c;++T)this[T+c]=P[T%W]}return this};let Er={};function ls(p,l,c){Er[p]=class extends c{constructor(){super(),Object.defineProperty(this,"message",{value:l.apply(this,arguments),writable:!0,configurable:!0}),this.name=`${this.name} [${p}]`,this.stack,delete this.name}get code(){return p}set code(A){Object.defineProperty(this,"code",{configurable:!0,enumerable:!0,value:A,writable:!0})}toString(){return`${this.name} [${p}]: ${this.message}`}}}ls("ERR_BUFFER_OUT_OF_BOUNDS",function(p){return p?`${p} is outside of buffer bounds`:"Attempt to access memory outside buffer bounds"},RangeError),ls("ERR_INVALID_ARG_TYPE",function(p,l){return`The "${p}" argument must be of type number. Received type ${typeof l}`},TypeError),ls("ERR_OUT_OF_RANGE",function(p,l,c){let y=`The value of "${p}" is out of range.`,A=c;return Number.isInteger(c)&&Math.abs(c)>2**32?A=wl(String(c)):typeof c=="bigint"&&(A=String(c),(c>BigInt(2)**BigInt(32)||c<-(BigInt(2)**BigInt(32)))&&(A=wl(A)),A+="n"),y+=` It must be ${l}. Received ${A}`,y},RangeError);function wl(p){let l="",c=p.length,y=p[0]==="-"?1:0;for(;c>=y+4;c-=3)l=`_${p.slice(c-3,c)}${l}`;return`${p.slice(0,c)}${l}`}function xg(p,l,c){Sr(l,"offset"),(p[l]===void 0||p[l+c]===void 0)&&ni(l,p.length-(c+1))}function _l(p,l,c,y,A,T){if(p>c||p<l){let P=typeof l=="bigint"?"n":"",W;throw T>3?l===0||l===BigInt(0)?W=`>= 0${P} and < 2${P} ** ${(T+1)*8}${P}`:W=`>= -(2${P} ** ${(T+1)*8-1}${P}) and < 2 ** ${(T+1)*8-1}${P}`:W=`>= ${l}${P} and <= ${c}${P}`,new Er.ERR_OUT_OF_RANGE("value",W,p)}xg(y,A,T)}function Sr(p,l){if(typeof p!="number")throw new Er.ERR_INVALID_ARG_TYPE(l,"number",p)}function ni(p,l,c){throw Math.floor(p)!==p?(Sr(p,c),new Er.ERR_OUT_OF_RANGE(c||"offset","an integer",p)):l<0?new Er.ERR_BUFFER_OUT_OF_BOUNDS:new Er.ERR_OUT_OF_RANGE(c||"offset",`>= ${c?1:0} and <= ${l}`,p)}let Og=/[^+/0-9A-Za-z-_]/g;function Mg(p){if(p=p.split("=")[0],p=p.trim().replace(Og,""),p.length<2)return"";for(;p.length%4!==0;)p=p+"=";return p}function us(p,l){l=l||1/0;let c,y=p.length,A=null,T=[];for(let P=0;P<y;++P){if(c=p.charCodeAt(P),c>55295&&c<57344){if(!A){if(c>56319){(l-=3)>-1&&T.push(239,191,189);continue}else if(P+1===y){(l-=3)>-1&&T.push(239,191,189);continue}A=c;continue}if(c<56320){(l-=3)>-1&&T.push(239,191,189),A=c;continue}c=(A-55296<<10|c-56320)+65536}else A&&(l-=3)>-1&&T.push(239,191,189);if(A=null,c<128){if((l-=1)<0)break;T.push(c)}else if(c<2048){if((l-=2)<0)break;T.push(c>>6|192,c&63|128)}else if(c<65536){if((l-=3)<0)break;T.push(c>>12|224,c>>6&63|128,c&63|128)}else if(c<1114112){if((l-=4)<0)break;T.push(c>>18|240,c>>12&63|128,c>>6&63|128,c&63|128)}else throw new Error("Invalid code point")}return T}function Lg(p){let l=[];for(let c=0;c<p.length;++c)l.push(p.charCodeAt(c)&255);return l}function qg(p,l){let c,y,A,T=[];for(let P=0;P<p.length&&!((l-=2)<0);++P)c=p.charCodeAt(P),y=c>>8,A=c%256,T.push(A),T.push(y);return T}function ml(p){return t.toByteArray(Mg(p))}function qi(p,l,c,y){let A;for(A=0;A<y&&!(A+c>=l.length||A>=p.length);++A)l[A+c]=p[A];return A}function Ge(p,l){return p instanceof l||p!=null&&p.constructor!=null&&p.constructor.name!=null&&p.constructor.name===l.name}function cs(p){return p!==p}let Ug=function(){let p="0123456789abcdef",l=new Array(256);for(let c=0;c<16;++c){let y=c*16;for(let A=0;A<16;++A)l[y+A]=p[c]+p[A]}return l}();function Pt(p){return typeof BigInt>"u"?Ng:p}function Ng(){throw new Error("BigInt not supported")}return Qt}var si,Uu,ji,Nu,Qt,Du,Bt,x,Kg,Gg,he=Ae(()=>{_();v();m();si={},Uu=!1;ji={},Nu=!1;Qt={},Du=!1;Bt=zg();Bt.Buffer;Bt.SlowBuffer;Bt.INSPECT_MAX_BYTES;Bt.kMaxLength;x=Bt.Buffer,Kg=Bt.INSPECT_MAX_BYTES,Gg=Bt.kMaxLength});var v=Ae(()=>{he()});var ju=O(bs=>{"use strict";_();v();m();Object.defineProperty(bs,"__esModule",{value:!0});var gs=class{constructor(e){this.aliasToTopic={},this.max=e}put(e,r){return r===0||r>this.max?!1:(this.aliasToTopic[r]=e,this.length=Object.keys(this.aliasToTopic).length,!0)}getTopicByAlias(e){return this.aliasToTopic[e]}clear(){this.aliasToTopic={}}};bs.default=gs});var ie=O((kA,Fu)=>{"use strict";_();v();m();var ys=class extends Error{constructor(e){if(!Array.isArray(e))throw new TypeError(`Expected input to be an Array, got ${typeof e}`);let r="";for(let i=0;i<e.length;i++)r+=`    ${e[i].stack}
@@ -2242,8 +2420,11 @@ function buildWorld() {
 }
 
 const traffic = [];
+let trafficRng = null;
+function trafficRnd() { return trafficRng ? trafficRng() : Math.random(); }
+function trand(a = 1, b = 0) { return b + trafficRnd() * (a - b); }
 function makeTrafficCar() {
-  return { s: 0, lane: 1, x: 0, sprite: null, worldW: 2.04, bodyL: 4.4, v: 95, prevD: 0, nearDone: false, kind: 0, variant: 'car', color: '#b82e2b', colW: 1.5, nearW: 2.4, img: null, proc: false, mstyle: 0, jumped: false, lc: 0, lcTarget: 0, lcLane: 1, lcTimer: 1.2 + Math.random() * 3 };
+  return { s: 0, lane: 1, x: 0, sprite: null, worldW: 2.04, bodyL: 4.4, v: 95, prevD: 0, nearDone: false, kind: 0, variant: 'car', color: '#b82e2b', colW: 1.5, nearW: 2.4, img: null, proc: false, mstyle: 0, jumped: false, lc: 0, lcTarget: 0, lcLane: 1, lcTimer: 1.2 + trafficRnd() * 3 };
 }
 function laneMaskAt(d, span, skip) {
   let mask = 0;
@@ -2255,7 +2436,7 @@ function laneMaskAt(d, span, skip) {
 }
 function pickTrafficSprite(lane, forceVariant) {
   let pool;
-  const r = Math.random();
+  const r = trafficRnd();
   if (forceVariant) pool = trafficSprites.filter(t => t.variant === forceVariant);
   else if (lane >= 4) {
     // 路肩：以 AI 摩托为主（贴边也持续有障碍），穿插窄体轿车/跑车/面包车
@@ -2277,21 +2458,21 @@ function pickTrafficSprite(lane, forceVariant) {
   else if (r < 0.92) pool = trafficSprites.filter(t => t.variant === 'moto');
   else pool = trafficSprites.filter(t => t.variant === 'car');
   if (!pool || !pool.length) pool = trafficSprites.filter(t => t.variant === 'car');
-  return pool[Math.floor(Math.random() * pool.length)] || trafficSprites[0];
+  return pool[Math.floor(trafficRnd() * pool.length)] || trafficSprites[0];
 }
 function applyTrafficSprite(car, sp, lane) {
   car.sprite = sp.sprite; car.img = sp.img || null; car.variant = sp.variant; car.worldW = sp.worldW; car.bodyL = sp.bodyL;
   car.color = sp.color; car.proc = !!sp.proc; car.mstyle = sp.mstyle || 0;
   car.colW = sp.worldW / 2 + 0.45;
   car.nearW = car.colW + 0.9;
-  const spd = sp.variant === 'flatbed' ? rand(98, 78) : sp.variant === 'truck' ? rand(86, 66) : sp.variant === 'bus' ? rand(92, 72)
-    : sp.variant === 'moto' ? rand(152, 96) : sp.variant === 'sports' ? rand(148, 104) : sp.variant === 'van' ? rand(114, 94)
-    : sp.variant === 'pickup' ? rand(118, 96) : sp.variant === 'minitruck' ? rand(106, 86)
-    : sp.variant === 'hatch' ? rand(124, 98) : sp.variant === 'coupe' ? rand(148, 110)
-    : sp.variant === 'limo' ? rand(104, 82) : sp.variant === 'rv' ? rand(96, 78) : rand(124, 86);
-  car.v = spd;
-  car.nearDone = false; car.jumped = false; car.lc = 0; car.lcTimer = 1.0 + Math.random() * 3.2; car.reactT = 0;
-  car.x = lane >= 4 ? (lane === 4 ? -1 : 1) * (sp.variant === 'moto' || sp.variant === 'sports' ? 7.64 : 7.28) + rand(.10, -.10) : LANES[lane] + (sp.worldW > 2.3 ? rand(.16, -.16) : rand(.35, -.35));
+  const spd = sp.variant === 'flatbed' ? trand(98, 78) : sp.variant === 'truck' ? trand(86, 66) : sp.variant === 'bus' ? trand(92, 72)
+    : sp.variant === 'moto' ? trand(152, 96) : sp.variant === 'sports' ? trand(148, 104) : sp.variant === 'van' ? trand(114, 94)
+    : sp.variant === 'pickup' ? trand(118, 96) : sp.variant === 'minitruck' ? trand(106, 86)
+    : sp.variant === 'hatch' ? trand(124, 98) : sp.variant === 'coupe' ? trand(148, 110)
+    : sp.variant === 'limo' ? trand(104, 82) : sp.variant === 'rv' ? trand(96, 78) : trand(124, 86);
+  car.v = Math.max(42, spd * (typeof mpTrafficSpeedFactor === 'function' ? mpTrafficSpeedFactor() : 1));
+  car.nearDone = false; car.jumped = false; car.lc = 0; car.lcTimer = 1.0 + trafficRnd() * 3.2; car.reactT = 0;
+  car.x = lane >= 4 ? (lane === 4 ? -1 : 1) * (sp.variant === 'moto' || sp.variant === 'sports' ? 7.64 : 7.28) + trand(.10, -.10) : LANES[lane] + (sp.worldW > 2.3 ? trand(.16, -.16) : trand(.35, -.35));
   car.lane = lane; car.lcLane = lane; car.lcTarget = car.x;
 }
 function respawnCar(car, initial, forceD, forceVariant, forceLane) {
@@ -2311,22 +2492,23 @@ function respawnCar(car, initial, forceD, forceVariant, forceLane) {
       });
       let choices = spaced.length ? spaced : free;
       if (lane >= 0) { if (choices.includes(lane)) choices = [lane]; else lane = -1; }
-      if (choices.length) { if (lane < 0) { const edgeAvail = choices.filter(l => l >= 4); lane = (edgeAvail.length && Math.random() < .38) ? edgeAvail[Math.floor(Math.random() * edgeAvail.length)] : choices[Math.floor(Math.random() * choices.length)]; } break; }
+      if (choices.length) { if (lane < 0) { const edgeAvail = choices.filter(l => l >= 4); lane = (edgeAvail.length && trafficRnd() < .38) ? edgeAvail[Math.floor(trafficRnd() * edgeAvail.length)] : choices[Math.floor(trafficRnd() * choices.length)]; } break; }
       targetD += 38;
     }
-    if (lane < 0) { lane = Math.floor(Math.random() * 6); targetD += 90; }
+    if (lane < 0) { lane = Math.floor(trafficRnd() * 6); targetD += 90; }
     if (forceLane != null) lane = forceLane;
+    if (typeof mpEdgeEnabled === 'function' && !mpEdgeEnabled() && lane >= 4) lane = Math.floor(trafficRnd() * 4);
     const sp = pickTrafficSprite(lane, forceVariant);
     applyTrafficSprite(car, sp, lane);
     car.s = state.distance + targetD; car.prevD = targetD;
     return;
   }
   // 初始车队：六条道（含左右路肩）都布车，前 165m 避开玩家所在车道，避免同车道过近
-  let lane = forceLane != null ? forceLane : [0, 2, 3, 4, 5][Math.floor(Math.random() * 5)], tries = 0;
+  let lane = forceLane != null ? forceLane : [0, 2, 3, 4, 5][Math.floor(trafficRnd() * 5)], tries = 0;
   const d = forceD != null ? forceD : 0;
   while (tries++ < 40) {
-    if (forceLane == null) lane = Math.floor(Math.random() * 6);
-    if (d < 165 && lane === 1 && forceLane == null) lane = [0, 2, 3, 4, 5][Math.floor(Math.random() * 5)];
+    if (forceLane == null) lane = Math.floor(trafficRnd() * 6);
+    if (d < 165 && lane === 1 && forceLane == null) lane = [0, 2, 3, 4, 5][Math.floor(trafficRnd() * 5)];
     if (laneMaskAt(d, 30, car) & (1 << lane)) { if (forceLane != null) break; continue; }
     let tooClose = false;
     for (const o of traffic) {
@@ -2335,19 +2517,22 @@ function respawnCar(car, initial, forceD, forceVariant, forceLane) {
     }
     if (!tooClose || forceLane != null) break;
   }
+  if (typeof mpEdgeEnabled === 'function' && !mpEdgeEnabled() && lane >= 4) lane = Math.floor(trafficRnd() * 4);
   const sp = pickTrafficSprite(lane, forceVariant || (lane === 4 || lane === 5 ? 'moto' : null));
   applyTrafficSprite(car, sp, lane);
   car.s = state.distance + d; car.prevD = d;
 }
 function trafficTargetCount() {
-  // 六车道混合车流：随里程/时间由 10 增至 18 辆，同时巡检保证至少一条可通行路线
-  return Math.min(18, 10 + Math.floor(state.distance / 900) + Math.floor(state.time / 26));
+  // 六车道混合车流：随里程/时间由 10 增至 18 辆；好友房按房间车流密度缩放（同局所有客户端一致）
+  const base = Math.min(18, 10 + Math.floor(state.distance / 900) + Math.floor(state.time / 26));
+  const f = (typeof mpTrafficFactor === 'function') ? mpTrafficFactor() : 1;
+  return Math.max(6, Math.min(24, Math.round(base * f)));
 }
 function respawnDistance() {
   // 刷新距离：按当前相对速度保证约 4.2 秒前方可见反应时间（最低 380m、最高 940m），高速也留在可见范围
   const rel = Math.max(45, state.speed - 78) / 3.6; // 玩家相对前车的接近速度 m/s
   const minD = Math.max(380, rel * 4.2);
-  const base = 300 + Math.min(500, Math.max(0, state.speed) * 0.8) + rand(240);
+  const base = 300 + Math.min(500, Math.max(0, state.speed) * 0.8) + trand(240);
   return clamp(Math.max(base, minD), 380, 940);
 }
 let lastCorridorCheck = -1;
@@ -2368,7 +2553,7 @@ function ensureOpenCorridor() {
       const farD = far.s - rd;
       // 只能把挡路车移到仍留有 ≥3.2 秒反应时间的远处，绝不向前车流里凭空塞近车
       const needD = Math.max(360, Math.max(45, state.speed - 78) / 3.6 * 3.2);
-      respawnCar(far, false, Math.min(1080, Math.max(farD + 80 + Math.random() * 80, needD)));
+      respawnCar(far, false, Math.min(1080, Math.max(farD + 80 + trafficRnd() * 80, needD)));
       return true;
     }
   }
@@ -2384,6 +2569,7 @@ function resetTraffic() {
     { d: 760, v: 'sports', l: 2 }, { d: 860, v: 'car', l: 5 }, { d: 940, v: 'minitruck', l: 4 },
   ];
   for (const it of init) {
+    if (typeof mpEdgeEnabled === 'function' && !mpEdgeEnabled() && it.l >= 4) continue;
     const car = makeTrafficCar();
     traffic.push(car);
     respawnCar(car, true, it.d, it.v, it.l);
@@ -2404,10 +2590,10 @@ function updateTraffic(dt, oldDist) {
         } else {
           car.lcTimer -= dt;
           if (car.lcTimer <= 0) {
-            car.lcTimer = 2.0 + Math.random() * 3.0;
-            const nl = car.lane + (Math.random() < .5 ? -1 : 1);
+            car.lcTimer = 2.0 + trafficRnd() * 3.0;
+            const nl = car.lane + (trafficRnd() < .5 ? -1 : 1);
             if (nl >= 0 && nl < 6 && nl !== car.lane) {
-              const tx = nl >= 4 ? (nl === 4 ? -1 : 1) * 7.64 : LANES[nl] + rand(.28, -.28);
+              const tx = nl >= 4 ? (nl === 4 ? -1 : 1) * 7.64 : LANES[nl] + trand(.28, -.28);
               let ok = Math.abs(tx - state.bikeX) > 2.2;
               for (const o of traffic) {
                 if (o === car || !o.sprite) continue;
@@ -2491,6 +2677,7 @@ function updateTraffic(dt, oldDist) {
 let edgeLetR = 0, edgeLetL = 0;
 function ensureEdgeTraffic() {
   // 左右路肩也必须持续有障碍（AI 摩托/窄车），贴边一直开不再安全
+  if (typeof mpEdgeEnabled === 'function' && !mpEdgeEnabled()) return;
   const rd = state.distance;
   let hasL = false, hasR = false;
   for (const o of traffic) {
@@ -2512,7 +2699,7 @@ function ensureEdgeTraffic() {
     const shoulderX = side === 4 ? -7.4 : 7.4;
     const onShoulder = Math.abs(state.bikeX - shoulderX) < 1.35;
     const relM = Math.max(20, (state.speed - 105) / 3.6);
-    const d = onShoulder ? clamp(relM * 3.8 + 90 + Math.random() * 90, 280, 760) : 92 + Math.random() * 70;
+    const d = onShoulder ? clamp(relM * 3.8 + 90 + trafficRnd() * 90, 280, 760) : 92 + trafficRnd() * 70;
     respawnCar(freeCar, false, d, 'moto', side);
     if (onShoulder) freeCar.reactT = 0;
     if (side === 4) hasL = true; else hasR = true;
@@ -3576,6 +3763,28 @@ function sanitizePlayers(obj) {
   }
   return out;
 }
+function lbNameKey(n) { return String(n == null ? '' : n).replace(/\s+/g, '').toLowerCase(); }
+function dedupeLBByName(obj) {
+  const clean = sanitizePlayers(obj);
+  const groups = {};
+  for (const k of Object.keys(clean)) {
+    const key = lbNameKey(clean[k].n) || ('pid:' + k);
+    (groups[key] || (groups[key] = [])).push({ k, r: clean[k] });
+  }
+  const out = {};
+  for (const key of Object.keys(groups)) {
+    const arr = groups[key];
+    arr.sort((x, y) => {
+      if (x.k === playerId && y.k !== playerId) return -1;
+      if (y.k === playerId && x.k !== playerId) return 1;
+      return (y.r.score || 0) - (x.r.score || 0) || (y.r.top || 0) - (x.r.top || 0) || (y.r.at || 0) - (x.r.at || 0);
+    });
+    const best = arr.slice().sort((x, y) => (y.r.score || 0) - (x.r.score || 0) || (y.r.top || 0) - (x.r.top || 0) || (y.r.at || 0) - (x.r.at || 0))[0];
+    // 保留当前玩家自己的 pid 作为唯一记录（服务端提交同名成绩时会把旧高分归并到当前 pid），但成绩取同名里最高的一局
+    out[arr[0].k] = Object.assign({}, best.r);
+  }
+  return out;
+}
 function mergeLB(a, b) {
   const out = Object.assign({}, sanitizePlayers(a));
   const bb = sanitizePlayers(b);
@@ -3587,7 +3796,7 @@ function mergeLB(a, b) {
     // 取更优一局并保留同一局的顶速/里程/总分，避免拼出不一致数据；最高时速始终钳制 <=500
     out[k] = { n: pick.n || other.n || '玩家', top: clamp(+pick.top || 0, 0, MAX_SPEED), avg: clamp(+pick.avg || 0, 0, MAX_SPEED), dist: Math.max(0, +pick.dist || 0), score: Math.min(MAX_TOTAL_SCORE, Math.max(0, Math.round(+pick.score || 0))), at: pick.at || other.at || 0 };
   }
-  return out;
+  return dedupeLBByName(out);
 }
 function loadLocalLB() {
   try {
@@ -3596,7 +3805,7 @@ function loadLocalLB() {
   } catch (e) {}
   saveLocalLB();
 }
-function saveLocalLB() { try { localStorage.setItem(LB_KEY, JSON.stringify({ players: sanitizePlayers(lbPlayers) })); } catch (e) {} }
+function saveLocalLB() { try { lbPlayers = dedupeLBByName(lbPlayers); localStorage.setItem(LB_KEY, JSON.stringify({ players: lbPlayers })); } catch (e) {} }
 function pendingBestMap() {
   const map = {};
   const put = (it) => {
@@ -3607,7 +3816,7 @@ function pendingBestMap() {
   };
   for (const it of pendingQueue) put(it);
   if (pendingRec) put(pendingRec);
-  return map;
+  return dedupeLBByName(map);
 }
 function pendingCount() { return Object.keys(pendingBestMap()).length; }
 function savePending() {
@@ -3626,14 +3835,16 @@ function upsertPending(pid, rec) {
   savePending();
 }
 function clearPendingCovered(snapshot) {
+  const byName = {};
+  for (const pid of Object.keys(snapshot || {})) { const rec = snapshot[pid]; if (rec) byName[lbNameKey(rec.n)] = rec; }
   pendingQueue = pendingQueue.filter(it => {
-    const s = snapshot[it.pid]; if (!s) return true;
     const r = sanitizeRec(it.rec); if (!r) return false;
+    const s = snapshot[it.pid] || byName[lbNameKey(r.n)]; if (!s) return true;
     return r.score > s.score;
   });
   if (pendingRec) {
-    const s = snapshot[pendingRec.pid];
     const r = sanitizeRec(pendingRec.rec);
+    const s = snapshot[pendingRec.pid] || (r ? byName[lbNameKey(r.n)] : null);
     if (s && r && r.score <= s.score) pendingRec = null;
   }
   savePending();
@@ -3649,11 +3860,13 @@ function recordFor(pid, name, top, dist, total, avgSpeed) {
   if (!cur || score >= cur.score) {
     lbPlayers[pid] = rec;
   } else if (name && cur.n !== name) cur.n = rec.n;
+  lbPlayers = dedupeLBByName(lbPlayers);
   saveLocalLB(); renderRank();
 }
 function sortedLB() {
-  return Object.keys(lbPlayers).map(k => {
-    const r = sanitizeRec(lbPlayers[k]); return r ? Object.assign({ pid: k }, r) : null;
+  const deduped = dedupeLBByName(lbPlayers);
+  return Object.keys(deduped).map(k => {
+    const r = sanitizeRec(deduped[k]); return r ? Object.assign({ pid: k }, r) : null;
   }).filter(p => p && (p.score > 0 || p.dist > 0 || p.top > 0))
     .sort((a, b) => b.score - a.score || b.top - a.top || b.dist - a.dist);
 }
@@ -3679,8 +3892,8 @@ function updateRankStatus() {
   const base = '共 ' + rows.length + ' 位玩家' + (mine >= 0 ? ' · 我的排名 第 ' + (mine + 1) + ' 名' : ' · 你还没有上榜');
   let txt;
   if (lbSyncState === 'syncing') txt = '同步中… 正在重试/核验中 · 本机缓存 ' + rows.length + ' 条';
-  else if (lbSyncState === 'ok') txt = '已同步 · ' + base;
-  else if (lbSyncState === 'backup') txt = '已同步到云端（备用线路），正在补齐主榜 · ' + base;
+  else if (lbSyncState === 'ok') txt = '已同步到阿里云服务器 · ' + base;
+  else if (lbSyncState === 'backup') txt = '已同步到备用线路（非阿里云服务器），正在补齐阿里云主榜 · ' + base;
   else if (navigator.onLine === false || lbSyncState === 'offline') txt = '当前离线 · 显示本机 ' + rows.length + ' 条成绩；联网后会自动同步';
   else if (lbSyncState === 'error') {
     const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
@@ -3911,7 +4124,7 @@ async function putLB(expectedOverride) {
   };
   for (let round = 0; round < 3; round++) {
     if (!lbOnline()) throw offlineErr();
-    const clean = sanitizePlayers(lbPlayers);
+    const clean = dedupeLBByName(lbPlayers);
     // 旧三后端后台补写，不阻塞阿里云主榜；主榜提交后 350ms 回读核验
     let oldErr = null;
     lbWritePrimary(clean).catch(e => { oldErr = e; });
@@ -4006,9 +4219,9 @@ async function runAllSync(reason) {
     if (wasSubmit || hadPending) {
       const mine = sortedLB().findIndex(p => p.pid === playerId);
       if (lbSyncState === 'backup') {
-        setSubmitHint('已同步到云端（备用线路）' + (mine >= 0 ? ' · 当前第 ' + (mine + 1) + ' 名' : ''), 'ok');
+        setSubmitHint('已同步到备用线路（非阿里云服务器）' + (mine >= 0 ? ' · 当前第 ' + (mine + 1) + ' 名' : ''), 'ok');
       } else {
-        setSubmitHint(mine >= 0 ? ('已同步 · 成绩已上榜！当前全网第 ' + (mine + 1) + ' 名') : '已同步 · 成绩已记录', 'ok');
+        setSubmitHint(mine >= 0 ? ('已同步到阿里云服务器 · 成绩已上榜！当前全网第 ' + (mine + 1) + ' 名') : '已同步到阿里云服务器 · 成绩已记录', 'ok');
       }
       setSubmitRetry(false);
     }
@@ -4090,6 +4303,615 @@ function onRunEnd() {
   setSubmitHint('正在同步…', '');
   submitScore(true).catch(() => {});
 }
+/* ============================================================
+   好友房联机（WebSocket）
+   协议：create / join / settings / start / progress / finish / end / leave
+   画面与碰撞仍在本地计算，服务器只同步房间状态、规则与实时成绩/进度
+============================================================ */
+const MP_WS_URL = (function () {
+  try {
+    const u = new URL(location.href);
+    const ov = u.searchParams.get('mpws');
+    if (ov && /^wss?:\/\//.test(ov)) return ov;
+    if (location.protocol === 'http:' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) return 'ws://127.0.0.1:18123/ws/highway';
+  } catch (e) {}
+  return 'wss://101.200.168.203/ws/highway';
+})();
+const mp = {
+  ws: null, connecting: null, inRoom: false, room: null, raceId: null, raceSeed: null, raceActive: false,
+  finishedLocal: false, cdRid: null, countdownTarget: 0, cdLast: 0, roomSig: '', settingsSig: '',
+  statusUntil: 0, statusText: '', statusErr: false, selfResult: null, lastHudSig: '', lastRoomAt: 0, rstate: {},
+};
+function mpPid() {
+  if (!playerId) {
+    playerId = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+    try { localStorage.setItem(PID_KEY, playerId); } catch (e) {}
+  }
+  return playerId;
+}
+function mpEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function mpSetEntryStatus(txt, err) {
+  const el = $('mpEntryStatus'); if (!el) return;
+  el.textContent = txt || '';
+  el.className = 'mp-status' + (err ? ' err' : '');
+}
+function mpSetRoomStatus(txt, err) {
+  mp.statusUntil = Date.now() + 3600;
+  mp.statusText = txt || '';
+  mp.statusErr = !!err;
+  const el = $('mpRoomStatus'); if (!el) return;
+  el.textContent = mp.statusText;
+  el.className = 'mp-room-status' + (mp.statusErr ? ' err' : '');
+}
+function mpUnbusy() {
+  ['mpCreateBtn', 'mpJoinBtn', 'mpApplySettings', 'mpStartBtn', 'mpForceEndBtn'].forEach(id => { const b = $(id); if (b) b.disabled = false; });
+}
+function mpSetBusy(id, on) { const b = $(id); if (b) b.disabled = !!on; }
+function mpEnsureSocket() {
+  if (mp.ws && mp.ws.readyState === 1) return Promise.resolve(mp.ws);
+  if (mp.connecting) return mp.connecting;
+  mp.connecting = new Promise((resolve, reject) => {
+    let ws = null;
+    try { ws = new WebSocket(MP_WS_URL); } catch (e) { mp.connecting = null; reject(new Error('当前浏览器不支持联机 WebSocket')); return; }
+    mp.ws = ws;
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return; settled = true; mp.connecting = null;
+      try { ws.close(); } catch (e) {}
+      reject(new Error('联机服务器连接超时，请检查网络'));
+    }, 9000);
+    ws.onopen = () => {
+      clearTimeout(timer);
+      if (settled) return; settled = true; mp.connecting = null; resolve(ws);
+    };
+    ws.onerror = () => {
+      clearTimeout(timer);
+      if (!settled) { settled = true; mp.connecting = null; reject(new Error('无法连接联机服务器')); }
+    };
+    ws.onclose = () => {
+      clearTimeout(timer);
+      if (!settled) { settled = true; mp.connecting = null; reject(new Error('联机连接已断开')); }
+      if (mp.ws === ws) {
+        mp.ws = null;
+        if (mp.inRoom) mpOnSocketLost();
+      }
+    };
+    ws.onmessage = (ev) => {
+      if (mp.ws !== ws) return;
+      let msg = null;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      mpOnMessage(msg);
+    };
+  });
+  return mp.connecting;
+}
+function mpSend(obj) {
+  if (mp.ws && mp.ws.readyState === 1) {
+    try { mp.ws.send(JSON.stringify(obj)); return true; } catch (e) {}
+  }
+  return false;
+}
+function mpCurrentName() {
+  const inp = $('mpNameInput');
+  let nm = ((inp && inp.value) || playerName || '小言').trim().slice(0, 12) || '小言';
+  playerName = nm;
+  try { localStorage.setItem(NAME_KEY, playerName); } catch (e) {}
+  if (inp) inp.value = nm;
+  const pni = $('playerName'); if (pni) pni.value = nm;
+  const rni = $('rankNameInput'); if (rni) rni.value = nm;
+  return nm;
+}
+function mpReadCreateSettings(name) {
+  const dist = parseInt(($('mpDistance') && $('mpDistance').value) || '5000', 10);
+  return {
+    nm: (($('mpRoomName') && $('mpRoomName').value) || '').trim().slice(0, 18) || (name + '的好友房'),
+    mp: parseInt(($('mpMaxPlayers') && $('mpMaxPlayers').value) || '8', 10) || 8,
+    dist: [0, 3000, 5000, 10000].includes(dist) ? dist : 5000,
+    tr: (($('mpTraffic') && $('mpTraffic').value) || 'normal'),
+    cd: parseInt(($('mpCountdown') && $('mpCountdown').value) || '3', 10) || 3,
+    pw: (($('mpCreatePwd') && $('mpCreatePwd').value) || '').trim().slice(0, 16),
+    spd: parseInt(($('mpSpeedLimit') && $('mpSpeedLimit').value) || '500', 10) || 500,
+    tv: (($('mpTrafficSpeed') && $('mpTrafficSpeed').value) || 'normal'),
+    edge: parseInt(($('mpEdgeTraffic') && $('mpEdgeTraffic').value) || '1', 10) ? 1 : 0,
+  };
+}
+function mpOpenEntry() {
+  if (state.mode === 'running') return;
+  setHelp(false);
+  const ov = $('mpOverlay'); if (!ov) return;
+  if ($('startOverlay')) $('startOverlay').classList.remove('show');
+  ov.classList.add('show');
+  const name = (playerName || ($('playerName') && $('playerName').value) || '小言').trim().slice(0, 12) || '小言';
+  if ($('mpNameInput')) $('mpNameInput').value = name;
+  if ($('mpRoomName') && !$('mpRoomName').value) $('mpRoomName').value = name + '的好友房';
+  if (mp.inRoom) mpRenderRoom();
+  else {
+    $('mpEntry').hidden = false; $('mpRoom').hidden = true; $('mpCloseBtn').hidden = false;
+    mpSetEntryStatus('');
+  }
+}
+function mpClosePanel() {
+  if (mp.inRoom) return;
+  $('mpOverlay').classList.remove('show');
+  if (state.mode === 'menu') {
+    $('startOverlay').classList.add('show');
+    $('hud').classList.add('is-menu');
+  }
+}
+async function mpCreate() {
+  if (mp.inRoom) return;
+  const name = mpCurrentName();
+  const settings = mpReadCreateSettings(name);
+  mpSetEntryStatus('正在创建好友房…');
+  mpSetBusy('mpCreateBtn', true);
+  try {
+    await mpEnsureSocket();
+    if (!mpSend({ t: 'create', pid: mpPid(), name: name, settings: settings })) {
+      mpSetEntryStatus('连接已断开，请重试', true); mpUnbusy();
+    }
+  } catch (e) {
+    mpSetEntryStatus((e && e.message) || '连接失败，请重试', true); mpUnbusy();
+  }
+}
+async function mpJoin() {
+  if (mp.inRoom) return;
+  const name = mpCurrentName();
+  let code = (($('mpJoinCode') && $('mpJoinCode').value) || '').replace(/\D/g, '').slice(0, 4);
+  if (code.length !== 4) { mpSetEntryStatus('请输入 4 位房间号', true); return; }
+  const pwd = (($('mpJoinPwd') && $('mpJoinPwd').value) || '').trim().slice(0, 16);
+  mpSetEntryStatus('正在加入好友房…');
+  mpSetBusy('mpJoinBtn', true);
+  try {
+    await mpEnsureSocket();
+    if (!mpSend({ t: 'join', pid: mpPid(), name: name, code: code, password: pwd })) {
+      mpSetEntryStatus('连接已断开，请重试', true); mpUnbusy();
+    }
+  } catch (e) {
+    mpSetEntryStatus((e && e.message) || '连接失败，请重试', true); mpUnbusy();
+  }
+}
+function mpResetRoomState(msg) {
+  mp.inRoom = false; mp.room = null; mp.raceId = null; mp.raceSeed = null; mp.raceActive = false;
+  mp.finishedLocal = false; mp.cdRid = null; mp.countdownTarget = 0; mp.cdLast = 0;
+  mp.roomSig = ''; mp.settingsSig = ''; mp.statusUntil = 0; mp.statusText = ''; mp.statusErr = false; mp.selfResult = null; mp.lastRoomAt = 0; mp.rstate = {};
+  const hud = $('mpHud'); if (hud) hud.hidden = true;
+  const big = $('mpCountdownBig'); if (big) big.hidden = true;
+  if ($('mpRoom')) $('mpRoom').hidden = true;
+  if ($('mpEntry')) $('mpEntry').hidden = false;
+  if ($('mpCloseBtn')) $('mpCloseBtn').hidden = false;
+  if ($('mpSettingsBox')) $('mpSettingsBox').hidden = true;
+  if (msg) mpSetEntryStatus(msg, true);
+}
+function mpOnSocketLost() {
+  const wasRunning = !!(state.mode === 'running' && mp.raceActive);
+  mpResetRoomState('与联机服务器的连接已断开，请重新创建或加入房间');
+  $('mpOverlay').classList.remove('show');
+  if (wasRunning) {
+    showToast('好友房连接已断开', '本局已转为单机模式，可继续骑行', 'warm', 2400);
+  } else {
+    $('mpOverlay').classList.add('show');
+  }
+}
+function mpLeaveRoom() {
+  if (!mp.inRoom) return;
+  mpSend({ t: 'leave' });
+  const ws = mp.ws;
+  mp.ws = null; mp.connecting = null;
+  try { if (ws) ws.close(); } catch (e) {}
+  mpResetRoomState('');
+  $('mpOverlay').classList.remove('show');
+  const hud = $('mpHud'); if (hud) hud.hidden = true;
+}
+function mpHomeAndLeave() {
+  if (mp.inRoom) mpLeaveRoom();
+  toMenu();
+}
+function mpReturnToRoom() {
+  if (!mp.inRoom) return;
+  state.mode = 'menu'; state.speed = 0; state.steer = 0; state.crashReason = '';
+  document.body.classList.remove('running');
+  $('crashOverlay').classList.remove('show');
+  $('pauseOverlay').classList.remove('show');
+  $('startOverlay').classList.remove('show');
+  $('hud').classList.add('is-menu');
+  mp.raceActive = false;
+  $('mpOverlay').classList.add('show');
+  mp.settingsSig = '';
+  mpRenderRoom();
+  mpUpdateHud();
+}
+function mpPrepareCountdownUI() {
+  state.mode = 'menu'; state.speed = 0;
+  document.body.classList.remove('running');
+  $('startOverlay').classList.remove('show');
+  $('crashOverlay').classList.remove('show');
+  $('pauseOverlay').classList.remove('show');
+  $('hud').classList.add('is-menu');
+  $('mpOverlay').classList.add('show');
+  $('mpEntry').hidden = true;
+  $('mpRoom').hidden = false;
+  $('mpCloseBtn').hidden = true;
+  mpRenderRoom();
+  mpShowCountdown(true);
+}
+function mpShowCountdown(on) {
+  const big = $('mpCountdownBig'); if (!big) return;
+  big.hidden = !on;
+}
+function mpStartLocalRace() {
+  if (!mp.room || (mp.room.st !== 'countdown' && mp.room.st !== 'racing')) return;
+  if (mp.raceId === mp.room.rid) return;
+  mp.raceId = mp.room.rid;
+  mp.raceSeed = mp.room.seed;
+  mp.raceActive = true;
+  mp.finishedLocal = false;
+  mp.selfResult = null;
+  mp.countdownTarget = 0;
+  mpShowCountdown(false);
+  $('mpOverlay').classList.remove('show');
+  $('startOverlay').classList.remove('show');
+  $('crashOverlay').classList.remove('show');
+  $('pauseOverlay').classList.remove('show');
+  mp.rstate = {};
+  startRun();
+  const meP = (mp.room.ps || []).find(p => p.i === mpPid());
+  if (meP && meP.x != null) state.bikeX = +meP.x;
+  const hud = $('mpHud'); if (hud) hud.hidden = false;
+  mpUpdateHud();
+  const dist = +mp.room.set.dist || 0;
+  showToast('好友房发车！', '房号 ' + mp.room.code + ' · ' + (dist > 0 ? ('目标 ' + (dist / 1000).toFixed(0) + ' KM') : '耐力赛 · 撞车结束'), 'warm', 1700);
+}
+function mpCheckCleanFinish() {
+  if (!mp.inRoom || !mp.raceActive || state.mode !== 'running' || !mp.room || !mp.room.set) return;
+  const target = +mp.room.set.dist || 0;
+  if (target > 0 && state.distance >= target) {
+    state.distance = target;
+    crash('finish', { clean: true });
+  }
+}
+function mpRivalDistance(p) {
+  const target = +(mp.room.set && mp.room.set.dist) || 0;
+  let d = +p.d || 0;
+  if (mp.room.st === 'racing' && !p.f && !p.c) {
+    const age = clamp((Date.now() - (mp.lastRoomAt || Date.now())) / 1000, 0, 0.35);
+    d += (+p.v || 0) / 3.6 * age;
+  }
+  if (target > 0) d = Math.min(d, target);
+  return d;
+}
+function mpRivalSmoothX(p, now) {
+  const raw = clamp(+p.x || 0, -8, 8);
+  const pid = p.i;
+  let st = mp.rstate[pid];
+  if (!st) { st = { x: raw, tx: raw, at: now || performance.now() }; mp.rstate[pid] = st; }
+  const tNow = now || performance.now();
+  const dt = Math.min(0.06, Math.max(0, (tNow - st.at) / 1000));
+  st.at = tNow; st.tx = raw;
+  st.x += (st.tx - st.x) * (1 - Math.exp(-dt * 14));
+  if (Math.abs(st.x - st.tx) < 0.004) st.x = st.tx;
+  return st.x;
+}
+function mpCheckRivalCollision() {
+  if (!mp.inRoom || !mp.raceActive || state.mode !== 'running' || !mp.room || !mp.room.set) return;
+  if (mp.room.st !== 'racing') return;
+  const pid = mpPid();
+  const ps = mp.room.ps || [];
+  for (const p of ps) {
+    if (p.i === pid || !p.on || p.f || p.c) continue;
+    const rd = mpRivalDistance(p) - state.distance;
+    if (Math.abs(rd) >= 2.0) continue;
+    const dx = (+p.x || 0) - state.bikeX;
+    if (Math.abs(dx) < 0.76) { crash('rival'); return; }
+  }
+}
+function mpOnLocalFinish(clean) {
+  if (!mp.inRoom || !mp.room) return;
+  mpFinishLocal(!!clean);
+}
+function mpFinishLocal(clean) {
+  if (!mp.inRoom || !mp.room || !mp.raceActive) return;
+  mp.raceActive = false;
+  mp.finishedLocal = true;
+  const target = +mp.room.set.dist || 0;
+  const cs = state.crashStats;
+  let dist = state.distance;
+  if (clean && target > 0) dist = target;
+  if (target > 0) dist = Math.min(dist, target);
+  const sc = cs && cs.score != null ? cs.score : liveScore();
+  const tp = cs && cs.top != null ? cs.top : state.topSpeed;
+  mp.selfResult = { d: dist, sc: sc, tp: tp, clean: !!clean, at: Date.now() };
+  mpSend({
+    t: 'finish', rid: mp.raceId, d: +dist.toFixed(1), sc: Math.round(sc), tp: Math.round(tp),
+    v: 0, x: +state.bikeX.toFixed(2), crashed: !clean, clean: !!clean,
+  });
+  mpUpdateHud();
+}
+function mpOnMessage(msg) {
+  if (!msg || typeof msg !== 'object') return;
+  if (msg.t === 'err') {
+    const text = String(msg.msg || '操作失败');
+    mpUnbusy();
+    if (!mp.inRoom) mpSetEntryStatus(text, true);
+    else mpSetRoomStatus(text, true);
+    return;
+  }
+  if (msg.t !== 'room') return;
+  const prev = mp.room;
+  mp.inRoom = true;
+  mp.room = msg;
+  mp.lastRoomAt = Date.now();
+  mpUnbusy();
+  if (msg.st === 'countdown') {
+    if (mp.raceId !== msg.rid && mp.cdRid !== msg.rid) {
+      mp.cdRid = msg.rid;
+      mp.raceSeed = msg.seed;
+      mp.raceActive = false;
+      mp.finishedLocal = false;
+      mp.countdownTarget = Date.now() + Math.max(0, Number(msg.sa || 0) - Number(msg.now || Date.now()));
+      mpPrepareCountdownUI();
+    }
+  } else if (msg.st === 'racing') {
+    if (mp.raceId !== msg.rid && !mp.finishedLocal && mp.cdRid === msg.rid) {
+      mpStartLocalRace();
+    }
+  } else if (msg.st === 'finished') {
+    if (state.mode === 'running' && mp.raceActive && mp.raceId === msg.rid) {
+      crash('finish', { clean: true });
+    }
+  }
+  if ($('mpOverlay').classList.contains('show')) mpRenderRoom();
+  mpUpdateHud();
+}
+function mpRenderRoom() {
+  if (!mp.inRoom || !mp.room) return;
+  const st = mp.room.st, set = mp.room.set || {};
+  const isHost = mp.room.ho === mpPid();
+  $('mpEntry').hidden = true;
+  $('mpRoom').hidden = false;
+  $('mpCloseBtn').hidden = true;
+  if ($('mpCode')) $('mpCode').textContent = mp.room.code;
+  if ($('mpRoomTitle')) $('mpRoomTitle').textContent = set.nm || mp.room.nm || '好友房';
+  const trTxt = set.tr === 'low' ? '稀疏' : set.tr === 'high' ? '密集' : '标准';
+  const tvTxt = set.tv === 'slow' ? '慢速' : set.tv === 'fast' ? '快速' : '标准速';
+  const spdTxt = set.spd || 500;
+  const edgeTxt = set.edge === 0 ? '路肩关' : '路肩开';
+  const total = mp.room.ps ? mp.room.ps.length : 0;
+  const summary = (set.dist > 0 ? ('目标 ' + (set.dist / 1000).toFixed(0) + ' KM') : '耐力赛') + ' · 限速 ' + spdTxt + ' · 车流' + trTxt + '/' + tvTxt + ' · ' + edgeTxt + ' · ' + (set.cd || 3) + ' 秒倒计时 · ' + total + '/' + (set.mp || 8) + ' 人' + (set.pw ? ' · 有密码' : '');
+  if ($('mpRoomSummary')) $('mpRoomSummary').textContent = summary;
+  const canEdit = isHost && (st === 'lobby' || st === 'finished');
+  if ($('mpSettingsBox')) $('mpSettingsBox').hidden = !canEdit;
+  if (canEdit) {
+    const sig = JSON.stringify(set);
+    if (mp.settingsSig !== sig) {
+      mp.settingsSig = sig;
+      if ($('mpEditName')) $('mpEditName').value = set.nm || '';
+      if ($('mpEditMax')) $('mpEditMax').value = String(set.mp || 8);
+      if ($('mpEditDist')) $('mpEditDist').value = String(set.dist == null ? 5000 : set.dist);
+      if ($('mpEditTraffic')) $('mpEditTraffic').value = set.tr || 'normal';
+      if ($('mpEditCd')) $('mpEditCd').value = String(set.cd || 3);
+      if ($('mpEditSpd')) $('mpEditSpd').value = String(set.spd || 500);
+      if ($('mpEditTv')) $('mpEditTv').value = set.tv || 'normal';
+      if ($('mpEditEdge')) $('mpEditEdge').value = String(set.edge === 0 ? 0 : 1);
+      if ($('mpEditPwd')) $('mpEditPwd').value = set.pw || '';
+    }
+  }
+  const ps = mp.room.ps || [];
+  const rows = ps.map(p => {
+    const mine = p.i === mpPid();
+    let stateTxt = '';
+    if (st === 'countdown') stateTxt = '已就绪';
+    else if (st === 'racing') stateTxt = p.f ? (p.c ? '已撞车' : '已完赛') : ((+p.d / 1000).toFixed(2) + ' KM');
+    else if (st === 'finished') stateTxt = p.f ? ((p.c ? '撞车' : '完赛') + ' ' + ((p.ft || 0) / 1000).toFixed(1) + 's') : ((+p.d / 1000).toFixed(2) + ' KM');
+    else stateTxt = '等待发车';
+    return `<div class="mp-player${mine ? ' self' : ''}${p.on ? '' : ' off'}"><span class="mp-pr">${p.rk}</span><span class="mp-pn">${mpEsc(p.n)}${mine ? ' <i>我</i>' : ''}${p.ho ? ' <b>房主</b>' : ''}${p.on ? '' : ' <em>掉线</em>'}</span><span class="mp-pd">${stateTxt}</span></div>`;
+  }).join('');
+  if ($('mpPlayers')) $('mpPlayers').innerHTML = rows || '<div class="mp-empty">等待好友加入…</div>';
+  const startBtn = $('mpStartBtn');
+  const canStart = isHost && (st === 'lobby' || st === 'finished');
+  if (startBtn) {
+    startBtn.hidden = !canStart;
+    startBtn.disabled = !canStart;
+    startBtn.textContent = st === 'finished' ? '再来一局' : '开始比赛';
+  }
+  const endBtn = $('mpForceEndBtn');
+  if (endBtn) endBtn.hidden = !(isHost && st === 'racing');
+  const statusEl = $('mpRoomStatus');
+  if (statusEl) {
+    if (Date.now() < mp.statusUntil) {
+      statusEl.textContent = mp.statusText;
+      statusEl.className = 'mp-room-status' + (mp.statusErr ? ' err' : '');
+    } else {
+      let tip;
+      if (st === 'countdown') tip = '倒计时中，准备发车…';
+      else if (st === 'racing') tip = (isHost ? '比赛进行中 · 你可以在结算后结束本局' : (mp.finishedLocal ? '你已完赛，等待其他车手…' : '比赛进行中 · 实时排名同步中'));
+      else if (st === 'finished') tip = isHost ? '本局结束，可以调整规则后点「再来一局」' : '本局结束，等待房主开下一局…';
+      else tip = isHost ? '你是房主，调好规则后点「开始比赛」发车' : '等待房主开始…';
+      statusEl.textContent = tip;
+      statusEl.className = 'mp-room-status';
+    }
+  }
+}
+function mpUpdateHud() {
+  const hud = $('mpHud'); if (!hud) return;
+  if (!mp.inRoom || !mp.room) { hud.hidden = true; return; }
+  const st = mp.room.st;
+  const overlayOpen = $('mpOverlay') && $('mpOverlay').classList.contains('show');
+  const show = !overlayOpen && (st === 'racing' || st === 'finished') && (state.mode === 'running' || state.mode === 'crash');
+  if (!show) { hud.hidden = true; return; }
+  hud.hidden = false;
+  const ps = mp.room.ps || [];
+  const pid = mpPid();
+  const target = +(mp.room.set && mp.room.set.dist) || 0;
+  if ($('mpHudCode')) $('mpHudCode').textContent = mp.room.code;
+  if ($('mpHudTarget')) $('mpHudTarget').textContent = target > 0 ? ((target / 1000).toFixed(0) + ' KM') : '耐力赛';
+  const sig = st + '|' + ps.map(p => p.i + ',' + p.rk + ',' + p.f + ',' + p.c + ',' + Math.round(p.d) + ',' + p.sc + ',' + p.n).join(';');
+  if (mp.lastHudSig === sig) return;
+  mp.lastHudSig = sig;
+  if ($('mpHudList')) {
+    $('mpHudList').innerHTML = ps.map(p => {
+      const mine = p.i === pid;
+      const mark = p.f ? (p.c ? '💥' : '✓') : '';
+      return `<div class="mp-hrow${mine ? ' self' : ''}"><b>${p.rk}</b><span>${mpEsc(p.n)}${mine ? '·我' : ''}</span><i>${mark || ((+p.d / 1000).toFixed(2) + 'km')}</i></div>`;
+    }).join('');
+  }
+}
+function mpTick() {
+  if (mp.inRoom && mp.room && mp.room.st === 'countdown') {
+    const big = $('mpCountdownBig');
+    const remain = mp.countdownTarget - Date.now();
+    if (big) {
+      big.hidden = false;
+      const sec = remain <= 0 ? 'GO' : String(Math.max(1, Math.ceil(remain / 1000)));
+      if (mp.cdLast !== sec) {
+        mp.cdLast = sec;
+        big.textContent = sec;
+        big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop');
+      }
+    }
+    // 等收到服务器 racing 快照再本地开跑，保证开局横向站位一致
+  } else {
+    const big = $('mpCountdownBig'); if (big && !big.hidden) big.hidden = true;
+  }
+  if (mp.inRoom && mp.room) mpUpdateHud();
+}
+function mpProgressTick() {
+  if (mp.inRoom && mp.room && mp.raceActive && state.mode === 'running' && mp.ws && mp.ws.readyState === 1) {
+    mpSend({
+      t: 'progress', rid: mp.raceId, d: +state.distance.toFixed(1), v: Math.round(state.speed),
+      sc: Math.round(liveScore()), tp: Math.round(state.topSpeed), x: +state.bikeX.toFixed(2),
+    });
+  }
+}
+function mpApplySettings() {
+  if (!mp.inRoom || !mp.room) return;
+  if (mp.room.ho !== mpPid()) return;
+  const hostName = (playerName || '房主').slice(0, 12);
+  const settings = {
+    nm: (($('mpEditName') && $('mpEditName').value) || '').trim().slice(0, 18) || mp.room.set.nm,
+    mp: parseInt(($('mpEditMax') && $('mpEditMax').value) || '8', 10) || 8,
+    dist: parseInt(($('mpEditDist') && $('mpEditDist').value) || '5000', 10),
+    tr: (($('mpEditTraffic') && $('mpEditTraffic').value) || 'normal'),
+    cd: parseInt(($('mpEditCd') && $('mpEditCd').value) || '3', 10) || 3,
+    pw: (($('mpEditPwd') && $('mpEditPwd').value) || '').trim().slice(0, 16),
+    spd: parseInt(($('mpEditSpd') && $('mpEditSpd').value) || '500', 10) || 500,
+    tv: (($('mpEditTv') && $('mpEditTv').value) || 'normal'),
+    edge: parseInt(($('mpEditEdge') && $('mpEditEdge').value) || '1', 10) ? 1 : 0,
+  };
+  if (![0, 3000, 5000, 10000].includes(settings.dist)) settings.dist = 5000;
+  if (![350, 420, 500].includes(settings.spd)) settings.spd = 500;
+  mpSetRoomStatus('正在保存自定义规则…');
+  mpSend({ t: 'settings', settings: settings });
+}
+function mpFallbackCopy(text, done) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    if (done) done();
+  } catch (e) {}
+}
+function mpCopyCode() {
+  const code = mp.room ? mp.room.code : '';
+  if (!code) return;
+  const done = () => {
+    mpSetRoomStatus('房间号 ' + code + ' 已复制，发给好友即可');
+    showToast('房间号已复制', '把它发给好友就能加入', 'warm', 1300);
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(() => mpFallbackCopy(code, done));
+    } else mpFallbackCopy(code, done);
+  } catch (e) { mpFallbackCopy(code, done); }
+}
+function mpRaceSeedForRun() {
+  if (typeof mp !== 'undefined' && mp.inRoom && mp.raceActive && mp.raceSeed != null) return (mp.raceSeed >>> 0);
+  return null;
+}
+function mpTrafficFactor() {
+  if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.set) return 1;
+  const tr = mp.room.set.tr;
+  return tr === 'low' ? 0.68 : tr === 'high' ? 1.28 : 1;
+}
+function mpTrafficSpeedFactor() {
+  if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.set) return 1;
+  const tv = mp.room.set.tv;
+  return tv === 'slow' ? 0.86 : tv === 'fast' ? 1.14 : 1;
+}
+function mpEdgeEnabled() {
+  if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.set) return true;
+  return mp.room.set.edge !== 0;
+}
+function mpSpeedCap() {
+  if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.set) return 500;
+  const v = +mp.room.set.spd || 500;
+  return v > 0 ? Math.min(500, v) : 500;
+}
+
+const MP_RIVAL_COLORS = ['#ff6b5e', '#ffb03a', '#3ecf8e', '#58b6ff', '#c08bff', '#ff83c6', '#ffd84d', '#7ee3d6'];
+function drawMpRivals(now) {
+  if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.ps) return;
+  if (state.mode !== 'running' && state.mode !== 'crash' && state.mode !== 'paused') return;
+  const st = mp.room.st || '';
+  if (st !== 'racing' && st !== 'finished') return;
+  const target = +(mp.room.set && mp.room.set.dist) || 0;
+  const pid = mpPid();
+  const list = [];
+  for (const p of mp.room.ps) {
+    if (p.i === pid || !p.on || p.f || p.c) continue;
+    const fd = mpRivalDistance(p) - state.distance;
+    if (fd > 1.35 && fd < 330) list.push({ p, fd });
+  }
+  list.sort((a, b) => b.fd - a.fd);
+  for (const { p, fd } of list) {
+    const color = MP_RIVAL_COLORS[((p.rk || 1) - 1) % MP_RIVAL_COLORS.length];
+    const rx = mpRivalSmoothX(p, now);
+    const car = { x: rx, worldW: 0.94, bodyL: 2.35, mstyle: 0, color: color, lc: false };
+    const alpha = clamp((330 - fd) / 70, 0, 1) * 0.94;
+    if (alpha <= 0.01) continue;
+    drawMoto(car, fd, alpha);
+    const px = screenX(rx, Math.max(fd, 1.1));
+    const gy = groundY(rx, Math.max(fd, 1.1));
+    const s = view.focal / Math.max(fd, 1.1);
+    const ty = Math.max(30, gy - 2.42 * s);
+    if (px < -70 || px > W + 70) continue;
+    const label = String(p.n || '车手').slice(0, 7);
+    ctx.save();
+    ctx.globalAlpha = clamp((330 - fd) / 100, 0, 1);
+    ctx.font = '700 11px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    const tw = ctx.measureText(label).width;
+    ctx.fillStyle = 'rgba(4,9,12,.72)';
+    rr(ctx, px - tw / 2 - 7, ty - 12, tw + 14, 18, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(214,255,63,.38)'; ctx.lineWidth = 1;
+    rr(ctx, px - tw / 2 - 7, ty - 12, tw + 14, 18, 7); ctx.stroke();
+    ctx.fillStyle = '#f0ffd0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, px, ty - 2.6);
+    ctx.restore();
+  }
+}
+
+$('mpOpenMenu') && $('mpOpenMenu').addEventListener('click', mpOpenEntry);
+$('mpCloseBtn') && $('mpCloseBtn').addEventListener('click', mpClosePanel);
+$('mpCreateBtn') && $('mpCreateBtn').addEventListener('click', mpCreate);
+$('mpJoinBtn') && $('mpJoinBtn').addEventListener('click', mpJoin);
+$('mpLeaveBtn') && $('mpLeaveBtn').addEventListener('click', mpLeaveRoom);
+$('mpCopyBtn') && $('mpCopyBtn').addEventListener('click', mpCopyCode);
+$('mpApplySettings') && $('mpApplySettings').addEventListener('click', mpApplySettings);
+$('mpStartBtn') && $('mpStartBtn').addEventListener('click', () => {
+  if (!mp.inRoom || !mp.room || mp.room.ho !== mpPid()) return;
+  mpSetBusy('mpStartBtn', true);
+  if (!mpSend({ t: 'start' })) { mpSetRoomStatus('连接已断开，请重新进入房间', true); mpUnbusy(); }
+});
+$('mpForceEndBtn') && $('mpForceEndBtn').addEventListener('click', () => {
+  if (!mp.inRoom || !mp.room || mp.room.ho !== mpPid()) return;
+  mpSetRoomStatus('正在结束本局…');
+  mpSend({ t: 'end' });
+});
+$('mpOverlay') && $('mpOverlay').addEventListener('click', e => { if (e.target === $('mpOverlay') && !mp.inRoom) mpClosePanel(); });
+$('mpJoinCode') && $('mpJoinCode').addEventListener('input', () => {
+  const inp = $('mpJoinCode'); inp.value = (inp.value || '').replace(/\D/g, '').slice(0, 4);
+});
+setInterval(mpTick, 100);
+setInterval(mpProgressTick, 80);
 function openRank() {
   setHelp(false);
   $('rankNameInput').value = playerName;
@@ -4115,6 +4937,7 @@ function saveRankName() {
 }
 function pauseGame() {
   if (state.mode !== 'running') return;
+  if (typeof mp !== 'undefined' && mp.inRoom && mp.raceActive) { showToast('好友房比赛中不能暂停', '同屏对抗中，等本局结束后回房间', 'warm', 1200); return; }
   state.mode = 'paused';
   ['left', 'right', 'throttle', 'brake'].forEach(k => { keys[k] = false; touches[k] = false; });
   document.body.classList.remove('running');
@@ -4168,6 +4991,8 @@ function startRun(resetBestOverlay) {
     clearTimeout(window.__deskHintT);
     window.__deskHintT = setTimeout(() => dh.classList.add('hide'), 4200);
   }
+  const mpSeed = (typeof mpRaceSeedForRun === 'function') ? mpRaceSeedForRun() : null;
+  trafficRng = mpSeed == null ? null : mulberry32((+mpSeed >>> 0) || 1);
   resetTraffic();
   resetPickups();
   Sound.ensure();
@@ -4179,30 +5004,35 @@ function startRun(resetBestOverlay) {
   }
   updateHUD(true);
 }
-function startGame() { startRun(); }
+function startGame() {
+  if (typeof mp !== 'undefined' && mp.inRoom) { mpReturnToRoom(); return; }
+  startRun();
+}
 function restartGame() {
+  if (typeof mp !== 'undefined' && mp.inRoom) { mpReturnToRoom(); return; }
   const keepBest = state.best;
   startRun();
   state.best = keepBest;
 }
-function crash(reason) {
+function crash(reason, finishInfo) {
   if (state.mode !== 'running') return;
+  const cleanFinish = !!(finishInfo && finishInfo.clean);
   try { if (shopOpen) closeShop(); } catch (e) {}
   closeSettingsPanel(false);
   state.mode = 'crash';
-  state.crashReason = reason || 'car';
+  state.crashReason = cleanFinish ? 'finish' : (reason || 'car');
   state.crashT = 0; state.crashDir = state.steer >= 0 ? 1 : -1;
   state.crashAt = performance.now();
   const cBase = runBaseScore(state), cPick = Math.min(MAX_TOTAL_SCORE, state.pickupScore || 0), cStunt = Math.min(MAX_TOTAL_SCORE, state.stuntScore || 0);
   const cScore = Math.min(MAX_TOTAL_SCORE, cBase + cPick + cStunt);
-  state.crashStats = { dist: state.distance, top: state.topSpeed, pass: state.overtakes, near: state.nearMisses, base: cBase, pickup: cPick, stunt: cStunt, score: cScore, reward: 0 };
+  state.crashStats = { dist: state.distance, top: state.topSpeed, pass: state.overtakes, near: state.nearMisses, base: cBase, pickup: cPick, stunt: cStunt, score: cScore, reward: 0, finishClean: cleanFinish };
   // 结算瞬间入账“可用积分”钱包（只入账一次；不扣排行榜历史最高；失败回归不重复入账）
   state.crashStats.reward = bankRunReward(cScore);
-  state.shake = 1.35;
-  state.speed = Math.min(state.speed, 50);
+  if (typeof mpOnLocalFinish === 'function') mpOnLocalFinish(cleanFinish);
+  if (!cleanFinish) { state.shake = 1.35; state.speed = Math.min(state.speed, 50); }
+  else { state.shake = 0; state.speed = 0; }
   saveBest();
-  Sound.crash();
-  $('flash').classList.add('on');
+  if (!cleanFinish) { Sound.crash(); $('flash').classList.add('on'); }
   document.body.classList.remove('running');
   ['left', 'right', 'throttle', 'brake'].forEach(k => { keys[k] = false; touches[k] = false; });
   document.querySelectorAll('[data-touch]').forEach(b => b.classList.remove('active'));
@@ -4210,9 +5040,23 @@ function crash(reason) {
     if (state.mode !== 'crash') return;
     const s = state.crashStats;
     const edge = state.crashReason === 'edge';
-    $('crashEyebrow').textContent = edge ? 'RUN ENDED · 护栏封闭' : 'RUN ENDED · 碰撞';
-    $('crashTitle').innerHTML = edge ? '撞上护栏<span class="thin">EDGE SEALED</span>' : '撞车了<span class="thin">RESTART THE RUN</span>';
-    $('crashLead').textContent = edge ? '两侧护栏已封死，不能从边上绕车。留在车道里，用变道找空隙。' : '高速路上没有第二次机会。记住这脚刹车，下一局再冲极限。';
+    const rival = state.crashReason === 'rival';
+    const clean = state.crashReason === 'finish' || !!s.finishClean;
+    $('crashEyebrow').textContent = clean ? 'RACE FINISHED · 好友房冲线' : rival ? 'RUN ENDED · 对手碰撞' : edge ? 'RUN ENDED · 护栏封闭' : 'RUN ENDED · 碰撞';
+    $('crashTitle').innerHTML = clean ? '冲线完成<span class="thin">RACE FINISHED</span>' : rival ? '撞上对手<span class="thin">RIVAL CONTACT</span>' : edge ? '撞上护栏<span class="thin">EDGE SEALED</span>' : '撞车了<span class="thin">RESTART THE RUN</span>';
+    $('crashLead').textContent = clean ? '已到达本局目标里程，成绩已记入好友房实时排名。' : rival ? '同屏对抗中撞到了对手的摩托。下一局换条线路，或者晚一点再贴身超越。' : edge ? '两侧护栏已封死，不能从边上绕车。留在车道里，用变道找空隙。' : '高速路上没有第二次机会。记住这脚刹车，下一局再冲极限。';
+    if (typeof mp !== 'undefined' && mp.inRoom) {
+      const inMp = true;
+      const rb0 = $('restartBtn');
+      if (rb0) rb0.innerHTML = '返回好友房 · 等下一局 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg>';
+      const ch0 = document.querySelector('.crash-hint');
+      if (ch0) ch0.textContent = '本局立即结束 · 返回房间等房主开下一局';
+    } else {
+      const rb0 = $('restartBtn');
+      if (rb0) rb0.innerHTML = '立刻重开 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg>';
+      const ch0 = document.querySelector('.crash-hint');
+      if (ch0) ch0.textContent = '按 空格 / 回车 也可立即重开';
+    }
     $('crashDist').textContent = (s.dist / 1000).toFixed(2);
     $('crashTop').textContent = fmtInt(s.top);
     $('crashPass').textContent = s.pass;
@@ -4264,7 +5108,7 @@ $('rankOpenMenu') && $('rankOpenMenu').addEventListener('click', openRank);
 $('rankOpenPause') && $('rankOpenPause').addEventListener('click', openRank);
 $('rankOpenCrash') && $('rankOpenCrash').addEventListener('click', openRank);
 $('crashRankBtn') && $('crashRankBtn').addEventListener('click', openRank);
-$('crashHomeBtn') && $('crashHomeBtn').addEventListener('click', toMenu);
+$('crashHomeBtn') && $('crashHomeBtn').addEventListener('click', () => { if (typeof mp !== 'undefined' && mp.inRoom) mpLeaveRoom(); toMenu(); });
 $('rankCloseBtn').addEventListener('click', closeRank);
 $('rankRefreshBtn').addEventListener('click', () => { fetchLB().catch(() => {}); });
 $('rankRetryBtn') && $('rankRetryBtn').addEventListener('click', () => { retrySync(); });
@@ -4429,6 +5273,7 @@ function update(dt, now) {
     for (const q of state.scorePops || []) q.life -= dt;
     if (state.scorePops && state.scorePops.length) state.scorePops = state.scorePops.filter(q => q.life > 0);
     state.speed = clamp(state.speed, 0, MAX_SPEED);
+    if (typeof mpSpeedCap === 'function' && typeof mp !== 'undefined' && mp.inRoom && mp.raceActive) { const mc = mpSpeedCap(); if (state.speed > mc) state.speed = mc; }
     // 里程
     const oldDist = state.distance;
     state.distance += state.speed / 3.6 * dt;
@@ -4442,6 +5287,8 @@ function update(dt, now) {
     if (state.speed >= 499.8 && !ms.m500) { ms.m500 = 1; showToast('500 km/h 极速达成', '最高 500 km/h · 已到达满格', 'warm', 1600); state.shake = Math.max(state.shake, .24); }
     updatePickups(oldDist, dt);
     updateTraffic(dt, oldDist);
+    if (typeof mpCheckRivalCollision === 'function') mpCheckRivalCollision();
+    if (typeof mpCheckCleanFinish === 'function') mpCheckCleanFinish();
     const znAt = zoneAt(state.distance);
     // 纯里程主控、四场景固定顺序循环：0–1.4 city → 1.4–3.1 beach → 3.1–5.3 mountain → 5.3–7.6 country → 回到 city。
     // 首切 1.4km，之后每 1.7 / 2.2 / 2.3km 切一次；不做随机，也不因滞空/隧道额外拖延到里程之外。
@@ -7325,6 +8172,7 @@ function render(now) {
   drawTunnelLighting(now);
   drawPickups(now); // 路面金币/星币：在隧道压暗与头灯光束之后、车流之前绘制，洞内自发光清晰可见
   drawTraffic();
+  if (typeof drawMpRivals === 'function') drawMpRivals(now);
   if (state.mode === 'crash' || state.viewMode === 'tp') drawThirdPerson(now, state.mode === 'crash');
   else drawCockpit(now);
   drawSpeedLines(now);
@@ -7460,6 +8308,7 @@ window.__game = {
   spawnAt: (d, lane, variant) => { const c = makeTrafficCar(); traffic.push(c); respawnCar(c, false, d, variant || null); c.lane = lane; c.x = LANES[lane]; c.s = state.distance + d; c.prevD = d; return c; },
   isDown: down,
   openRank, fetchLB, submitScore, openCruisePanel, applyCruise, drawFlatbed3D,
+  mp, openMp: mpOpenEntry, mpCreate, mpJoin, mpLeaveRoom, mpApplySettings, mpSend,
   getLB: () => ({ players: lbPlayers, pid: playerId }),
   pickups, garage, shopCatalog: SHOP_CATALOG, currentCfg, openShop, closeShop, renderShop,
   equip: equipShopItem, bankRunReward, liveScore, STUNT_CAPS,
