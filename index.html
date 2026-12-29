@@ -901,7 +901,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v25 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v26 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v25 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v26 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -7845,52 +7845,85 @@ function shopCss(c, a, mixW, mixB) {
 }
 /* 第一视角真实手套/袖口：手套真正包住握把，随车把转向一起联动（随装备换色） */
 function drawRiderGlove(g, cx, cy, gw, gh, side, cfg) {
-  const gc = shopRgb(cfg.glove.color), gac = cfg.glove.accent, sc = shopRgb(cfg.suit.color), sac = cfg.suit.accent;
+  const gc0 = shopRgb(cfg.glove.color), gac = shopRgb(cfg.glove.accent), sc = shopRgb(cfg.suit.color), sac = shopRgb(cfg.suit.accent);
+  const isCarbon = cfg.glove.id === 'glove_carbon';
+  // 碳纤黑手套在暗色车把上容易糊成一片：整体提亮为清楚的炭灰皮革，保留装备配色
+  const gc = mirrorLerp3(gc0, [154, 166, 178], isCarbon ? .34 : .12);
   g.save(); g.translate(cx, cy);
-  // 骑行服袖口：从画面下外缘伸向手腕，在握把下方自然收口
-  const sleeve = [[-gw * .40, gh * .16], [gw * .40, gh * .10], [side * gw * 1.02 + gw * .46, gh * 2.35], [side * gw * 1.02 - gw * .46, gh * 2.35]];
-  g.beginPath(); g.moveTo(sleeve[0][0], sleeve[0][1]); for (let i = 1; i < sleeve.length; i++) g.lineTo(sleeve[i][0], sleeve[i][1]); g.closePath();
-  const sg = g.createLinearGradient(-gw * .5, gh * .1, side * gw * .8, gh * 1.8);
-  sg.addColorStop(0, shopCss(sc, 1, .22)); sg.addColorStop(.38, shopCss(sc, 1, .06)); sg.addColorStop(1, shopCss(sc, 1, 0, .52));
+  // 骑行服袖口：从画面下外缘伸到手腕，亮色反光条让袖口和手臂一眼可辨
+  const sleeve = [[-gw * .38, gh * .18], [gw * .38, gh * .16], [side * gw * 1.02 + gw * .60, gh * 2.5], [side * gw * 1.02 - gw * .60, gh * 2.5]];
+  g.beginPath(); g.moveTo(sleeve[0][0], sleeve[0][1]);
+  for (let i = 1; i < sleeve.length; i++) g.lineTo(sleeve[i][0], sleeve[i][1]);
+  g.closePath();
+  const sg = g.createLinearGradient(-gw * .4, gh * .1, side * gw * 1.0, gh * 2.0);
+  sg.addColorStop(0, shopCss(sc, 1, .32)); sg.addColorStop(.34, shopCss(sc, 1, .12)); sg.addColorStop(1, shopCss(sc, 1, 0, .48));
   g.fillStyle = sg; g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = Math.max(1.2, gw * .03); g.stroke();
-  // 袖口反光条与缝线
-  g.strokeStyle = shopCss(shopRgb(sac), .95); g.lineWidth = Math.max(1.8, gw * .058); g.lineCap = 'round';
-  g.beginPath(); g.moveTo(-gw * .26 + side * gw * .12, gh * .52); g.lineTo(gw * .24 + side * gw * .28, gh * .44); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = Math.max(1, gw * .024); g.beginPath(); g.moveTo(-gw * .22 + side * gw * .16, gh * .64); g.lineTo(gw * .18 + side * gw * .32, gh * .56); g.stroke();
-  // 手腕投影：压住握把上沿，表现手是握在车把上而不是悬空
-  g.fillStyle = 'rgba(0,0,0,.42)'; g.beginPath(); g.ellipse(0, gh * .06, gw * .53, gh * .30, 0, 0, TAU); g.fill();
-  // 手套本体沿握把角度旋转，四指顺握把向下包覆
-  g.save(); g.rotate(side * .20);
-  // 手背主体（深色护块 + 高光，保留皮质体积感）
-  const pg = g.createLinearGradient(-gw * .52, -gh * .62, gw * .42, gh * .42);
-  pg.addColorStop(0, shopCss(gc, 1, .38)); pg.addColorStop(.25, shopCss(gc, 1, .15)); pg.addColorStop(.62, shopCss(gc, 1, .02)); pg.addColorStop(1, shopCss(gc, 1, 0, .52));
-  g.fillStyle = pg; rr(g, -gw * .46, -gh * .55, gw * .92, gh * .74, gw * .19); g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.66)'; g.lineWidth = Math.max(1.3, gw * .034); rr(g, -gw * .46, -gh * .55, gw * .92, gh * .74, gw * .19); g.stroke();
-  // 四指：圆柱指节包住握把下半圈（长短错落、指缝暗线、指背高光）
+  g.strokeStyle = 'rgba(0,0,0,.72)'; g.lineWidth = Math.max(1.4, gw * .032); g.stroke();
+  // 袖口反光条 + 缝线
+  g.strokeStyle = shopCss(sac, .98); g.lineWidth = Math.max(2.2, gw * .075); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-gw * .18 + side * gw * .08, gh * .56); g.lineTo(gw * .24 + side * gw * .22, gh * .48); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.30)'; g.lineWidth = Math.max(1.2, gw * .030); g.beginPath(); g.moveTo(-gw * .16 + side * gw * .13, gh * .70); g.lineTo(gw * .20 + side * gw * .28, gh * .62); g.stroke();
+  // 握把上的手部投影
+  g.fillStyle = 'rgba(0,0,0,.48)'; g.beginPath(); g.ellipse(0, gh * .08, gw * .56, gh * .28, 0, 0, TAU); g.fill();
+  // 手背主体（手腕到指根）：只到指根上沿，四指单独露出
+  g.save(); g.rotate(side * .10);
+  g.beginPath();
+  g.moveTo(-gw * .34, gh * .20);
+  g.quadraticCurveTo(-gw * .54, gh * .04, -gw * .46, -gh * .22);
+  g.quadraticCurveTo(-gw * .28, -gh * .46, 0, -gh * .50);
+  g.quadraticCurveTo(gw * .28, -gh * .46, gw * .46, -gh * .22);
+  g.quadraticCurveTo(gw * .54, gh * .04, gw * .34, gh * .20);
+  g.quadraticCurveTo(0, gh * .28, -gw * .34, gh * .20);
+  g.closePath();
+  const pg = g.createLinearGradient(-gw * .46, -gh * .55, gw * .42, gh * .30);
+  pg.addColorStop(0, mirrorRgb(mirrorLerp3(gc, [255, 255, 255], .52), 1));
+  pg.addColorStop(.22, mirrorRgb(mirrorLerp3(gc, [255, 255, 255], .24), 1));
+  pg.addColorStop(.64, mirrorRgb(gc, 1));
+  pg.addColorStop(1, mirrorRgb(mirrorLerp3(gc, [0, 0, 0], .38), 1));
+  g.fillStyle = pg; g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.82)'; g.lineWidth = Math.max(1.7, gw * .038); g.stroke();
+  // 护腕锁边
+  g.strokeStyle = mirrorRgb(mirrorLerp3(sc, [255, 255, 255], .24), .95); g.lineWidth = Math.max(2, gw * .050);
+  g.beginPath(); g.moveTo(-gw * .32, gh * .21); g.quadraticCurveTo(0, gh * .29, gw * .32, gh * .21); g.stroke();
+  // 四指：画在手背之后，四根弯曲手指从指根垂下、包住握把前缘
   for (let i = 0; i < 4; i++) {
-    const fx = -gw * .43 + i * gw * .215, fl = gh * (.34 + (i === 1 || i === 2 ? .06 : 0));
-    const fy = gh * .06 + Math.abs(i - 1.5) * gh * .018;
-    const fg = g.createLinearGradient(fx + gw * .02, fy, fx + gw * .21, fy + fl);
-    fg.addColorStop(0, shopCss(gc, 1, .30)); fg.addColorStop(.36, shopCss(gc, 1, .08)); fg.addColorStop(.72, shopCss(gc, 1, 0)); fg.addColorStop(1, shopCss(gc, 1, 0, .58));
-    g.fillStyle = fg; rr(g, fx, fy, gw * .205, fl, gw * .085); g.fill();
-    g.strokeStyle = 'rgba(0,0,0,.62)'; g.lineWidth = Math.max(1, gw * .026); rr(g, fx, fy, gw * .205, fl, gw * .085); g.stroke();
-    g.fillStyle = shopCss(gc, .62, .56); rr(g, fx + gw * .035, fy + gh * .035, gw * .135, gh * .050, gw * .025); g.fill();
-    g.fillStyle = 'rgba(0,0,0,.36)'; rr(g, fx + gw * .045, fy + fl * .70, gw * .12, gh * .028, gw * .014); g.fill(); // 指节折痕
+    const fx = -gw * .44 + i * gw * .225;
+    const fl = gh * (i === 0 || i === 3 ? .36 : .44);
+    const tilt = side * (.05 + i * .018);
+    g.save(); g.translate(fx + gw * .110, gh * .13); g.rotate(tilt);
+    const fg = g.createLinearGradient(-gw * .11, 0, gw * .11, fl);
+    fg.addColorStop(0, mirrorRgb(mirrorLerp3(gc, [255, 255, 255], .38), 1));
+    fg.addColorStop(.28, mirrorRgb(mirrorLerp3(gc, [255, 255, 255], .12), 1));
+    fg.addColorStop(.72, mirrorRgb(gc, 1));
+    fg.addColorStop(1, mirrorRgb(mirrorLerp3(gc, [0, 0, 0], .46), 1));
+    g.fillStyle = fg; rr(g, -gw * .105, 0, gw * .21, fl, gw * .10); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,.80)'; g.lineWidth = Math.max(1.5, gw * .030); rr(g, -gw * .105, 0, gw * .21, fl, gw * .10); g.stroke();
+    // 指节折痕、指背高光、指端护垫
+    g.fillStyle = 'rgba(0,0,0,.40)'; rr(g, -gw * .086, fl * .40, gw * .172, gh * .028, gw * .012); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.26)'; rr(g, -gw * .068, fl * .56, gw * .105, gh * .040, gw * .018); g.fill();
+    g.fillStyle = mirrorRgb(gac, .94); rr(g, -gw * .062, fl * .78, gw * .124, gh * .026, gw * .012); g.fill();
+    g.restore();
   }
-  // 拇指（内侧压住握把上圈）
+  // 碳纤指节护壳：贴合手背的梯形软垫 + 荧光饰条 + 铆钉高光
+  g.beginPath();
+  g.moveTo(-gw * .33, -gh * .08); g.quadraticCurveTo(-gw * .20, -gh * .38, 0, -gh * .41);
+  g.quadraticCurveTo(gw * .20, -gh * .38, gw * .33, -gh * .08); g.quadraticCurveTo(0, gh * .04, -gw * .33, -gh * .08); g.closePath();
+  const kg = g.createLinearGradient(0, -gh * .42, 0, gh * .06);
+  kg.addColorStop(0, 'rgba(86,98,112,.96)'); kg.addColorStop(.35, 'rgba(42,49,58,.98)'); kg.addColorStop(1, 'rgba(18,22,27,.98)');
+  g.fillStyle = kg; g.fill();
+  g.strokeStyle = 'rgba(210,228,242,.46)'; g.lineWidth = Math.max(1.2, gw * .022); g.stroke();
+  g.fillStyle = mirrorRgb(gac, .98); rr(g, -gw * .26, -gh * .20, gw * .52, gh * .060, gw * .032); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.44)'; rr(g, -gw * .22, -gh * .15, gw * .42, gh * .030, gw * .018); g.fill();
+  // 拇指：从内侧绕上握把上圈，和四指形成对握
   g.save(); g.rotate(-side * .42);
-  const tg = g.createLinearGradient(-gw * .2, 0, gw * .25, gh * .4); tg.addColorStop(0, shopCss(gc, 1, .30)); tg.addColorStop(1, shopCss(gc, 1, 0, .46));
-  g.fillStyle = tg; rr(g, -side * gw * .58, -gh * .38, gw * .28, gh * .58, gw * .13); g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.56)'; g.lineWidth = Math.max(1, gw * .028); rr(g, -side * gw * .58, -gh * .38, gw * .28, gh * .58, gw * .13); g.stroke();
+  const tg = g.createLinearGradient(-gw * .2, 0, gw * .25, gh * .4);
+  tg.addColorStop(0, mirrorRgb(mirrorLerp3(gc, [255, 255, 255], .38), 1));
+  tg.addColorStop(.55, mirrorRgb(gc, 1));
+  tg.addColorStop(1, mirrorRgb(mirrorLerp3(gc, [0, 0, 0], .36), 1));
+  g.fillStyle = tg; rr(g, -side * gw * .66, -gh * .34, gw * .30, gh * .58, gw * .145); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.78)'; g.lineWidth = Math.max(1.4, gw * .030); rr(g, -side * gw * .66, -gh * .34, gw * .30, gh * .58, gw * .145); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.22)'; rr(g, -side * gw * .59, -gh * .27, gw * .11, gh * .24, gw * .05); g.fill();
   g.restore();
-  // 碳纤指节护壳 + 涂装色饰线 + 铆钉高光
-  g.fillStyle = 'rgba(7,10,12,.92)'; rr(g, -gw * .38, -gh * .47, gw * .72, gh * .29, gw * .10); g.fill();
-  g.strokeStyle = 'rgba(190,210,225,.28)'; g.lineWidth = Math.max(1, gw * .018); rr(g, -gw * .36, -gh * .45, gw * .68, gh * .25, gw * .085); g.stroke();
-  g.fillStyle = shopCss(shopRgb(gac), .95); rr(g, -gw * .33, -gh * .43, gw * .62, gh * .062, gw * .03); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.34)'; rr(g, -gw * .32, -gh * .37, gw * .54, gh * .042, gw * .021); g.fill();
-  g.fillStyle = shopCss(gc, .96, .50); g.beginPath(); g.ellipse(side * gw * .12, gh * .007, gw * .15, gh * .12, -.25, 0, TAU); g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.36)'; g.lineWidth = Math.max(1, gw * .022); g.stroke();
   g.restore();
   g.restore();
 }
@@ -7918,15 +7951,13 @@ function drawMirrorReflection(g, side, portraitMode, dw, dh, t) {
   const env = state.env || ENV_DEFAULT;
   const night = clamp(state.nightMix || 0, 0, 1), tunnel = clamp(state.tunnelMix || 0, 0, 1);
   const warm = clamp(env.warm == null ? .2 : env.warm, 0, 1);
-  const bright = clamp(env.bright == null ? 1 : env.bright, .5, 1.35);
   const spd = state.mode === 'running' ? clamp(state.speed / 500, 0, 1) : 0;
   const dist = state.distance || 0;
-  const skyTop = mirrorLerp3(mirrorLerp3([66, 124, 198], [7, 12, 32], night), [88, 116, 178], warm * .30);
-  const skyBot = mirrorLerp3(mirrorLerp3([205, 226, 246], [24, 33, 58], night), [255, 172, 110], warm * .58);
-  const farCol = mirrorLerp3([92, 108, 130], [16, 22, 38], night);
-  const roadCol = mirrorLerp3([78, 86, 98], [18, 21, 29], night);
-  const roadCol2 = mirrorLerp3([106, 112, 122], [30, 34, 44], night);
-  const sh = clamp(tunnel * .5 + night * .25, 0, .7);
+  const skyTop = mirrorLerp3(mirrorLerp3([82, 146, 224], [9, 16, 40], night), [96, 126, 188], warm * .26);
+  const skyBot = mirrorLerp3(mirrorLerp3([228, 240, 250], [30, 40, 68], night), [255, 184, 124], warm * .55);
+  const farCol = mirrorLerp3([96, 114, 140], [18, 24, 42], night);
+  const roadCol = mirrorLerp3([102, 110, 122], [22, 26, 36], night);
+  const roadCol2 = mirrorLerp3([136, 144, 156], [36, 40, 52], night);
   g.save();
   g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
@@ -7937,28 +7968,28 @@ function drawMirrorReflection(g, side, portraitMode, dw, dh, t) {
   skg.addColorStop(.62, mirrorRgb(mirrorLerp3(skyBot, [60, 62, 72], tunnel * .8), 1));
   skg.addColorStop(1, mirrorRgb(farCol, 1));
   g.fillStyle = skg; g.fillRect(minX, minY, w, h);
-  const horizonY = minY + h * .40;
-  // 云层（随车速缓缓向后移动，镜中方向与左右镜相反）
+  const horizonY = minY + h * .42;
+  // 云层（随车速向后移动，左右镜方向相反）
   g.save();
-  g.globalAlpha = clamp((.35 + (env.cloud == null ? .8 : env.cloud) * .35) * (1 - tunnel * .75), 0, .8);
+  g.globalAlpha = clamp((.42 + (env.cloud == null ? .8 : env.cloud) * .32) * (1 - tunnel * .75), 0, .85);
   for (let i = 0; i < 5; i++) {
     const cx = minX + (((i * .27 + t * (.012 + spd * .055) * (side < 0 ? 1 : -1)) % 1 + 1) % 1) * w;
     const cy = minY + h * (.10 + (i % 3) * .075);
     const cw = w * (.20 + (i % 2) * .10), ch = h * (.045 + (i % 3) * .012);
     const cgr = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(cw, ch));
-    cgr.addColorStop(0, mirrorRgb(mirrorLerp3([255, 248, 236], [52, 64, 92], night), .72));
-    cgr.addColorStop(.55, mirrorRgb(mirrorLerp3([248, 224, 196], [30, 42, 70], night), .34));
+    cgr.addColorStop(0, mirrorRgb(mirrorLerp3([255, 250, 240], [58, 72, 102], night), .78));
+    cgr.addColorStop(.55, mirrorRgb(mirrorLerp3([250, 226, 198], [34, 46, 76], night), .38));
     cgr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = cgr; g.beginPath(); g.ellipse(cx, cy, cw, ch, -.12, 0, TAU); g.fill();
   }
   g.restore();
-  // 远山剪影（镜中倒像略倾斜翻转）
+  // 远山剪影（镜中倒像翻转）
   g.fillStyle = mirrorRgb(farCol, .92);
   g.beginPath(); g.moveTo(minX, horizonY + 1);
   const peaks = [0, .20, .19, .36, .34, .52, .55, .72, .60, .86, .73, 1.0];
   for (let i = 0; i < peaks.length; i += 2) g.lineTo(minX + (side < 0 ? peaks[i] : 1 - peaks[i]) * w, horizonY - h * (.10 + peaks[i + 1] * .16));
   g.lineTo(maxX, horizonY + 1); g.closePath(); g.fill();
-  // 路面：从地平线向镜片下缘展开（镜面里看到身后的路）
+  // 路面：地平线向镜片下缘展开
   const vx = minX + w * (side < 0 ? .44 : .56);
   const road = new Path2D();
   road.moveTo(vx - w * .035, horizonY); road.lineTo(vx + w * .035, horizonY);
@@ -7967,81 +7998,81 @@ function drawMirrorReflection(g, side, portraitMode, dw, dh, t) {
   rg.addColorStop(0, mirrorRgb(roadCol, .96)); rg.addColorStop(1, mirrorRgb(roadCol2, .98));
   g.fillStyle = rg; g.fill(road);
   g.save(); g.clip(road);
-  // 动态速度线/车道虚线
-  const phase = (dist * .022) % 1;
-  const laneAlpha = clamp(.75 - night * .2 + spd * .15, 0, .95);
+  // 动态车道虚线（随里程向后飞掠）
+  const phase = (dist * .030) % 1;
+  const laneAlpha = clamp(.80 - night * .2 + spd * .15, 0, .96);
   const drawDash = (lane, d0, d1) => {
     const yAt = d => horizonY + (maxY - horizonY) * Math.pow(d, 1.35);
     const xAt = (l, d) => vx + (l * .24 * d) * w;
     const y0 = yAt(d0), y1 = yAt(d1);
-    const w0 = Math.max(.4, .010 * w * (d0 * d0 + .15)), w1 = Math.max(.5, .010 * w * (d1 * d1 + .15));
-    g.fillStyle = 'rgba(238,242,236,' + (laneAlpha * (.45 + d0 * .5)) + ')';
+    const w0 = Math.max(.7, .016 * w * (d0 * d0 + .15)), w1 = Math.max(.8, .016 * w * (d1 * d1 + .15));
+    g.fillStyle = 'rgba(250,252,246,' + (laneAlpha * (.65 + d0 * .35)) + ')';
     g.beginPath(); g.moveTo(xAt(lane, d0) - w0, y0); g.lineTo(xAt(lane, d0) + w0, y0); g.lineTo(xAt(lane, d1) + w1, y1); g.lineTo(xAt(lane, d1) - w1, y1); g.closePath(); g.fill();
   };
   for (let i = 0; i < 7; i++) {
     const base = ((i / 7 + phase) % 1 + 1) % 1;
     const d0 = .10 + base * .82, d1 = Math.min(1.04, d0 + .055 + base * .045);
-    if (d1 > d0) { drawDash(0, d0, d1); }
+    if (d1 > d0) drawDash(0, d0, d1);
   }
   for (const lane of [-1, 1]) {
-    g.strokeStyle = 'rgba(232,236,230,' + (.28 + spd * .10) + ')'; g.lineWidth = Math.max(1, w * .010);
-    g.beginPath(); g.moveTo(vx + lane * w * .035, horizonY); g.lineTo(vx + lane * w * .33, maxY + 2); g.stroke();
+    g.strokeStyle = 'rgba(236,240,234,' + (.34 + spd * .10) + ')'; g.lineWidth = Math.max(1, w * .011);
+    g.beginPath(); g.moveTo(vx + lane * w * .035, horizonY); g.lineTo(vx + lane * w * .35, maxY + 2); g.stroke();
   }
   // 护栏立柱向后掠过
   for (let i = 0; i < 6; i++) {
-    const dp = (((i / 6 + dist * .030) % 1) + 1) % 1;
+    const dp = (((i / 6 + dist * .032) % 1) + 1) % 1;
     const d = .16 + dp * .84;
     const py = horizonY + (maxY - horizonY) * Math.pow(d, 1.32);
     const ph = Math.max(1.2, h * .020 * (d * d + .18));
     for (const s2 of [-1, 1]) {
       const px = vx + s2 * w * (.15 + .46 * d);
-      g.fillStyle = mirrorRgb(mirrorLerp3([220, 224, 226], [34, 40, 54], night), .70);
+      g.fillStyle = mirrorRgb(mirrorLerp3([226, 230, 234], [38, 44, 60], night), .78);
       g.fillRect(px - Math.max(.4, w * .006 * d), py - ph, Math.max(.8, w * .014 * d), ph);
     }
   }
   // 路面反光/速度拖影
   if (spd > .02) {
-    g.strokeStyle = 'rgba(255,255,255,' + (.10 * spd) + ')'; g.lineWidth = 1;
+    g.strokeStyle = 'rgba(255,255,255,' + (.12 * spd) + ')'; g.lineWidth = 1;
     for (let i = 0; i < 4; i++) {
       const xx = minX + w * (.18 + i * .22);
       g.beginPath(); g.moveTo(xx, horizonY + h * .12); g.lineTo(xx + (xx - vx) * .25, maxY); g.stroke();
     }
   }
   g.restore();
-  // 镜中骑手肩部/袖口倒影（靠近车体内侧下缘）
-  const inner = side < 0 ? 1 : -1; // 左镜内侧在右，右镜内侧在左
+  // 镜中骑手肩部/袖口倒影（靠内侧下缘，范围缩小避免挡住宿主画面）
+  const inner = side < 0 ? 1 : -1;
   const bx = inner > 0 ? maxX + w * .02 : minX - w * .02;
-  const shg = g.createLinearGradient(bx, maxY, bx - inner * w * .55, maxY - h * .68);
+  const shg = g.createLinearGradient(bx, maxY, bx - inner * w * .42, maxY - h * .52);
   const suit = (typeof currentCfg === 'function' ? shopRgb(currentCfg().suit.color) : [24, 28, 34]);
-  const suitDark = mirrorLerp3(suit, [0, 0, 0], .42);
-  shg.addColorStop(0, mirrorRgb(suitDark, .94)); shg.addColorStop(.7, mirrorRgb(suit, .76)); shg.addColorStop(1, mirrorRgb(suit, 0));
+  const suitDark = mirrorLerp3(suit, [0, 0, 0], .25);
+  shg.addColorStop(0, mirrorRgb(suitDark, .86)); shg.addColorStop(.7, mirrorRgb(suit, .64)); shg.addColorStop(1, mirrorRgb(suit, 0));
   g.fillStyle = shg;
   g.beginPath(); g.moveTo(bx, maxY + 2);
-  g.quadraticCurveTo(bx - inner * w * .08, maxY - h * .20, bx - inner * w * .22, maxY - h * .58);
-  g.quadraticCurveTo(bx - inner * w * .40, maxY - h * .44, bx - inner * w * .38, maxY + 2);
+  g.quadraticCurveTo(bx - inner * w * .06, maxY - h * .18, bx - inner * w * .19, maxY - h * .50);
+  g.quadraticCurveTo(bx - inner * w * .34, maxY - h * .38, bx - inner * w * .32, maxY + 2);
   g.closePath(); g.fill();
   if (typeof currentCfg === 'function') {
     const ac = shopRgb(currentCfg().suit.accent);
-    g.strokeStyle = mirrorRgb(ac, .78); g.lineWidth = Math.max(1.2, w * .026); g.lineCap = 'round';
-    g.beginPath(); g.moveTo(bx - inner * w * .08, maxY - h * .10); g.lineTo(bx - inner * w * .26, maxY - h * .46); g.stroke();
+    g.strokeStyle = mirrorRgb(ac, .80); g.lineWidth = Math.max(1.2, w * .026); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(bx - inner * w * .07, maxY - h * .09); g.lineTo(bx - inner * w * .22, maxY - h * .40); g.stroke();
   }
   // 镜面玻璃质感：冷色反射层 + 斜向高光 + 四周暗角
-  g.fillStyle = 'rgba(12,22,34,' + (.05 + tunnel * .22) + ')'; g.fillRect(minX, minY, w, h);
+  g.fillStyle = 'rgba(12,22,34,' + (tunnel * .18) + ')'; g.fillRect(minX, minY, w, h);
   const gl = g.createLinearGradient(minX, minY, maxX, maxY);
-  gl.addColorStop(0, 'rgba(210,232,255,.20)'); gl.addColorStop(.32, 'rgba(210,232,255,.04)');
-  gl.addColorStop(.52, 'rgba(255,255,255,.12)'); gl.addColorStop(.68, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(20,30,44,.16)');
+  gl.addColorStop(0, 'rgba(214,236,255,.22)'); gl.addColorStop(.32, 'rgba(214,236,255,.05)');
+  gl.addColorStop(.52, 'rgba(255,255,255,.15)'); gl.addColorStop(.68, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(20,30,44,.14)');
   g.fillStyle = gl; g.fillRect(minX, minY, w, h);
   const vg = g.createRadialGradient(minX + w * .5, minY + h * .5, Math.min(w, h) * .22, minX + w * .5, minY + h * .5, Math.max(w, h) * .72);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.30)');
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.14)');
   g.fillStyle = vg; g.fillRect(minX, minY, w, h);
-  g.strokeStyle = 'rgba(188,212,234,.30)'; g.lineWidth = Math.max(1, w * .012);
+  g.strokeStyle = 'rgba(188,212,234,.34)'; g.lineWidth = Math.max(1, w * .012);
   g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); g.stroke();
   g.restore();
 }
 function drawCockpitGloves(g, dw, dh, portraitMode, cfg) {
   // 坐标直接对齐素材里的左右握把中心（见 cockpit_portrait / cockpit_wide），手套不再悬在车把上方
-  const w = portraitMode ? dw * .100 : dw * .086;
-  const h = portraitMode ? dh * .086 : dh * .105;
+  const w = portraitMode ? dw * .122 : dw * .102;
+  const h = portraitMode ? dh * .102 : dh * .118;
   const lx = portraitMode ? -dw * .369 : -dw * .266, rx = portraitMode ? dw * .360 : dw * .256;
   const y = portraitMode ? -dh * .2625 : -dh * .167;
   drawRiderGlove(g, lx, y, w, h, -1, cfg);
