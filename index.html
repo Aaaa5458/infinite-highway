@@ -506,6 +506,132 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
 }
 </style>
 
+
+<style id="v14-score-shop">
+/* ===== v14：拾取/特技积分、座舱积分飘字、车库商城 ===== */
+.app-ver{margin-top:8px;font-size:9px;letter-spacing:.06em;color:rgba(255,255,255,.38);text-align:left;font-variant-numeric:tabular-nums;pointer-events:none}.rank-ver{margin-top:6px;font-size:9px;color:rgba(255,255,255,.35);text-align:center;letter-spacing:.05em}
+.score-live{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:2px 10px;border-radius:99px;border:1px solid rgba(214,255,63,.28);background:rgba(6,11,13,.56);backdrop-filter:blur(4px) saturate(1.05);-webkit-backdrop-filter:blur(4px) saturate(1.05);pointer-events:none;line-height:1.15;max-width:100%}
+.score-live span{font-size:8px;font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.55)}
+.score-live b{font-size:15px;font-weight:900;font-style:italic;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.score-live i{font-style:normal;font-size:9px;font-weight:900;color:#ffcf6a;font-variant-numeric:tabular-nums}
+.score-live i:empty{display:none}
+.score-fx{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 204px);width:240px;height:46px;margin-left:-120px;pointer-events:none;z-index:24;overflow:visible}
+.score-float{position:absolute;left:50%;top:0;transform:translate(-50%,6px) scale(.92);padding:2px 7px;border-radius:99px;border:1px solid rgba(214,255,63,.42);background:rgba(6,11,13,.58);color:#e8ff9b;font-size:11px;line-height:1.25;font-weight:900;font-style:italic;white-space:nowrap;letter-spacing:.01em;text-shadow:0 1px 7px rgba(0,0,0,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:scoreFloat .98s cubic-bezier(.16,.8,.3,1) forwards}
+.score-float.star{border-color:rgba(132,232,255,.62);color:#c2f5ff}
+.score-float.stunt{border-color:rgba(255,184,96,.6);color:#ffd38b}
+.score-float.tunnel{border-color:rgba(160,226,255,.55);color:#c8f4ff}
+@keyframes scoreFloat{0%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),7px) scale(.9)}18%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),0) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-22px) scale(.96)}}
+
+/* 结算：总积分 + 基础/拾取/特技分 + 入账钱包 */
+.crash-score{margin:12px 0 2px;padding:11px 14px;border:1px solid rgba(214,255,63,.24);border-radius:12px;background:linear-gradient(135deg,rgba(214,255,63,.085),rgba(255,255,255,.025));text-align:left}
+.crash-score>small{display:block;font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.56);margin-bottom:2px}
+.crash-score>strong{display:block;font-size:30px;line-height:1.05;font-weight:900;font-style:italic;color:var(--lime);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(214,255,63,.16)}
+.score-break{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:10px;letter-spacing:.03em;color:rgba(255,255,255,.58)}
+.score-break b{color:rgba(255,255,255,.9);font-weight:800;font-variant-numeric:tabular-nums}
+.bank-note{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.12);font-size:9.5px;line-height:1.4;color:#d5eb92;font-variant-numeric:tabular-nums}
+
+/* 车库商城：卡片预览、单一积分钱包、购买确认 */
+.overlay.shop-overlay{z-index:88;align-items:flex-start;justify-content:center;background:rgba(3,7,9,.76);padding:max(12px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+.panel.shop-panel{width:min(940px,100%);max-height:calc(100dvh - 26px);overflow:auto;text-align:left;padding:clamp(14px,2.2vw,24px);border-radius:18px;background:linear-gradient(145deg,rgba(12,19,21,.985),rgba(6,11,13,.975));-webkit-overflow-scrolling:touch}
+.shop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shop-head .eyebrow{margin-bottom:5px;justify-content:flex-start}
+.shop-head .title{font-size:clamp(24px,3.4vw,36px);line-height:1;margin:0}
+.shop-wallet{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.shop-wallet-box{display:flex;align-items:baseline;gap:6px;padding:6px 11px;border:1px solid rgba(214,255,63,.3);border-radius:11px;background:rgba(214,255,63,.07)}
+.shop-wallet-box small{font-size:8px;letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.shop-wallet-box strong{font-size:21px;font-style:italic;font-weight:900;color:var(--lime);font-variant-numeric:tabular-nums;line-height:1}
+.shop-close{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:rgba(255,255,255,.8);font-size:19px;line-height:1;cursor:pointer}
+.shop-sub{font-size:10px;line-height:1.5;color:rgba(255,255,255,.54);margin:7px 0 10px}
+.shop-layout{display:grid;grid-template-columns:minmax(220px,33%) minmax(0,1fr);gap:13px;align-items:start}
+.shop-preview-col{position:sticky;top:0}
+.shop-preview-card{border:1px solid rgba(255,255,255,.11);border-radius:13px;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,rgba(140,190,235,.18),rgba(6,11,13,.72) 62%)}
+#shopPreviewCanvas{display:block;width:100%;height:auto;aspect-ratio:1.42;background:transparent}
+.shop-preview-meta{padding:8px 10px 9px;border-top:1px solid rgba(255,255,255,.08);background:rgba(6,11,13,.55)}
+.shop-preview-meta small{display:block;font-size:8px;letter-spacing:.13em;color:rgba(255,255,255,.46);margin-bottom:2px}
+.shop-preview-meta strong{display:block;font-size:14px;font-weight:900;letter-spacing:.02em;color:#f2f6ef}
+.shop-current-stats{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.shop-stat-chip{font-size:8px;line-height:1.25;padding:2px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
+.shop-stat-chip b{color:#fff;font-weight:800}
+.shop-current-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:8.5px;color:rgba(255,255,255,.5)}
+.shop-current-row i{display:inline-block;width:9px;height:9px;border-radius:3px;vertical-align:-1px;margin-right:3px;border:1px solid rgba(255,255,255,.28)}
+.shop-tabs{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}
+.shop-tab{flex:1 1 80px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);color:rgba(255,255,255,.72);font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+.shop-tab.on{background:rgba(214,255,63,.15);border-color:rgba(214,255,63,.52);color:#eaff9e}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:min(49vh,440px);overflow:auto;padding:1px 4px 4px 1px;-webkit-overflow-scrolling:touch}
+.shop-card{border:1px solid rgba(255,255,255,.11);border-radius:12px;background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.022));padding:7px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.shop-card.equipped{border-color:rgba(214,255,63,.56);box-shadow:0 0 0 1px rgba(214,255,63,.14),0 8px 20px rgba(0,0,0,.18);background:linear-gradient(150deg,rgba(214,255,63,.095),rgba(255,255,255,.025))}
+.shop-thumb{display:block;width:100%;aspect-ratio:1.5;border-radius:8px;background:radial-gradient(110% 90% at 50% 20%,rgba(100,146,188,.2),rgba(4,9,11,.72) 70%);border:1px solid rgba(255,255,255,.06)}
+.shop-card h4{margin:0;font-size:12px;font-weight:900;letter-spacing:.02em;color:#f3f7ef;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.shop-card h4 em{font-style:normal;font-size:7px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.36)}
+.shop-card .shop-desc{font-size:8.5px;line-height:1.42;color:rgba(255,255,255,.52);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:24px}
+.shop-swatches{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:7.5px;color:rgba(255,255,255,.45)}
+.shop-swatches i{display:inline-block;width:9px;height:9px;border-radius:3px;border:1px solid rgba(255,255,255,.28);vertical-align:-1px}
+.shop-stats{display:flex;gap:4px;flex-wrap:wrap}
+.shop-statpill{font-size:7.5px;line-height:1.25;padding:1px 4px;border-radius:5px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
+.shop-statpill b{color:#fff}
+.shop-buy{height:31px;border-radius:8px;border:1px solid rgba(214,255,63,.44);background:rgba(214,255,63,.13);color:#e8ff9b;font-size:9.5px;font-weight:900;letter-spacing:.04em;cursor:pointer;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-buy.equipped{border-color:rgba(214,255,63,.6);background:rgba(214,255,63,.2);color:#f2ffbf;cursor:default}
+.shop-buy.owned{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:rgba(255,255,255,.86)}
+.shop-buy.locked{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:rgba(255,255,255,.42);cursor:not-allowed}
+.shop-foot{margin-top:8px;font-size:8.5px;line-height:1.45;color:rgba(255,255,255,.4);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.shop-banner{min-height:16px;margin:4px 0 0;font-size:9.5px;font-weight:700;color:#dcff8f;letter-spacing:.02em}
+.shop-overlay.show .shop-panel,.shop-confirm.show .panel{animation:shopIn .2s ease-out}
+@keyframes shopIn{from{opacity:.5;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.overlay.shop-confirm{z-index:96;background:rgba(2,5,7,.7);padding:18px}
+.shop-confirm .confirm-panel{width:min(370px,100%);padding:20px 18px 16px;border-radius:16px;text-align:center;background:linear-gradient(145deg,rgba(14,22,24,.99),rgba(7,12,14,.99))}
+.confirm-panel .eyebrow{justify-content:center;margin-bottom:7px}
+.confirm-panel h3{margin:0 0 4px;font-size:21px;font-weight:900;letter-spacing:.01em}
+.confirm-panel .confirm-item{font-size:12px;color:#d7ff88;font-weight:800;margin:4px 0 7px}
+.confirm-panel p{font-size:10px;line-height:1.55;color:rgba(255,255,255,.58);margin:0 0 10px}
+.confirm-balance{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:10px;font-variant-numeric:tabular-nums;margin:6px 0 12px}
+.confirm-balance span{padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.65)}
+.confirm-balance b{color:#fff}
+.confirm-balance .after b{color:var(--lime)}
+.confirm-actions{display:flex;gap:8px}
+.confirm-actions button{flex:1;height:42px;font-size:11px}
+.garage-bal{color:var(--lime);font-weight:900;font-style:italic;font-variant-numeric:tabular-nums}
+
+@media (max-width:760px){
+  .score-fx{top:calc(max(10px,env(safe-area-inset-top)) + 196px);width:200px;margin-left:-100px}
+  .score-live{margin-top:3px;padding:1px 8px}
+  .score-live b{font-size:13px}
+  .shop-layout{grid-template-columns:1fr;gap:9px}
+  .shop-preview-col{position:static;display:grid;grid-template-columns:minmax(112px,36%) minmax(0,1fr);gap:8px;align-items:center}
+  .shop-preview-card{min-width:0}
+  .shop-preview-meta{border-top:0;border-left:1px solid rgba(255,255,255,.08);border-radius:0 11px 11px 0;height:100%;display:flex;flex-direction:column;justify-content:center}
+  #shopPreviewCanvas{aspect-ratio:1.35}
+  .shop-grid{max-height:min(45dvh,360px);gap:7px}
+  .shop-card{padding:5px;gap:4px}
+  .shop-card h4{font-size:10.5px}
+  .shop-card .shop-desc{font-size:7.8px;min-height:22px}
+  .shop-buy{height:29px;font-size:8.8px}
+  .shop-wallet-box strong{font-size:18px}
+  .shop-head .title{font-size:24px}
+  .shop-sub{font-size:9px;margin:5px 0 8px}
+  .shop-tab{height:31px;font-size:9px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .score-fx{top:calc(max(8px,env(safe-area-inset-top)) + 116px);height:34px}
+  .score-live{margin-top:2px;padding:0 7px}
+  .score-live b{font-size:12px}
+  .score-live span{font-size:7px}
+  .shop-panel{max-height:calc(100dvh - 14px);padding:10px 13px}
+  .shop-head .title{font-size:24px}
+  .shop-sub{display:none}
+  .shop-layout{grid-template-columns:minmax(160px,30%) minmax(0,1fr);gap:9px}
+  .shop-preview-col{display:block}
+  .shop-preview-meta{padding:5px 7px}
+  .shop-grid{max-height:52vh}
+  .shop-card{padding:5px}
+  .shop-thumb{aspect-ratio:2.05}
+  .shop-card .shop-desc{display:none}
+  .shop-foot{display:none}
+  .crash-score{padding:7px 10px;margin:7px 0 0}
+  .crash-score>strong{font-size:22px}
+  .score-break{gap:2px 9px;margin-top:3px;font-size:9px}
+  .bank-note{margin-top:4px;padding-top:4px;font-size:8.5px}
+}
+</style>
 </head>
 <body>
 <!-- 微信抓图回退：真实 JPG，置于最底层且不可见/不可点击，不影响游戏界面 -->
@@ -528,6 +654,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
       <div class="speed-tag"><i></i>极速 500 km/h · TOP SPEED 500</div>
       <div class="speed-number"><div id="speedVal">080</div><div class="speed-unit">KM/H<small id="topValSmall">最高 80</small></div></div>
       <div class="speed-track"><i id="speedFill"></i><b class="cap-mark"></b><span class="cap-label">最高 500 满格</span><span class="track-inf">500</span></div>
+      <div class="score-live" id="scoreLive" aria-label="当前总分"><span>SCORE</span><b id="scoreVal">0</b><i id="comboLive"></i></div>
     </div>
     <div class="hud-actions">
       <button class="hud-btn" id="viewBtn" type="button" title="切换第一/第三人称（V）"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="label-long" id="viewLabel">第一视角</span></button>
@@ -546,6 +673,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   </div>
   <div class="desk-hint"><span><span class="key">W</span> / <span class="key">↑</span> 油门</span><span><span class="key">A</span> <span class="key">D</span> / <span class="key">←</span> <span class="key">→</span> 变道</span><span><span class="key">S</span> / <span class="key">↓</span> 刹车</span><span class="divider"></span><span><span class="key">C</span> 巡航</span><span><span class="key">P</span> 暂停</span></div>
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <div class="score-fx" id="scoreFx" aria-hidden="true"></div>
 </div>
 
 <!-- ===== 玩法 / 帮助（默认收起，不占路面） ===== -->
@@ -555,8 +683,11 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <div class="help-row"><b>变道</b><span><span class="key">A</span> <span class="key">D</span> / <span class="key">←</span> <span class="key">→</span> 或左下方向键，左右躲避车辆</span></div>
   <div class="help-row"><b>刹车</b><span><span class="key">S</span> / <span class="key">↓</span> 或右下「刹车」减速</span></div>
   <div class="help-row"><b>其他</b><span><span class="key">C</span> 定速巡航（≤500） · <span class="key">V</span> 第一/第三人称 · <span class="key">空格</span>/下方中央按钮 按喇叭 · <span class="key">P</span> 暂停 · 擦护栏会掉速与火花，不会直接判死</span></div>
-  <div class="help-row"><b>飞跃</b><span>对准平板车尾部斜坡冲上去即可腾空飞越一小段；两侧护栏已封死，不能从路肩绕车</span></div>
-  <div class="help-foot">横竖屏会自动重排按钮与视野，旋转不会中断本局；左上角小提示约 2 秒自动淡出。</div>
+  <div class="help-row"><b>飞跃</b><span>对准平板车尾部斜坡冲上去即可腾空；按滞空时间/高度/距离结算特技分（单次 ≤650，累计上限 2600）</span></div>
+  <div class="help-row"><b>拾取</b><span>金色硬币 +10~+20，稀有星币 +50~+100；高速时判定略放宽并轻微磁吸，2.8 秒内连拾最高 ×1.5。隧道内自发光同样清晰</span></div>
+  <div class="help-row"><b>特技</b><span>贴身超车 +15~+48（上限 1200）· 隧道内保持 ≥280 km/h 每 0.8 秒 +6~+16（上限 900）· 本局总分 = 基础分 + 拾取分 + 特技分</span></div>
+  <div class="help-row"><b>车库</b><span>每局总分自动存入「可用积分」钱包；主菜单或暂停面板进入车库商城，解锁车型 / 涂装 / 骑手装备，本机永久保存；消费不影响排行榜历史最高分</span></div>
+  <div class="help-foot">横竖屏会自动重排按钮与视野，旋转不会中断本局；左上角小提示约 2 秒自动淡出，行驶中不弹商城。</div>
 </div>
 
 <!-- ===== CRUISE OVERLAY ===== -->
@@ -590,11 +721,63 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <div class="panel slim rank-panel">
     <p class="eyebrow">LEADERBOARD · 全网排行</p>
     <h2 class="title">排行榜<span class="thin">BEST RUNS</span></h2>
-    <p class="lead">每位玩家只保留自己最优的一局成绩（综合积分 = 里程米数 + 最高时速 × 12）。</p>
+    <p class="lead">每位玩家只保留单局最高总分：基础分（里程 + 最高时速×12 + 超车×5）+ 拾取分 + 特技分；最高时速封顶 500。车库消费只扣可用积分钱包，不扣排行榜历史最高分。</p>
     <div class="rank-tools"><span id="rankStatus">同步中…</span><span class="rank-tools-btns"><button class="ghost xs" id="rankRetryBtn" type="button" style="display:none">重试同步</button><button class="ghost xs" id="rankRefreshBtn" type="button">刷新</button></span></div>
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
+    <div class="rank-ver">v14 · 2026-12-29 · 读取超时 15s / 写入 18s · 直连主接口</div>
+  </div>
+</section>
+
+
+<!-- ===== 车库商城（主菜单 / 暂停面板进入；行驶中不自动弹出） ===== -->
+<section class="overlay shop-overlay" id="shopOverlay" aria-hidden="true">
+  <div class="panel shop-panel" role="dialog" aria-modal="true" aria-label="车库商城">
+    <div class="shop-head">
+      <div>
+        <p class="eyebrow">GARAGE · 本机车库</p>
+        <h2 class="title">车库商城<span class="thin">G500 CUSTOM</span></h2>
+      </div>
+      <div class="shop-wallet">
+        <div class="shop-wallet-box"><small>可用积分 WALLET</small><strong id="walletVal">0</strong></div>
+        <button class="shop-close" id="shopCloseBtn" type="button" aria-label="关闭车库商城">×</button>
+      </div>
+    </div>
+    <p class="shop-sub">只用游戏内对局积分购买，无充值。每局结束本局总分会自动存入可用积分钱包；排行榜只记单局最高总分，车库消费不扣排行榜历史最高。所有车型最高时速严格 ≤500 km/h。本机永久保存，无需登录。</p>
+    <div class="shop-layout">
+      <div class="shop-preview-col">
+        <div class="shop-preview-card">
+          <canvas id="shopPreviewCanvas" width="560" height="394" aria-label="当前座驾预览"></canvas>
+          <div class="shop-preview-meta">
+            <small>当前座驾 / NOW RIDING</small>
+            <strong id="curSetupName">碳纤仿赛 · 黑碳纤荧光绿</strong>
+            <div class="shop-current-stats" id="curStatsRow"></div>
+            <div class="shop-current-row" id="curColorRow"></div>
+          </div>
+        </div>
+      </div>
+      <div class="shop-browse">
+        <div class="shop-tabs" role="tablist">
+          <button class="shop-tab on" data-shop-tab="models" type="button">车型 MOTORCYCLES</button>
+          <button class="shop-tab" data-shop-tab="paints" type="button">涂装 / 配色 PAINT</button>
+          <button class="shop-tab" data-shop-tab="gear" type="button">骑手装备 RIDER GEAR</button>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+        <div class="shop-banner" id="shopBanner" aria-live="polite"></div>
+        <div class="shop-foot"><span>初始参考车（黑碳纤+荧光绿）免费可用 · 装备可随时切换已拥有物品</span><span>最高时速统一上限 500 km/h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="overlay shop-confirm" id="shopConfirmOverlay" aria-hidden="true">
+  <div class="panel confirm-panel" role="alertdialog" aria-modal="true" aria-label="确认购买">
+    <p class="eyebrow">CONFIRM PURCHASE</p>
+    <h3>确认购买？</h3>
+    <div class="confirm-item" id="confirmItemName">—</div>
+    <p id="confirmDesc">将使用可用积分购买，购买后立即装备并永久保存在本机。</p>
+    <div class="confirm-balance"><span>当前 <b id="confirmWallet">0</b></span><span>价格 <b id="confirmPrice">0</b></span><span class="after">购买后 <b id="confirmAfter">0</b></span></div>
+    <div class="confirm-actions"><button class="ghost" id="shopConfirmCancel" type="button">再想想</button><button class="primary" id="shopConfirmBuy" type="button">确认购买</button></div>
   </div>
 </section>
 
@@ -619,10 +802,10 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <div class="panel">
     <p class="eyebrow">G500 · HIGHWAY RUNNER</p>
     <h1 class="title">高速<em>骑行</em><span class="thin">HIGHWAY 500</span></h1>
-    <div class="chips"><span class="chip hot">最高 500 km/h</span><span class="chip">四车道高速</span><span class="chip">平板车飞跃</span><span class="chip">定速巡航</span><span class="chip">全网排行榜</span><span class="chip">第一/第三人称</span><span class="chip hot">人车飞跃</span></div>
+    <div class="chips"><span class="chip hot">最高 500 km/h</span><span class="chip">四车道高速</span><span class="chip">平板车飞跃</span><span class="chip">定速巡航</span><span class="chip">全网排行榜</span><span class="chip">第一/第三人称</span><span class="chip hot">人车飞跃</span><span class="chip hot">金币 / 星币拾取</span><span class="chip">特技加分</span><span class="chip hot">车库商城</span></div>
     <button class="start-help-toggle" id="startGuideToggle" type="button" aria-expanded="false" aria-controls="startGuide">玩法说明 ▾</button>
     <div class="start-guide" id="startGuide" hidden>
-    <p class="lead">高速 3D 摩托骑行，写实公路视效。最高时速 500 km/h——左右变道、贴身超车、冲上平板车飞跃，还能定速巡航。第一/第三人称随时切换，按喇叭开路，撞车还有骑手飞出动画。</p>
+    <p class="lead">高速 3D 摩托骑行，写实公路视效。最高时速 500 km/h——左右变道、贴身超车、冲上平板车飞跃、隧道疾驰，还能定速巡航。路上拾取金币与稀有星币，本局总分 = 基础分 + 拾取分 + 特技分；每局结束自动存入可用积分，可在车库商城解锁车型、涂装与骑手装备。第一/第三人称随时切换，按喇叭开路。</p>
     <div class="howto">
       <div class="howto-item"><div class="keys"><span class="key">W</span><span class="key">↑</span></div><small>按住油门 · 最高 500 km/h</small></div>
       <div class="howto-item"><div class="keys"><span class="key">A</span><span class="key">D</span><span class="key">←</span><span class="key">→</span></div><small>左右变道 · 躲避车辆</small></div>
@@ -632,8 +815,9 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     </div>
     </div>
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
-    <div class="panel-tools"><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button></div>
+    <div class="panel-tools"><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
+    <div class="app-ver" id="appVer">v14 · 2026-12-29 更新 · 全网排行榜直连加速版</div>
   </div>
 </section>
 
@@ -647,7 +831,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
       <button class="primary" id="resumeBtn" type="button">继续狂飙 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
       <button class="ghost" id="menuBtn" type="button">回到主界面</button>
     </div>
-    <div class="panel-tools"><button class="ghost sm" id="rankOpenPause" type="button">🏆 排行榜</button></div>
+    <div class="panel-tools"><button class="ghost sm" id="rankOpenPause" type="button">🏆 排行榜</button><button class="ghost sm" id="garageOpenPause" type="button">🏍 车库商城</button></div>
   </div>
 </section>
 
@@ -661,6 +845,12 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
       <div><small>本局里程</small><strong><span id="crashDist">0.00</span><em>KM</em></strong></div>
       <div><small>最高时速</small><strong><span id="crashTop">0</span><em>KM/H</em></strong></div>
       <div><small>超车 / 贴身</small><strong><span id="crashPass">0</span> / <span id="crashNear">0</span></strong></div>
+    </div>
+    <div class="crash-score">
+      <small>本局总积分 / RUN SCORE</small>
+      <strong id="crashScore">0</strong>
+      <div class="score-break"><span>基础 <b id="crashBase">0</b></span><span>拾取 <b id="crashPick">0</b></span><span>特技 <b id="crashStunt">0</b></span></div>
+      <div class="bank-note" id="crashBank">本局积分将自动存入可用积分钱包</div>
     </div>
     <div class="crash-rank"><input id="playerName" type="text" maxlength="12" placeholder="输入昵称，记录最佳成绩" autocomplete="off"><button class="primary" id="submitScoreBtn" type="button">记录成绩</button></div>
     <div class="submit-hint-row"><div class="submit-hint" id="submitHint"></div><button class="primary sm" id="retrySyncBtn" type="button" style="display:none">重试同步</button></div>
@@ -809,6 +999,9 @@ const state = {
   susp: 0, suspV: 0, landT: 9, jumps: 0, jumpBonus: 0, particles: [],
   autoLightToast: '',
   overtakes: 0, nearMisses: 0, crashAt: 0, shake: 0,
+  pickupScore: 0, stuntScore: 0, pickupCombo: 0, pickupComboT: -9, pickupMaxCombo: 0,
+  stuntCaps: { jump: 0, near: 0, tunnel: 0 }, stuntJumpScore: 0, nearBonus: 0, tunnelBonus: 0, tunnelRunT: 0, tunnelStuntOn: false,
+  scorePops: [], bursts: [],
   menuScroll: 0, milestones: {},
   best: { top: 0, dist: 0, pass: 0, near: 0 },
   crashStats: null,
@@ -867,6 +1060,9 @@ window.addEventListener('keydown', e => {
     else if (e.code === 'Escape') { e.target.blur(); e.preventDefault(); }
     return;
   }
+  if (e.code === 'Escape' && $('shopConfirmOverlay').classList.contains('show')) { closeShopConfirm(); e.preventDefault(); return; }
+  if (e.code === 'Escape' && $('shopOverlay').classList.contains('show')) { closeShop(); e.preventDefault(); return; }
+  if ($('shopOverlay').classList.contains('show')) return;
   if (e.code === 'Escape' && $('cruiseOverlay').classList.contains('show')) { closeCruisePanel(true); e.preventDefault(); return; }
   if (e.code === 'Escape' && $('rankOverlay').classList.contains('show')) { closeRank(); e.preventDefault(); return; }
   if (e.code === 'KeyV' && !e.repeat) { toggleView(); if (state.mode === 'running') e.preventDefault(); return; }
@@ -1009,6 +1205,43 @@ const Sound = {
       const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(220, t + .22);
       const ng = c.createGain(); ng.gain.setValueAtTime(0.24, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + .26);
       s.connect(f); f.connect(ng); ng.connect(this.master); s.start(t); s.stop(t + .28);
+    } catch (e) {}
+  },
+  pickup(kind, combo) {
+    if (!this.ready || !state.soundOn) return;
+    try {
+      const c = this.ctx, t = c.currentTime;
+      const notes = kind === 'star' ? [1046.5, 1396.9, 2093] : [880, 1318.5, 1760];
+      const base = Math.min(1.12, 1 + Math.max(0, (combo || 1) - 1) * .022);
+      notes.forEach((f, i) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = kind === 'star' ? 'triangle' : 'sine';
+        const t0 = t + i * (kind === 'star' ? .055 : .038);
+        o.frequency.setValueAtTime(f * base, t0);
+        if (kind === 'star' && i === 2) o.frequency.exponentialRampToValueAtTime(f * base * 1.18, t0 + .16);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime((kind === 'star' ? .19 : .13) * (i === 0 ? 1 : .7), t0 + .008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + (kind === 'star' ? .26 : .17));
+        o.connect(g); g.connect(this.master); o.start(t0); o.stop(t0 + .30);
+      });
+      if (kind === 'star') {
+        const s = c.createBufferSource(); s.buffer = this.noiseBuf;
+        const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 4800;
+        const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + .22);
+        s.connect(f); f.connect(g); g.connect(this.master); s.start(t); s.stop(t + .24);
+      }
+    } catch (e) {}
+  },
+  stunt(kind) {
+    if (!this.ready || !state.soundOn) return;
+    try {
+      const c = this.ctx, t = c.currentTime;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = kind === 'tunnel' ? 'sine' : 'triangle';
+      const f0 = kind === 'tunnel' ? 392 : 587.3, f1 = kind === 'tunnel' ? 523.3 : 880;
+      o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + .12);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'tunnel' ? .055 : .085, t + .018); g.gain.exponentialRampToValueAtTime(0.0001, t + .19);
+      o.connect(g); g.connect(this.master); o.start(t); o.stop(t + .21);
     } catch (e) {}
   },
   crash() {
@@ -1983,12 +2216,11 @@ function updateTraffic(dt, oldDist) {
       const inLaunchZone = newD > -halfL + 0.6 && newD < halfL + 3.35;
       if (!state.air && isFlat && onDeckX && state.speed > 40 && inLaunchZone) {
         const launchV = 7.2 + clamp(state.speed, 60, 760) * 0.003;
-        state.air = { h: 0.02, vy: launchV, t: 0 };
+        state.air = { h: 0.02, vy: launchV, t: 0, maxH: 0.02, d0: state.distance };
         state.speed = Math.min(MAX_SPEED, state.speed + 24);
         state.shake = Math.max(state.shake, .38);
         car.nearDone = true; car.jumped = true;
-        state.jumps++; state.jumpBonus += 500;
-        showToast('冲上平板车 · 飞跃成功 +500', '保持车速 · 滞空落地', 'warm', 1100);
+        showToast('冲上平板车 · 滞空加分', '滞空越久 / 越高 / 越远 · 落地结算（上限 650）', 'warm', 1100);
         Sound.whoosh();
         return;
       }
@@ -2006,9 +2238,17 @@ function updateTraffic(dt, oldDist) {
         const gap = Math.max(0, dx - car.colW);
         if (gap < 1.15 && gap > 0.02) {
           state.nearMisses++;
-          Sound.whoosh();
+          const gapK = clamp(1 - gap / 1.15, 0, 1);
+          const rawNear = clamp(Math.round(15 + gapK * 25 + clamp(state.speed / 500, 0, 1) * 8), 15, 48);
+          const nearRemain = Math.max(0, STUNT_CAPS.near - (state.stuntCaps.near || 0));
+          const nearGain = Math.min(rawNear, nearRemain);
+          if (nearGain > 0) {
+            state.stuntCaps.near += nearGain; state.nearBonus = (state.nearBonus || 0) + nearGain; state.stuntScore = Math.min(MAX_TOTAL_SCORE, state.stuntScore + nearGain);
+            addScoreFx('+' + nearGain + ' 贴身超车', 'stunt');
+          }
+          Sound.whoosh(); if (nearGain > 0) Sound.stunt('near');
           state.shake = Math.min(1.1, state.shake + 0.28);
-          showToast('贴身超车 +' + (state.nearMisses), gap.toFixed(1) + ' m · NEAR MISS', '', 1500);
+          showToast(nearGain > 0 ? ('贴身超车 +' + nearGain) : '贴身超车 · 特技分已达上限', gap.toFixed(1) + ' m · NEAR MISS', '', 1500);
         }
       }
     }
@@ -2059,6 +2299,221 @@ function ensureEdgeTraffic() {
     respawnCar(freeCar, false, d, 'moto', side);
     if (onShoulder) freeCar.reactT = 0;
     if (side === 4) hasL = true; else hasR = true;
+  }
+}
+
+/* ============================================================
+   路面拾取物（金币 / 星币）：确定性序列 + 高速磁吸 + 自发光
+   特技加分上限：飞跃累计 2600 / 贴身超车累计 1200 / 隧道疾驰累计 900
+============================================================ */
+const STUNT_CAPS = { jump: 2600, near: 1200, tunnel: 900 };
+const TUNNEL_STUNT_INTERVAL = 0.8;
+const pickups = [];
+let pickupSeq = 0, pickupNextS = 260;
+const PICKUP_MAX_REL = 6.0;
+const PICKUP_LANE_PATTERN = [1, 2, 0, 3, 2, 1, 3, 0, 1, 3, 2, 0];
+function pickupLayoutOk(s, x, lane) {
+  // 避开同一车道/横向重叠位置已有车流：拾取物永不与车辆叠成“必撞布局”
+  for (const c of traffic) {
+    if (!c.sprite) continue;
+    if (c.lane === lane || Math.abs(c.x - x) < 1.6) {
+      if (Math.abs(c.s - s) < 26) return false;
+    }
+  }
+  return true;
+}
+function spawnPickupsAhead() {
+  const limit = state.distance + 1250;
+  while (pickupNextS < limit) {
+    const i = pickupSeq++;
+    const R = mulberry32(73031 + i * 97);
+    const s = pickupNextS;
+    let lane = PICKUP_LANE_PATTERN[i % PICKUP_LANE_PATTERN.length];
+    let x = LANES[lane] + (R() - .5) * .55;
+    let ok = pickupLayoutOk(s, x, lane);
+    if (!ok) {
+      for (const dl of [1, -1, 2, -2]) {
+        const nl = lane + dl;
+        if (nl < 0 || nl > 3) continue;
+        const nx = LANES[nl] + (R() - .5) * .55;
+        if (pickupLayoutOk(s, nx, nl)) { lane = nl; x = nx; ok = true; break; }
+      }
+    }
+    if (ok) {
+      const isStar = (i % 9 === 4) || R() < .07; // 约 12–16% 稀有星币
+      const kind = isStar ? 'star' : 'coin';
+      const value = isStar ? (R() < .34 ? 100 : 50) : (R() < .36 ? 20 : 10);
+      pickups.push({ id: i, s, x, lane, kind, value, seed: R() * TAU, taken: false, takenT: 0, phase: R() });
+    }
+    pickupNextS += 148 + Math.floor(R() * 42); // 固定伪随机间距 148–189 m
+  }
+}
+function resetPickups() {
+  pickups.length = 0; pickupSeq = 0; pickupNextS = 240;
+  spawnPickupsAhead();
+}
+function pickupScreenPos(p, d) {
+  const dd = Math.max(d, .8);
+  const gy = groundY(p.x, dd);
+  const h = (view.focal / Math.max(dd, 1)) * .68;
+  return { x: screenX(p.x, Math.max(dd, .65)), y: gy - h, gy, r: (view.focal / Math.max(dd, 1)) * (p.kind === 'star' ? .48 : .42) };
+}
+function spawnPickupBurst(kind, px, py, big) {
+  const wx = clamp(px / Math.max(1, W), 0, 1), wy = clamp(py / Math.max(1, H), 0, 1);
+  const n = big ? 34 : 22;
+  const colA = kind === 'star' ? '150,237,255' : (Math.random() < .5 ? '255,216,100' : '255,244,190');
+  const colB = kind === 'star' ? '255,247,190' : '255,255,230';
+  for (let i = 0; i < n; i++) {
+    const ang = (i / n) * TAU + Math.random() * .45, sp = (.16 + Math.random() * .40) * (big ? 1.28 : 1);
+    state.particles.push({ x: wx, y: wy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp * .72 - .12, grav: .42, life: .34 + Math.random() * .42, max: .78, size: .0024 + Math.random() * .0032, col: i % 3 ? colA : colB });
+  }
+  state.bursts.push({ x: wx, y: wy, life: .46, max: .46, r0: .012, r1: big ? .085 : .058, col: kind === 'star' ? '170,242,255' : '255,222,130' });
+  if (state.bursts.length > 8) state.bursts.shift();
+  if (state.particles.length > 180) state.particles.splice(0, state.particles.length - 180);
+}
+function addScoreFx(text, cls) {
+  const wrap = $('scoreFx'); if (!wrap) return;
+  while (wrap.children.length >= 2) wrap.firstChild.remove();
+  const el = document.createElement('span');
+  el.className = 'score-float ' + (cls || '');
+  el.textContent = text;
+  el.style.top = (wrap.children.length * 15) + 'px';
+  el.style.setProperty('--dx', (Math.random() * 24 - 12).toFixed(0) + 'px');
+  wrap.appendChild(el);
+  setTimeout(() => { try { el.remove(); } catch (e) {} }, 1050);
+}
+function updatePickups(oldDist, dt) {
+  const newDist = state.distance;
+  if (pickupNextS < newDist + 1250) spawnPickupsAhead();
+  for (let i = pickups.length - 1; i >= 0; i--) {
+    if (pickups[i].s < newDist - 45) pickups.splice(i, 1);
+  }
+  if (state.pickupCombo > 0 && state.time - state.pickupComboT > 2.8) state.pickupCombo = 0;
+  const speedK = clamp((state.speed - 160) / 260, 0, 1);
+  const reachW = 0.62 + speedK * .62; // 高速放宽横向判定（0.62 → 1.24m）
+  const magW = 1.35 + speedK * .35;
+  for (const p of pickups) {
+    if (p.taken) continue;
+    const oldD = p.s - oldDist, newD = p.s - newDist;
+    const dx = p.x - state.bikeX;
+    // 轻微磁吸：高速接近且横向在范围内时柔和吸附，不抢转向
+    if (state.speed > 190 && newD > 3 && newD < 20 && Math.abs(dx) < magW) {
+      const pull = clamp(dx * 2.0, -1.7, 1.7) * (0.35 + speedK * .65);
+      state.bikeX += pull * dt * clamp((20 - newD) / 14, .15, 1);
+    }
+    if (newD > PICKUP_MAX_REL || oldD < -PICKUP_MAX_REL) continue;
+    // 扫掠判定：500km/h 一帧跨过 6m 窗口也不会漏判
+    if (!(oldD >= -PICKUP_MAX_REL && newD <= PICKUP_MAX_REL)) continue;
+    if (Math.abs(p.x - state.bikeX) > reachW) continue;
+    p.taken = true; p.takenT = state.time;
+    const quick = state.time - state.pickupComboT <= 2.8;
+    const chain = quick ? Math.min(9, (state.pickupCombo || 0) + 1) : 1;
+    state.pickupCombo = chain; state.pickupComboT = state.time;
+    state.pickupMaxCombo = Math.max(state.pickupMaxCombo || 0, chain);
+    const mult = 1 + Math.min(.5, Math.max(0, chain - 1) * .10); // 连击倍率最高 ×1.5
+    const gain = Math.max(1, Math.round(p.value * mult));
+    state.pickupScore = Math.min(MAX_TOTAL_SCORE, (state.pickupScore || 0) + gain);
+    const pd = clamp(Math.max(oldD, newD, 1.5), 1.5, 48);
+    const sp = pickupScreenPos(p, pd);
+    spawnPickupBurst(p.kind, sp.x, sp.y, p.kind === 'star');
+    Sound.pickup(p.kind, chain);
+    addScoreFx('+' + gain + (mult > 1.01 ? ' ×' + mult.toFixed(1) : '') + (p.kind === 'star' ? ' ★' : ''), p.kind === 'star' ? 'star' : '');
+    state.scorePops.push({ x: clamp(sp.x / Math.max(1, W), .08, .92), y: clamp(sp.y / Math.max(1, H), .1, .86), text: '+' + gain + (p.kind === 'star' ? ' ★' : ''), life: .95, max: .95, kind: p.kind });
+    if (state.scorePops.length > 8) state.scorePops.shift();
+  }
+}
+function drawPickups(now) {
+  if (state.mode === 'menu' || !pickups.length) return;
+  const rd = state.distance, t = now / 1000;
+  const tunK = clamp(state.tunnelMix || 0, 0, 1);
+  const list = [];
+  for (const p of pickups) {
+    if (p.taken) continue;
+    const d = p.s - rd;
+    if (d > 2.0 && d < 620) list.push({ p, d });
+  }
+  list.sort((a, b) => b.d - a.d);
+  for (const { p, d } of list) {
+    const sp = pickupScreenPos(p, d);
+    if (sp.x < -80 || sp.x > W + 80 || sp.y > H + 80) continue;
+    const fade = clamp((620 - d) / 36, 0, 1) * clamp((d - 2.2) / 3.2, 0, 1);
+    if (fade <= .005) continue;
+    const r = Math.max(2.4, sp.r);
+    const isStar = p.kind === 'star';
+    const spin = p.seed + t * (isStar ? 2.7 : (4.6 + clamp(state.speed / 500, 0, 1) * 5.2));
+    const hoverPulse = 0.5 + 0.5 * Math.sin(t * 4.2 + p.seed);
+    ctx.save(); ctx.globalAlpha = fade;
+    // 路面投影
+    ctx.fillStyle = `rgba(0,0,0,${.22 + (isStar ? .06 : 0)})`;
+    ctx.beginPath(); ctx.ellipse(sp.x, sp.gy + Math.max(1, r * .06), Math.max(1.6, r * 1.05), Math.max(.8, r * .30), 0, 0, TAU); ctx.fill();
+    const cy = sp.y - r * .10 * hoverPulse;
+    // 外发光：隧道内自发光更强，绝不融入黑背景
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const glowR = r * (tunK > .08 ? 3.15 : 2.35) * (1 + hoverPulse * .08);
+    const gg = ctx.createRadialGradient(sp.x, cy, r * .12, sp.x, cy, glowR);
+    if (isStar) { gg.addColorStop(0, `rgba(255,250,206,${(.64 + tunK * .18) * fade})`); gg.addColorStop(.28, `rgba(140,235,255,${(.48 + tunK * .16) * fade})`); gg.addColorStop(.62, 'rgba(70,190,255,.18)'); gg.addColorStop(1, 'rgba(40,140,255,0)'); }
+    else { gg.addColorStop(0, `rgba(255,244,196,${(.66 + tunK * .16) * fade})`); gg.addColorStop(.3, `rgba(255,206,86,${(.50 + tunK * .14) * fade})`); gg.addColorStop(.66, 'rgba(255,176,42,.18)'); gg.addColorStop(1, 'rgba(255,150,20,0)'); }
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(sp.x, cy, glowR, 0, TAU); ctx.fill();
+    ctx.restore();
+    if (isStar) {
+      const R1 = r * 1.08, R2 = r * .47, rot = spin * .46;
+      ctx.save(); ctx.translate(sp.x, cy);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2 + k * Math.PI / 2 + Math.sin(spin * .7) * .12); ctx.fillStyle = `rgba(190,244,255,${(.46 + tunK * .2) * fade})`; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-R1 * .16, -R1 * 2.15); ctx.lineTo(R1 * .16, -R1 * 2.15); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + rot + i * Math.PI / 5, rr0 = i % 2 ? R2 : R1; const px = Math.cos(a) * rr0, py = Math.sin(a) * rr0; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+      ctx.closePath();
+      const sg = ctx.createLinearGradient(-R1, -R1, R1, R1);
+      sg.addColorStop(0, '#fffbe0'); sg.addColorStop(.3, '#ffe780'); sg.addColorStop(.55, '#ffc946'); sg.addColorStop(.8, '#71e6ff'); sg.addColorStop(1, '#2aa8ee');
+      ctx.fillStyle = sg; ctx.fill();
+      ctx.strokeStyle = `rgba(255,255,255,${(.88 + tunK * .1) * fade})`; ctx.lineWidth = Math.max(1, r * .075); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-r * .18, -r * .2, r * .18, 0, TAU); ctx.fillStyle = `rgba(255,255,255,${.86 * fade})`; ctx.fill();
+      ctx.restore();
+    } else {
+      const spinCos = Math.cos(spin);
+      const sxw = r * (0.34 + 0.66 * Math.abs(spinCos));
+      const faceK = 0.60 + 0.40 * Math.abs(spinCos);
+      ctx.save(); ctx.translate(sp.x, cy);
+      if (Math.abs(spinCos) < .9) { ctx.fillStyle = '#9a5a12'; ctx.beginPath(); ctx.ellipse(Math.sign(spinCos) * r * .10, 0, sxw * 1.03, r * 1.04, 0, 0, TAU); ctx.fill(); }
+      ctx.beginPath(); ctx.ellipse(0, 0, sxw, r, 0, 0, TAU);
+      const cg = ctx.createLinearGradient(-sxw, -r, sxw, r);
+      cg.addColorStop(0, `rgba(255,246,190,${faceK})`); cg.addColorStop(.20, `rgba(255,214,96,${faceK})`); cg.addColorStop(.48, `rgba(233,160,38,${faceK})`); cg.addColorStop(.68, `rgba(255,228,126,${faceK})`); cg.addColorStop(.86, `rgba(255,248,214,${faceK})`); cg.addColorStop(1, `rgba(186,112,22,${faceK})`);
+      ctx.fillStyle = cg; ctx.fill();
+      ctx.strokeStyle = `rgba(255,250,214,${.94 * fade})`; ctx.lineWidth = Math.max(1.1, r * .13); ctx.stroke();
+      if (r > 5) {
+        ctx.strokeStyle = `rgba(126,74,10,${.5 * faceK})`; ctx.lineWidth = Math.max(.8, r * .08);
+        ctx.beginPath(); ctx.ellipse(0, 0, sxw * .66, r * .68, 0, 0, TAU); ctx.stroke();
+        ctx.fillStyle = `rgba(255,252,224,${.78 * faceK})`; ctx.font = `900 ${Math.max(5, r * .86)}px Arial,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.save(); ctx.scale(Math.max(.25, Math.abs(spinCos)), 1); ctx.fillText('★', 0, r * .04); ctx.restore();
+      }
+      ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, sxw, r, 0, 0, TAU); ctx.clip();
+      const hx = ((spin * .22) % 1.5) - .75;
+      const hl = ctx.createLinearGradient(hx * sxw - sxw * .3, -r, hx * sxw + sxw * .3, r);
+      hl.addColorStop(0, 'rgba(255,255,255,0)'); hl.addColorStop(.46, `rgba(255,255,255,${(0.52 + tunK * .15) * faceK})`); hl.addColorStop(.56, `rgba(255,255,255,${(0.30 + tunK * .1) * faceK})`); hl.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = hl; ctx.fillRect(-sxw, -r, sxw * 2, r * 2);
+      ctx.restore();
+      ctx.fillStyle = `rgba(255,255,240,${.90 * fade})`; ctx.beginPath(); ctx.ellipse(-sxw * .34, -r * .42, Math.max(1, r * .16), Math.max(.7, r * .10), -.5, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    if (d > 24 && d < 135) {
+      ctx.save(); ctx.globalAlpha = fade * .84; ctx.textAlign = 'center'; ctx.fillStyle = isStar ? 'rgba(176,238,255,.95)' : 'rgba(255,224,130,.92)';
+      ctx.font = `800 ${Math.max(7, Math.min(11, r * .9))}px Arial,sans-serif`;
+      ctx.fillText(isStar ? '★' + p.value : '+' + p.value, sp.x, cy - r * 1.35); ctx.restore();
+    }
+    ctx.restore();
+  }
+  // 拾取后的世界内小飘字（从道具位置向上飘，短时消失）
+  for (const pop of state.scorePops || []) {
+    const a = clamp(pop.life / pop.max, 0, 1);
+    if (a <= 0) continue;
+    ctx.save(); ctx.globalAlpha = a * .95;
+    const rise = (1 - a) * Math.min(54, H * .075);
+    const px = pop.x * W, py = pop.y * H - rise;
+    ctx.font = `900 ${Math.max(11, Math.min(18, H * .022))}px Arial,sans-serif`; ctx.textAlign = 'center';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(3,7,9,.55)'; ctx.strokeText(pop.text, px, py);
+    ctx.fillStyle = pop.kind === 'star' ? 'rgba(196,246,255,.98)' : 'rgba(255,227,136,.98)'; ctx.fillText(pop.text, px, py);
+    ctx.restore();
   }
 }
 
@@ -2154,23 +2609,680 @@ function cruiseToggleOff() {
   state.cruise = false; state.cruiseTarget = null; updateCruiseLabel(); closeCruisePanel(true);
 }
 
+const MAX_TOTAL_SCORE = 9999999;
+/* ============================================================
+   车库商城：单一积分钱包 / 本机永久存档 / 车型·涂装·骑手装备
+   所有车型最高时速严格 <= 500（性能只影响加速·操控·刹车·稳定）
+============================================================ */
+const SHOP_KEY = 'ih_garage_v1';
+const SHOP_CATALOG = {
+  models: [
+    { id: 'sport', name: '碳纤仿赛', en: 'SPORT', price: 0, kit: 'sport', desc: '默认参考车：黑碳纤 + 荧光绿拉花，加速/操控/刹车/稳定均衡。', stats: { accel: 1.00, handling: 1.00, brake: 1.00, stability: 1.00 } },
+    { id: 'street', name: '街头街车', en: 'STREET', price: 1500, kit: 'street', desc: '裸露引擎 + 宽把街车姿态，起步更猛、变道更灵活，高速稳定性略降。', stats: { accel: 1.08, handling: 1.12, brake: 1.02, stability: 0.95 } },
+    { id: 'cruiser', name: '长途巡航', en: 'CRUISER', price: 2400, kit: 'cruiser', desc: '低座宽体 + 皮革边箱 + 靠背，车身更稳、刹车更好，转向偏沉稳。', stats: { accel: 0.94, handling: 0.92, brake: 1.12, stability: 1.15 } },
+    { id: 'rally', name: '拉力越野', en: 'RALLY', price: 3200, kit: 'rally', desc: '高离地 + 尾箱 + 护手 + 越野胎纹，综合均衡、稳定性更佳。', stats: { accel: 1.02, handling: 1.04, brake: 1.06, stability: 1.08 } }
+  ],
+  paints: [
+    { id: 'carbon_lime', name: '黑碳纤 · 荧光绿', en: 'CARBON', price: 0, body: '#171b1f', body2: '#252a2e', alpha: 0, accent: '#d6ff3f', wheel: '#c9f13a', bodyName: '黑碳纤', accentName: '荧光绿', wheelName: '荧光绿轮毂', style: 'carbon', desc: '参考车原版涂装：黑碳纤车壳 + 荧光绿饰条 + 绿色轮毂圈。' },
+    { id: 'pearl_white', name: '珍珠白 · 哑黑饰条', en: 'PEARL', price: 300, body: '#e9ece8', body2: '#c9cfcc', alpha: 0.66, accent: '#1d2226', wheel: '#e9ece8', bodyName: '珍珠白', accentName: '哑黑', wheelName: '亮白轮毂', style: 'gloss', desc: '高光珍珠白车壳，配哑黑饰条与亮白轮毂。' },
+    { id: 'matte_black', name: '哑黑 · 橙红饰条', en: 'MATTE', price: 400, body: '#34383d', body2: '#23272b', alpha: 0.52, accent: '#ff7a2f', wheel: '#ff7a2f', bodyName: '哑光黑', accentName: '橙红', wheelName: '橙红轮毂', style: 'matte', desc: '低调哑光黑车壳，橙红饰条和轮毂点缀。' },
+    { id: 'racing_red', name: '赛道红 · 象牙白', en: 'RACING', price: 500, body: '#c92724', body2: '#971b1b', alpha: 0.66, accent: '#f3efe4', wheel: '#ffca3a', bodyName: '赛道红', accentName: '象牙白', wheelName: '金色轮毂', style: 'gloss', desc: '经典赛道红车壳 + 象牙白饰条 + 金色轮毂。' },
+    { id: 'deep_blue', name: '深海蓝 · 电光青', en: 'OCEAN', price: 500, body: '#1a4fa5', body2: '#113576', alpha: 0.66, accent: '#5bd7ff', wheel: '#5bd7ff', bodyName: '深海蓝', accentName: '电光青', wheelName: '电光青轮毂', style: 'gloss', desc: '深邃蓝车壳 + 电光青饰条和轮毂，夜间也很醒目。' },
+    { id: 'camo', name: '丛林迷彩 · 沙白', en: 'CAMO', price: 700, body: '#6f7a57', body2: '#4c5740', alpha: 0.62, accent: '#e3d7ae', wheel: '#b7a566', bodyName: '丛林迷彩', accentName: '沙白', wheelName: '沙金轮毂', style: 'camo', desc: '橄榄绿/深绿/沙色迷彩车壳，沙白饰条与沙金轮毂。' }
+  ],
+  gear: [
+    { id: 'helmet_carbon', slot: 'helmet', slotName: '头盔', name: '碳纤黑全盔', en: 'HELMET', colorName: '碳纤黑', price: 0, color: '#15191d', accent: '#d6ff3f', desc: '参考车原配碳纤黑全盔，绿色细饰线。' },
+    { id: 'helmet_pearl', slot: 'helmet', slotName: '头盔', name: '珍珠白全盔', en: 'HELMET', colorName: '珍珠白', price: 500, color: '#ecefed', accent: '#1d2226', desc: '高光珍珠白头盔，黑色镜片与哑黑饰线。' },
+    { id: 'helmet_crimson', slot: 'helmet', slotName: '头盔', name: '赛道红全盔', en: 'HELMET', colorName: '赛道红', price: 700, color: '#b32220', accent: '#f0e9d8', desc: '赛道红盔体 + 象牙白饰条，第三视角一眼可见。' },
+    { id: 'helmet_mint', slot: 'helmet', slotName: '头盔', name: '荧光青全盔', en: 'HELMET', colorName: '荧光青', price: 900, color: '#22c9b8', accent: '#0b1d20', desc: '高可视荧光青盔体，暗色饰条与镜片。' },
+    { id: 'helmet_gold', slot: 'helmet', slotName: '头盔', name: '鎏金全盔', en: 'HELMET', colorName: '鎏金', price: 1200, color: '#d8b24a', accent: '#2a2014', desc: '金属鎏金盔体，深色饰条与镜片，高端收藏款。' },
+    { id: 'suit_carbon', slot: 'suit', slotName: '骑行服', name: '黑皮绿线骑行服', en: 'SUIT', colorName: '黑皮绿线', price: 0, color: '#171b1f', accent: '#d6ff3f', desc: '参考车原配黑色皮衣，荧光绿细线。' },
+    { id: 'suit_white', slot: 'suit', slotName: '骑行服', name: '白黑赛车服', en: 'SUIT', colorName: '白黑', price: 600, color: '#e4e8e5', accent: '#1d2226', desc: '白色皮衣主体 + 黑色护块与饰条。' },
+    { id: 'suit_crimson', slot: 'suit', slotName: '骑行服', name: '红黑赛道服', en: 'SUIT', colorName: '红黑', price: 850, color: '#8f1c1b', accent: '#f0e9d8', desc: '深红连体皮衣 + 象牙白饰线。' },
+    { id: 'suit_navy', slot: 'suit', slotName: '骑行服', name: '深海蓝骑行服', en: 'SUIT', colorName: '深海蓝', price: 1000, color: '#173b66', accent: '#7ee7ff', desc: '深海蓝皮衣 + 电光青饰线。' },
+    { id: 'glove_carbon', slot: 'glove', slotName: '手套', name: '碳纤护块手套', en: 'GLOVES', colorName: '碳纤黑', price: 0, color: '#20252b', accent: '#c9f13a', desc: '参考车原配碳纤护块手套，第一视角握把可见。' },
+    { id: 'glove_white', slot: 'glove', slotName: '手套', name: '白色赛道手套', en: 'GLOVES', colorName: '白色', price: 500, color: '#e3e6e1', accent: '#20252b', desc: '白色手套 + 黑色护块，握把时非常醒目。' },
+    { id: 'glove_red', slot: 'glove', slotName: '手套', name: '红色护块手套', en: 'GLOVES', colorName: '红色', price: 650, color: '#a92420', accent: '#f2e9dc', desc: '红色手套主体，第一视角双手可见。' },
+    { id: 'glove_neon', slot: 'glove', slotName: '手套', name: '荧光黄竞技手套', en: 'GLOVES', colorName: '荧光黄', price: 800, color: '#d4ff37', accent: '#20252b', desc: '高可视荧光黄手套，夜骑与隧道内都很亮。' }
+  ]
+};
+function shopItem(cat, id) { return (SHOP_CATALOG[cat] || []).find(x => x.id === id) || null; }
+function shopLookupKey(key) {
+  if (typeof key !== 'string') return null;
+  const i = key.indexOf(':'); if (i < 0) return null;
+  const cat = key.slice(0, i), id = key.slice(i + 1), item = shopItem(cat, id);
+  return item ? { cat, item, key: cat + ':' + id } : null;
+}
+function defaultGarage() {
+  const owned = [];
+  for (const cat of ['models', 'paints', 'gear']) for (const it of SHOP_CATALOG[cat]) if (it.price === 0) owned.push(cat + ':' + it.id);
+  return { wallet: 0, owned, equipped: { model: 'sport', paint: 'carbon_lime', helmet: 'helmet_carbon', suit: 'suit_carbon', glove: 'glove_carbon' } };
+}
+function loadGarage() {
+  const d = defaultGarage(), g = Object.assign({}, d, { owned: d.owned.slice(), equipped: Object.assign({}, d.equipped) });
+  let raw = null; try { raw = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null'); } catch (e) {}
+  if (raw && typeof raw === 'object') {
+    if (isFinite(+raw.wallet)) g.wallet = clamp(Math.floor(+raw.wallet), 0, MAX_TOTAL_SCORE);
+    if (Array.isArray(raw.owned)) for (const key of raw.owned) { const lk = shopLookupKey(key); if (lk) g.owned.push(lk.key); }
+    const eq = raw.equipped || {};
+    const fix = (slot, cat, id) => { if (id && g.owned.includes(cat + ':' + id) && shopItem(cat, id)) g.equipped[slot] = id; };
+    fix('model', 'models', eq.model); fix('paint', 'paints', eq.paint);
+    fix('helmet', 'gear', eq.helmet); fix('suit', 'gear', eq.suit); fix('glove', 'gear', eq.glove);
+  }
+  g.owned = Array.from(new Set(g.owned));
+  for (const free of d.owned) if (!g.owned.includes(free)) g.owned.push(free);
+  // 确保装备槽对应自己槽位的物品，且默认参考车永远免费可用
+  for (const slot of ['helmet', 'suit', 'glove']) {
+    const it = shopItem('gear', g.equipped[slot]);
+    if (!it || it.slot !== slot) g.equipped[slot] = d.equipped[slot];
+  }
+  if (!shopItem('models', g.equipped.model)) g.equipped.model = 'sport';
+  if (!shopItem('paints', g.equipped.paint)) g.equipped.paint = 'carbon_lime';
+  return g;
+}
+const garage = loadGarage();
+function saveGarage() { try { localStorage.setItem(SHOP_KEY, JSON.stringify(garage)); } catch (e) {} }
+function currentCfg() {
+  const models = SHOP_CATALOG.models, paints = SHOP_CATALOG.paints, gear = SHOP_CATALOG.gear;
+  const g = (slot, fallbackId) => gear.find(x => x.id === garage.equipped[slot]) || gear.find(x => x.id === fallbackId) || gear[0];
+  return {
+    model: models.find(x => x.id === garage.equipped.model) || models[0],
+    paint: paints.find(x => x.id === garage.equipped.paint) || paints[0],
+    helmet: g('helmet', 'helmet_carbon'), suit: g('suit', 'suit_carbon'), glove: g('glove', 'glove_carbon')
+  };
+}
+function ownedKey(cat, id) { return cat + ':' + id; }
+function isOwned(cat, item) { return item.price === 0 || garage.owned.includes(ownedKey(cat, item.id)); }
+function equippedSlotFor(cat, item) { return cat === 'models' ? 'model' : cat === 'paints' ? 'paint' : item.slot; }
+function isEquipped(cat, item) { return garage.equipped[equippedSlotFor(cat, item)] === item.id; }
+function bankRunReward(score) {
+  const amt = Math.max(0, Math.min(MAX_TOTAL_SCORE, Math.round(+score || 0)));
+  if (!amt) { updateWalletUI(); return 0; }
+  garage.wallet = Math.min(MAX_TOTAL_SCORE, garage.wallet + amt);
+  saveGarage(); updateWalletUI();
+  return amt;
+}
+function updateWalletUI() {
+  const txt = fmtInt(garage.wallet);
+  const wv = $('walletVal'); if (wv) wv.textContent = txt;
+  const gm = $('garageOpenMenu'); if (gm) gm.textContent = '🏍 车库商城 · ' + txt + ' 积分';
+  const gp = $('garageOpenPause'); if (gp) gp.textContent = '🏍 车库商城 · ' + txt + ' 积分';
+}
+
+/* ---------- 涂装/装备/车型 的 Canvas 视觉合成（第一视角座舱 + 第三视角车体/骑手 + 后视镜受光共用） ---------- */
+function shopRgb(hex) {
+  let h = String(hex || '#888888').replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255];
+}
+function rgbaC(hex, a) { const c = shopRgb(hex); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+const spriteColorCache = {};
+function invalidateSpriteCache() { for (const k in spriteColorCache) delete spriteColorCache[k]; }
+function ovPoly(og, pts, w, h, fill, alpha) {
+  og.save(); og.globalAlpha = alpha; og.fillStyle = fill; og.beginPath();
+  pts.forEach((p, i) => { const x = p[0] * w, y = p[1] * h; i ? og.lineTo(x, y) : og.moveTo(x, y); });
+  og.closePath(); og.fill(); og.restore();
+}
+function ovEllipse(og, cx, cy, rx, ry, rot, fill, alpha) {
+  og.save(); og.globalAlpha = alpha; og.fillStyle = fill; og.beginPath(); og.ellipse(cx, cy, Math.max(.5, rx), Math.max(.5, ry), rot || 0, 0, TAU); og.fill(); og.restore();
+}
+function paintBodyShape(key, og, w, h, paint) {
+  if (!paint || paint.alpha <= 0.001) return;
+  const col = paint.body, alpha = paint.alpha;
+  if (key === 'bike_rear') {
+    ovPoly(og, [[.09,.43],[.38,.35],[.49,.39],[.46,.55],[.25,.62],[.08,.53]], w, h, rgbaC(col, 1), alpha * .92);
+    ovPoly(og, [[.49,.27],[.68,.17],[.79,.20],[.78,.35],[.62,.43],[.48,.37]], w, h, rgbaC(col, 1), alpha * .95);
+    ovPoly(og, [[.64,.34],[.88,.32],[.90,.55],[.73,.64],[.58,.55]], w, h, rgbaC(col, 1), alpha * .82);
+    ovPoly(og, [[.66,.57],[.82,.55],[.78,.73],[.64,.74]], w, h, rgbaC(col, 1), alpha * .78);
+    if (paint.style === 'camo') {
+      ovEllipse(og, w * .24, h * .48, w * .12, h * .055, -.25, rgbaC(paint.body2, 1), .55);
+      ovEllipse(og, w * .66, h * .28, w * .09, h * .055, .4, rgbaC('#35402e', 1), .52);
+      ovEllipse(og, w * .73, h * .46, w * .10, h * .05, -.3, rgbaC('#d7cba0', 1), .40);
+      ovEllipse(og, w * .35, h * .43, w * .055, h * .03, .1, rgbaC('#d7cba0', 1), .38);
+    }
+  } else if (key === 'bike_side') {
+    ovPoly(og, [[.10,.32],[.32,.31],[.35,.47],[.13,.49]], w, h, rgbaC(col, 1), alpha * .88);
+    ovPoly(og, [[.40,.27],[.73,.27],[.82,.48],[.70,.68],[.40,.60]], w, h, rgbaC(col, 1), alpha * .82);
+    ovPoly(og, [[.46,.52],[.80,.44],[.83,.67],[.62,.78],[.46,.72]], w, h, rgbaC(col, 1), alpha * .78);
+    if (paint.style === 'camo') {
+      ovEllipse(og, w * .58, h * .40, w * .10, h * .055, .3, rgbaC(paint.body2, 1), .55);
+      ovEllipse(og, w * .68, h * .58, w * .085, h * .05, -.2, rgbaC('#35402e', 1), .5);
+    }
+  } else if (key === 'cockpit_wide') {
+    ovPoly(og, [[.31,.73],[.69,.73],[.74,1.0],[.26,1.0]], w, h, rgbaC(col, 1), alpha * .92);
+    ovPoly(og, [[.26,.78],[.34,.74],[.34,.97],[.27,1.0]], w, h, rgbaC(col, 1), alpha * .72);
+    ovPoly(og, [[.66,.74],[.74,.78],[.73,1.0],[.66,.97]], w, h, rgbaC(col, 1), alpha * .72);
+    if (paint.style === 'camo') {
+      ovEllipse(og, w * .44, h * .88, w * .09, h * .055, -.3, rgbaC(paint.body2, 1), .55);
+      ovEllipse(og, w * .58, h * .81, w * .075, h * .045, .35, rgbaC('#35402e', 1), .5);
+      ovEllipse(og, w * .54, h * .95, w * .05, h * .03, .1, rgbaC('#d7cba0', 1), .35);
+    }
+  } else if (key === 'cockpit_portrait') {
+    ovPoly(og, [[.25,.78],[.50,.74],[.71,.78],[.78,1.0],[.11,1.0],[.15,.87]], w, h, rgbaC(col, 1), alpha * .92);
+    ovPoly(og, [[.05,.82],[.16,.80],[.15,1.0],[.03,.99]], w, h, rgbaC(col, 1), alpha * .70);
+    ovPoly(og, [[.78,.82],[.90,.84],[.95,1.0],[.79,1.0]], w, h, rgbaC(col, 1), alpha * .70);
+    if (paint.style === 'camo') {
+      ovEllipse(og, w * .43, h * .89, w * .12, h * .045, -.25, rgbaC(paint.body2, 1), .55);
+      ovEllipse(og, w * .58, h * .82, w * .1, h * .038, .35, rgbaC('#35402e', 1), .5);
+    }
+  }
+}
+function gearOverlay(key, og, w, h, cfg) {
+  const lw = Math.max(1, w * .006);
+  // 骑行服（躯干 / 手臂 / 第一视角袖口）
+  if (cfg.suit && cfg.suit.id !== 'suit_carbon') {
+    const sc = cfg.suit.color, al = .60;
+    if (key === 'bike_rear') {
+      ovPoly(og, [[.27,.15],[.51,.09],[.63,.17],[.67,.30],[.55,.41],[.33,.42],[.23,.32]], w, h, rgbaC(sc, 1), al);
+      ovPoly(og, [[.55,.16],[.76,.23],[.82,.32],[.73,.37],[.53,.29]], w, h, rgbaC(sc, 1), al * .92);
+      og.save(); og.globalAlpha = .78; og.strokeStyle = cfg.suit.accent; og.lineWidth = lw; og.beginPath(); og.moveTo(w * .45, h * .12); og.lineTo(w * .52, h * .35); og.stroke(); og.restore();
+    } else if (key === 'bike_side') {
+      ovPoly(og, [[.27,.13],[.45,.10],[.56,.19],[.58,.38],[.46,.43],[.28,.35]], w, h, rgbaC(sc, 1), al);
+      ovPoly(og, [[.45,.18],[.63,.26],[.69,.36],[.60,.42],[.42,.30]], w, h, rgbaC(sc, 1), al * .92);
+    } else if (key === 'cockpit_wide') {
+      ovPoly(og, [[.12,.54],[.24,.55],[.33,.67],[.27,.77],[.14,.68]], w, h, rgbaC(sc, 1), .45);
+      ovPoly(og, [[.68,.55],[.80,.53],[.89,.65],[.82,.77],[.67,.69]], w, h, rgbaC(sc, 1), .45);
+    } else if (key === 'cockpit_portrait') {
+      ovPoly(og, [[.00,.66],[.15,.65],[.22,.75],[.11,.82]], w, h, rgbaC(sc, 1), .45);
+      ovPoly(og, [[.77,.68],[.92,.68],[1.0,.78],[.87,.86]], w, h, rgbaC(sc, 1), .45);
+    }
+  }
+  // 头盔（第三视角骑手头部）
+  if (cfg.helmet && cfg.helmet.id !== 'helmet_carbon' && (key === 'bike_rear' || key === 'bike_side')) {
+    const hc = cfg.helmet.color;
+    if (key === 'bike_rear') {
+      ovEllipse(og, w * .505, h * .072, w * .118, h * .088, -.08, rgbaC(hc, 1), .78);
+      ovEllipse(og, w * .50, h * .04, w * .085, h * .03, -.08, 'rgba(255,255,255,.38)', .38);
+      ovEllipse(og, w * .555, h * .098, w * .076, h * .026, .08, 'rgba(8,12,16,.58)', .66);
+      og.save(); og.strokeStyle = cfg.helmet.accent; og.lineWidth = lw * 1.25; og.globalAlpha = .86; og.beginPath(); og.moveTo(w * .39, h * .10); og.quadraticCurveTo(w * .50, h * .155, w * .61, h * .105); og.stroke(); og.restore();
+    } else {
+      ovEllipse(og, w * .57, h * .108, w * .132, h * .095, -.16, rgbaC(hc, 1), .78);
+      ovEllipse(og, w * .54, h * .06, w * .09, h * .032, -.2, 'rgba(255,255,255,.38)', .40);
+      ovEllipse(og, w * .60, h * .122, w * .09, h * .028, -.15, 'rgba(8,12,16,.58)', .68);
+      og.save(); og.strokeStyle = cfg.helmet.accent; og.lineWidth = lw * 1.25; og.globalAlpha = .86; og.beginPath(); og.moveTo(w * .42, h * .15); og.quadraticCurveTo(w * .56, h * .21, w * .71, h * .14); og.stroke(); og.restore();
+    }
+  }
+  // 手套（第一视角握把 / 第三视角手部）
+  if (cfg.glove && cfg.glove.id !== 'glove_carbon') {
+    const gc = cfg.glove.color;
+    if (key === 'cockpit_wide') {
+      ovEllipse(og, w * .246, h * .675, w * .058, h * .060, -.25, rgbaC(gc, 1), .78);
+      ovEllipse(og, w * .763, h * .655, w * .062, h * .062, .25, rgbaC(gc, 1), .78);
+      ovEllipse(og, w * .23, h * .652, w * .022, h * .024, -.25, 'rgba(255,255,255,.34)', .46);
+      ovEllipse(og, w * .748, h * .632, w * .024, h * .025, .25, 'rgba(255,255,255,.34)', .46);
+      og.save(); og.strokeStyle = cfg.glove.accent; og.lineWidth = lw; og.globalAlpha = .78; og.beginPath(); og.moveTo(w * .205, h * .64); og.lineTo(w * .285, h * .705); og.moveTo(w * .72, h * .62); og.lineTo(w * .805, h * .69); og.stroke(); og.restore();
+    } else if (key === 'cockpit_portrait') {
+      ovEllipse(og, w * .176, h * .735, w * .073, h * .050, -.22, rgbaC(gc, 1), .78);
+      ovEllipse(og, w * .80, h * .765, w * .078, h * .054, .22, rgbaC(gc, 1), .78);
+      ovEllipse(og, w * .152, h * .718, w * .028, h * .02, -.22, 'rgba(255,255,255,.34)', .46);
+      ovEllipse(og, w * .775, h * .745, w * .03, h * .021, .22, 'rgba(255,255,255,.34)', .46);
+      og.save(); og.strokeStyle = cfg.glove.accent; og.lineWidth = lw; og.globalAlpha = .78; og.beginPath(); og.moveTo(w * .12, h * .71); og.lineTo(w * .23, h * .77); og.moveTo(w * .75, h * .745); og.lineTo(w * .87, h * .80); og.stroke(); og.restore();
+    } else if (key === 'bike_rear') {
+      ovEllipse(og, w * .845, h * .225, w * .047, h * .052, .35, rgbaC(gc, 1), .80);
+      ovEllipse(og, w * .82, h * .205, w * .018, h * .02, .35, 'rgba(255,255,255,.34)', .42);
+    } else if (key === 'bike_side') {
+      ovEllipse(og, w * .465, h * .375, w * .052, h * .04, -.3, rgbaC(gc, 1), .80);
+      ovEllipse(og, w * .565, h * .382, w * .052, h * .04, .2, rgbaC(gc, 1), .80);
+    }
+  }
+}
+function inPolyNorm(x, y, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-9) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function inEllipseNorm(x, y, cx, cy, rx, ry) { const dx = (x - cx) / rx, dy = (y - cy) / ry; return dx * dx + dy * dy <= 1; }
+const PAINT_MASKS = {
+  bike_rear: [
+    [[.05,.35],[.29,.32],[.33,.39],[.30,.48],[.16,.57],[.045,.46]],
+    [[.62,.25],[.82,.20],[.88,.33],[.86,.46],[.72,.51],[.61,.43]],
+    [[.59,.49],[.74,.47],[.78,.61],[.73,.74],[.63,.80],[.58,.68]],
+    [[.29,.43],[.39,.40],[.44,.47],[.39,.54],[.29,.52]]
+  ],
+  bike_side: [
+    [[.04,.33],[.23,.31],[.30,.39],[.24,.50],[.08,.47]],
+    [[.49,.39],[.80,.34],[.88,.49],[.74,.63],[.51,.59]],
+    [[.49,.56],[.67,.62],[.68,.78],[.56,.75],[.48,.65]]
+  ],
+  cockpit_wide: [
+    // 横屏座舱素材可见区域约 y 0.32–0.81：油箱/车壳可见面（避开仪表、风挡、金色前叉盖与后视镜）
+    [[.34,.615],[.66,.615],[.69,.70],[.73,.84],[.27,.84],[.31,.70]],
+    [[.205,.665],[.30,.640],[.38,.700],[.345,.84],[.205,.84]],
+    [[.795,.665],[.70,.640],[.62,.700],[.655,.84],[.795,.84]],
+    [[.10,.70],[.20,.68],[.20,.84],[.06,.84]],
+    [[.90,.70],[.80,.68],[.80,.84],[.94,.84]]
+  ],
+  cockpit_portrait: [
+    [[.25,.78],[.71,.79],[.82,1],[.10,1],[.14,.88]]
+  ]
+};
+const SUIT_MASKS = {
+  bike_rear: [
+    [[.23,.10],[.50,.06],[.72,.13],[.76,.27],[.65,.31],[.49,.27],[.32,.30],[.22,.25]],
+    [[.22,.25],[.34,.29],[.46,.31],[.45,.52],[.31,.55],[.22,.43]],
+    [[.62,.16],[.76,.19],[.84,.28],[.78,.33],[.64,.26]]
+  ],
+  bike_side: [
+    [[.26,.10],[.46,.06],[.58,.16],[.60,.34],[.48,.38],[.32,.32],[.25,.24]],
+    [[.22,.25],[.36,.30],[.39,.49],[.27,.54],[.20,.42]],
+    [[.42,.14],[.60,.20],[.64,.30],[.55,.34],[.44,.27]]
+  ],
+  cockpit_wide: [],
+  cockpit_portrait: []
+};
+const HELMET_MASK = {
+  bike_rear: [.515, .082, .092, .072],
+  bike_side: [.585, .098, .105, .083],
+  cockpit_wide: null,
+  cockpit_portrait: null
+};
+const GLOVE_MASKS = {
+  bike_rear: [[.82, .255, .06, .045]],
+  bike_side: [[.485, .345, .05, .038], [.605, .375, .05, .032]],
+  cockpit_wide: [],
+  cockpit_portrait: []
+};
+function recolorPx(d, i, r, g, b, target, strength, mode) {
+  const lum = (.30 * r + .59 * g + .11 * b) / 255;
+  const t = target;
+  let f;
+  if (mode === 'cloth') f = .50 + lum * 2.25;
+  else if (mode === 'helmet') f = .62 + lum * 1.75;
+  else f = .42 + lum * 2.05;
+  f = Math.min(f, 1.55);
+  let nr = t[0] * f, ng = t[1] * f, nb = t[2] * f;
+  if (lum > .62) { // 高光保留并略向白色提亮
+    const hk = Math.min(.72, (lum - .62) * 1.7);
+    nr = nr * (1 - hk) + 255 * hk; ng = ng * (1 - hk) + 255 * hk; nb = nb * (1 - hk) + 255 * hk;
+  }
+  d[i] = r * (1 - strength) + nr * strength;
+  d[i + 1] = g * (1 - strength) + ng * strength;
+  d[i + 2] = b * (1 - strength) + nb * strength;
+}
+function applyPixelCustom(key, img, cfg) {
+  const w = img.width, h = img.height, g = img.getContext('2d');
+  let id;
+  try { id = g.getImageData(0, 0, w, h); } catch (e) { return false; }
+  const d = id.data, N = w * h;
+  const accentOrig = new Uint8Array(N);
+  const ac = shopRgb(cfg.paint.accent), paint = cfg.paint;
+  // 1) 原荧光绿饰条/轮毂圈 -> 当前涂装饰条色（保留原始明暗与高光）
+  for (let p = 0, i = 0; p < N; p++, i += 4) {
+    const r = d[i], gg = d[i + 1], b = d[i + 2], a = d[i + 3];
+    if (a > 40 && gg > r * 1.16 && gg > b * 1.10 && gg > 55 && (Math.max(r, gg, b) - Math.min(r, gg, b)) > 30) {
+      accentOrig[p] = 1;
+      const lum = (.30 * r + .59 * gg + .11 * b) / 255;
+      const k = clamp(.56 + lum * .72, .52, 1.28);
+      d[i] = clamp(ac[0] * k, 0, 255); d[i + 1] = clamp(ac[1] * k, 0, 255); d[i + 2] = clamp(ac[2] * k, 0, 255);
+    }
+  }
+  const painted = cfg.paint.id !== 'carbon_lime';
+  const bodyMasks = PAINT_MASKS[key] || [], suitMasks = SUIT_MASKS[key] || [], gloveMasks = GLOVE_MASKS[key] || [], helmetMask = HELMET_MASK[key];
+  const bodyT = shopRgb(paint.body), suitT = cfg.suit ? shopRgb(cfg.suit.color) : null, helmetT = cfg.helmet ? shopRgb(cfg.helmet.color) : null, gloveT = cfg.glove ? shopRgb(cfg.glove.color) : null;
+  const hasSuit = !!(cfg.suit && cfg.suit.id !== 'suit_carbon');
+  const hasHelmet = !!(cfg.helmet && cfg.helmet.id !== 'helmet_carbon');
+  const hasGlove = !!(cfg.glove && cfg.glove.id !== 'glove_carbon');
+  if (!painted && !hasSuit && !hasHelmet && !hasGlove) { g.putImageData(id, 0, 0); return true; }
+  // 2) 像素级重着色：保留原图剪影/碳纤纹理/皮革褶皱与高光，不画平面色块
+  for (let y = 0; y < h; y++) {
+    const ny = y / h;
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x, i = p * 4;
+      if (accentOrig[p]) continue;
+      if (d[i + 3] < 18) continue;
+      const nx = x / w, r = d[i], gg = d[i + 1], b = d[i + 2];
+      const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), sat = (mx - mn) / (mx + 1e-6), lum = (.30 * r + .59 * gg + .11 * b) / 255;
+      // 排除高饱和彩色部件（尾灯红、排气青铜、金叉、后视镜天空反射）
+      const colorful = sat > .42 && lum > .10;
+      if (painted && !colorful && bodyT) {
+        let hit = false;
+        for (const poly of bodyMasks) if (inPolyNorm(nx, ny, poly)) { hit = true; break; }
+        if (hit) { recolorPx(d, i, r, gg, b, bodyT, .86, 'paint'); continue; }
+      }
+      if (hasSuit && !colorful && suitT) {
+        let hit = false;
+        for (const poly of suitMasks) if (inPolyNorm(nx, ny, poly)) { hit = true; break; }
+        if (hit) {
+          if (helmetMask && inEllipseNorm(nx, ny, helmetMask[0], helmetMask[1], helmetMask[2], helmetMask[3])) continue;
+          if (lum < .022) continue; // 极暗阴影保留
+          recolorPx(d, i, r, gg, b, suitT, .78, 'cloth'); continue;
+        }
+      }
+      if (hasHelmet && helmetMask && helmetT && inEllipseNorm(nx, ny, helmetMask[0], helmetMask[1], helmetMask[2], helmetMask[3])) {
+        if (colorful || lum < .038) continue; // 熏黑镜片保留黑色
+        recolorPx(d, i, r, gg, b, helmetT, .82, 'helmet'); continue;
+      }
+      if (hasGlove && gloveT && gloveMasks.length) {
+        let hit = false;
+        for (const em of gloveMasks) if (inEllipseNorm(nx, ny, em[0], em[1], em[2], em[3])) { hit = true; break; }
+        if (hit && !colorful && lum >= .035) { recolorPx(d, i, r, gg, b, gloveT, .80, 'cloth'); continue; }
+      }
+    }
+  }
+  g.putImageData(id, 0, 0);
+  return true;
+}
+function buildColorizedSprite(key, img, cfg) {
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  cfg = cfg || currentCfg();
+  const lock = [key, cfg.paint.id, cfg.helmet.id, cfg.suit.id, cfg.glove.id].join('|');
+  if (spriteColorCache[lock]) return spriteColorCache[lock];
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  applyPixelCustom(key, c, cfg);
+  spriteColorCache[lock] = c;
+  return c;
+}
+/* 车型外观套件（第三视角/缩略图共用；只改变轮廓与可见部件，不改最高时速上限） */
+function drawModelKit(g, kit, uw, uh, paint) {
+  if (!kit || kit === 'sport') return;
+  const ac = paint.accent || '#d6ff3f', body = paint.body || '#1a1f24';
+  const lw = Math.max(1.4, uw * .012);
+  g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (kit === 'street') {
+    // 裸露金属引擎 + 散热片
+    g.fillStyle = '#737e86'; rr(g, uw * .10, -uh * .52, uw * .23, uh * .21, uw * .022); g.fill();
+    g.strokeStyle = 'rgba(235,242,244,.58)'; g.lineWidth = Math.max(1, uw * .009);
+    for (let i = 0; i < 4; i++) { const yy = -uh * (.50 - i * .034); g.beginPath(); g.moveTo(uw * .13, yy); g.lineTo(uw * .30, yy); g.stroke(); }
+    g.strokeStyle = ac; g.globalAlpha = .9; g.lineWidth = lw; g.beginPath(); g.moveTo(uw * .15, -uh * .545); g.lineTo(uw * .29, -uh * .55); g.stroke(); g.globalAlpha = 1;
+    // 宽把街车手把 + 高位后视镜
+    g.strokeStyle = '#1b2025'; g.lineWidth = Math.max(3, uw * .030); g.beginPath(); g.moveTo(-uw * .42, -uh * .665); g.lineTo(uw * .42, -uh * .665); g.stroke();
+    g.strokeStyle = 'rgba(220,228,232,.5)'; g.lineWidth = Math.max(1, uw * .009); g.beginPath(); g.moveTo(-uw * .38, -uh * .675); g.lineTo(uw * .38, -uh * .675); g.stroke();
+    for (const sd of [-1, 1]) {
+      g.strokeStyle = '#22282d'; g.lineWidth = Math.max(1.6, uw * .014); g.beginPath(); g.moveTo(sd * uw * .36, -uh * .67); g.lineTo(sd * uw * .42, -uh * .76); g.stroke();
+      g.fillStyle = '#0e1215'; g.beginPath(); g.ellipse(sd * uw * .435, -uh * .785, uw * .055, uh * .034, sd * .25, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(94,128,148,.42)'; g.beginPath(); g.ellipse(sd * uw * .43, -uh * .788, uw * .036, uh * .021, sd * .25, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(8,10,12,.95)'; g.lineWidth = Math.max(1, uw * .008); g.beginPath(); g.ellipse(sd * uw * .435, -uh * .785, uw * .055, uh * .034, sd * .25, 0, TAU); g.stroke();
+      g.strokeStyle = rgbaC(ac, .72); g.lineWidth = Math.max(1, uw * .007); g.beginPath(); g.arc(sd * uw * .435, -uh * .785, uw * .020, Math.PI * .18, Math.PI * .82); g.stroke();
+    }
+  } else if (kit === 'cruiser') {
+    for (const sd of [-1, 1]) {
+      // 皮革边箱
+      g.fillStyle = '#16191d'; rr(g, sd * uw * .27 - uw * .115, -uh * .56, uw * .23, uh * .21, uw * .04); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = Math.max(1, uw * .008); rr(g, sd * uw * .27 - uw * .115, -uh * .56, uw * .23, uh * .21, uw * .04); g.stroke();
+      g.fillStyle = ac; g.fillRect(sd * uw * .27 - uw * .095, -uh * .552, uw * .19, uh * .016);
+      g.fillStyle = '#c9d0d4'; g.fillRect(sd * uw * .27 - uw * .025, -uh * .505, uw * .05, uh * .022); // 搭扣
+      // 镀铬双排气
+      g.strokeStyle = '#cfd6da'; g.lineWidth = Math.max(2.5, uw * .030); g.beginPath(); g.moveTo(sd * uw * .12, -uh * .29); g.lineTo(sd * uw * .30, -uh * .255); g.stroke();
+      g.strokeStyle = ac; g.globalAlpha = .65; g.lineWidth = Math.max(1, uw * .009); g.beginPath(); g.moveTo(sd * uw * .14, -uh * .295); g.lineTo(sd * uw * .28, -uh * .266); g.stroke(); g.globalAlpha = 1;
+    }
+    // 巡航靠背 + 镀铬支架
+    g.strokeStyle = '#bcc6cb'; g.lineWidth = Math.max(2, uw * .019); g.beginPath(); g.moveTo(-uw * .16, -uh * .57); g.lineTo(-uw * .16, -uh * .79); g.moveTo(uw * .16, -uh * .57); g.lineTo(uw * .16, -uh * .79); g.stroke();
+    g.fillStyle = '#111519'; rr(g, -uw * .20, -uh * .815, uw * .40, uh * .06, uw * .026); g.fill();
+    g.fillStyle = ac; g.globalAlpha = .8; g.fillRect(-uw * .17, -uh * .798, uw * .34, uh * .012); g.globalAlpha = 1;
+  } else if (kit === 'rally') {
+    // 尾箱（ADV 拉力车顶箱）：小尺寸深色哑光箱体 + 细反光条，避免变成大色块挡人车
+    const tbx = -uw * .135, tby = -uh * .592, tbw = uw * .27, tbh = uh * .135, tbr = uw * .034;
+    const bg = g.createLinearGradient(tbx, tby, tbx, tby + tbh); bg.addColorStop(0, '#33393e'); bg.addColorStop(.35, '#20262b'); bg.addColorStop(1, '#121619');
+    g.fillStyle = bg; rr(g, tbx, tby, tbw, tbh, tbr); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = Math.max(1, uw * .007); rr(g, tbx, tby, tbw, tbh, tbr); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.16)'; rr(g, tbx + uw * .02, tby + uh * .018, tbw * .42, uh * .018, uw * .015); g.fill();
+    g.fillStyle = rgbaC(ac, .82); g.fillRect(tbx + uw * .022, tby + tbh - uh * .03, tbw - uw * .044, uh * .016);
+    g.fillStyle = '#d4342a'; g.beginPath(); g.ellipse(0, tby + tbh - uh * .005, uw * .026, uh * .008, 0, 0, TAU); g.fill();
+    // 护手（小尺寸深色）
+    for (const sd of [-1, 1]) {
+      g.fillStyle = '#14191d'; g.beginPath(); g.ellipse(sd * uw * .37, -uh * .642, uw * .043, uh * .021, sd * .2, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = Math.max(1, uw * .006); g.beginPath(); g.ellipse(sd * uw * .37, -uh * .642, uw * .043, uh * .021, sd * .2, 0, TAU); g.stroke();
+      g.strokeStyle = rgbaC(ac, .7); g.lineWidth = Math.max(1, uw * .006); g.beginPath(); g.moveTo(sd * uw * .37 - uw * .022, -uh * .648); g.lineTo(sd * uw * .37 + uw * .022, -uh * .648); g.stroke();
+    }
+    // 越野胎纹块 + 天线
+    g.fillStyle = '#080a0b';
+    for (let i = -3; i <= 3; i++) { g.fillRect(i * uw * .035 - uw * .014, -uh * .16, uw * .028, uh * .022); }
+    g.strokeStyle = 'rgba(230,236,236,.55)'; g.lineWidth = Math.max(1, uw * .006); g.beginPath(); g.moveTo(uw * .14, -uh * .63); g.lineTo(uw * .195, -uh * .93); g.stroke();
+  }
+  g.restore();
+}
+/* 第一视角座舱的车型套件（街车宽把 / 巡航镀铬把 / 拉力高风挡） */
+function drawCockpitKit(g, kit, dw, dh, portraitMode, paint) {
+  if (!kit || kit === 'sport') return;
+  const ac = (paint && paint.accent) || '#d6ff3f';
+  g.save();
+  if (kit === 'street') {
+    g.strokeStyle = 'rgba(30,36,41,.92)'; g.lineWidth = Math.max(4, dw * .008); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-dw * .37, -dh * .30); g.lineTo(dw * .37, -dh * .30); g.stroke();
+    g.strokeStyle = 'rgba(220,228,232,.48)'; g.lineWidth = Math.max(1, dw * .0025); g.beginPath(); g.moveTo(-dw * .33, -dh * .312); g.lineTo(dw * .33, -dh * .312); g.stroke();
+    for (const sd of [-1, 1]) {
+      const mx = sd * dw * (portraitMode ? .40 : .35), my = -dh * (portraitMode ? .44 : .47);
+      g.fillStyle = 'rgba(12,16,19,.94)'; g.beginPath(); g.ellipse(mx, my, dw * .05, dh * .034, sd * .2, 0, TAU); g.fill();
+      g.strokeStyle = rgbaC(ac, .9); g.lineWidth = Math.max(1.5, dw * .003); g.beginPath(); g.ellipse(mx, my, dw * .05, dh * .034, sd * .2, 0, TAU); g.stroke();
+      g.fillStyle = 'rgba(150,185,205,.22)'; g.beginPath(); g.ellipse(mx - sd * dw * .008, my - dh * .006, dw * .032, dh * .018, sd * .2, 0, TAU); g.fill();
+    }
+  } else if (kit === 'cruiser') {
+    // 巡航车：宽大镀铬回拉手把 + 油箱镀铬饰条
+    g.strokeStyle = '#cbd3d7'; g.lineWidth = Math.max(5, dw * .011); g.lineCap = 'round'; g.beginPath(); g.moveTo(-dw * .34, -dh * .29); g.quadraticCurveTo(0, -dh * .24, dw * .34, -dh * .29); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = Math.max(1.5, dw * .0028); g.beginPath(); g.moveTo(-dw * .30, -dh * .295); g.quadraticCurveTo(0, -dh * .25, dw * .30, -dh * .295); g.stroke();
+    const ty = -dh * .14;
+    const tg = g.createLinearGradient(-dw * .18, 0, dw * .18, 0);
+    tg.addColorStop(0, 'rgba(160,170,176,.2)'); tg.addColorStop(.48, 'rgba(245,249,250,.88)'); tg.addColorStop(1, 'rgba(120,130,136,.2)');
+    g.fillStyle = tg; rr(g, -dw * .17, ty - dh * .015, dw * .34, dh * .03, dh * .012); g.fill();
+    g.strokeStyle = rgbaC(ac, .72); g.lineWidth = Math.max(1.5, dw * .0025); g.beginPath(); g.moveTo(-dw * .14, ty - dh * .019); g.lineTo(dw * .14, ty - dh * .019); g.stroke();
+  } else if (kit === 'rally') {
+    // 拉力车：高风挡 + 护手
+    const port = !!portraitMode;
+    const topY = -dh * (port ? .70 : .73), botY = -dh * (port ? .49 : .50), hw = dw * (port ? .16 : .12), bw = dw * (port ? .25 : .22);
+    g.beginPath(); g.moveTo(-hw, topY); g.quadraticCurveTo(0, topY - dh * .035, hw, topY); g.lineTo(bw, botY); g.lineTo(-bw, botY); g.closePath();
+    const sg = g.createLinearGradient(0, topY, 0, botY);
+    sg.addColorStop(0, 'rgba(14,20,25,.66)'); sg.addColorStop(.55, 'rgba(34,44,52,.42)'); sg.addColorStop(1, 'rgba(70,84,94,.22)');
+    g.fillStyle = sg; g.fill();
+    g.strokeStyle = 'rgba(230,240,245,.32)'; g.lineWidth = Math.max(1.2, dw * .0022); g.stroke();
+    g.strokeStyle = rgbaC(ac, .68); g.lineWidth = Math.max(1.4, dw * .0024); g.beginPath(); g.moveTo(-hw * .82, topY + dh * .02); g.quadraticCurveTo(0, topY - dh * .008, hw * .82, topY + dh * .02); g.stroke();
+    for (const sd of [-1, 1]) { g.fillStyle = 'rgba(20,25,29,.9)'; g.beginPath(); g.ellipse(sd * dw * .30, -dh * .305, dw * .045, dh * .03, sd * .22, 0, TAU); g.fill(); g.strokeStyle = rgbaC(ac, .65); g.lineWidth = Math.max(1.2, dw * .0025); g.stroke(); }
+  }
+  g.restore();
+}
+
+/* ---------- 车库界面渲染 / 购买确认 / 本机持久化 ---------- */
+let shopTab = 'models', shopConfirm = null, shopOpen = false, shopBannerTimer = 0;
+function shopBanner(text) {
+  const el = $('shopBanner'); if (!el) return;
+  el.textContent = text || '';
+  clearTimeout(shopBannerTimer);
+  shopBannerTimer = setTimeout(() => { try { if (el.textContent === text) el.textContent = ''; } catch (e) {} }, 2600);
+}
+function drawThumbBg(g, CW, CH) {
+  g.clearRect(0, 0, CW, CH);
+  const bg = g.createRadialGradient(CW * .5, CH * .22, 4, CW * .5, CH * .55, CW * .7);
+  bg.addColorStop(0, 'rgba(82,130,170,.32)'); bg.addColorStop(.55, 'rgba(19,29,36,.5)'); bg.addColorStop(1, 'rgba(5,10,12,.28)');
+  g.fillStyle = bg; g.fillRect(0, 0, CW, CH);
+  g.save(); g.globalAlpha = .12; g.strokeStyle = '#d5e4ee'; g.lineWidth = 1;
+  for (let i = -2; i < 8; i++) { g.beginPath(); g.moveTo(i * CW * .18, CH); g.lineTo(i * CW * .18 + CW * .3, 0); g.stroke(); }
+  g.restore();
+}
+function drawBikeThumb(g, CW, CH, cfg) {
+  const R = IMG.bike_rear;
+  if (!R || !R.complete || !R.naturalWidth) {
+    g.fillStyle = 'rgba(255,255,255,.16)'; g.font = '800 12px Arial'; g.textAlign = 'center'; g.fillText('G500', CW / 2, CH / 2); return;
+  }
+  const spr = buildColorizedSprite('bike_rear', R, cfg); if (!spr) return;
+  const uh = CH * .97, uw = uh * R.naturalWidth / R.naturalHeight;
+  g.save(); g.translate(CW * .5, CH * .95);
+  g.fillStyle = 'rgba(0,0,0,.42)'; g.beginPath(); g.ellipse(0, 2, CW * .32, CH * .06, 0, 0, TAU); g.fill();
+  g.drawImage(spr, -uw / 2, -uh + 6, uw, uh);
+  drawModelKit(g, cfg.model.kit, uw, uh, cfg.paint);
+  g.restore();
+}
+function drawCropCover(g, spr, sx, sy, sw, sh, CW, CH) {
+  if (!spr) return;
+  const sc = Math.max(CW / sw, CH / sh), dw = sw * sc, dh = sh * sc;
+  g.drawImage(spr, sx, sy, sw, sh, (CW - dw) / 2, (CH - dh) / 2, dw, dh);
+}
+function drawShopThumb(cv, cat, item) {
+  if (!cv || !item) return;
+  const g = cv.getContext('2d'), CW = cv.width, CH = cv.height;
+  drawThumbBg(g, CW, CH);
+  const base = currentCfg();
+  if (cat === 'models') {
+    drawBikeThumb(g, CW, CH, Object.assign({}, base, { model: item }));
+  } else if (cat === 'paints') {
+    drawBikeThumb(g, CW, CH, Object.assign({}, base, { paint: item }));
+  } else if (item.slot === 'helmet') {
+    const c2 = Object.assign({}, base, { helmet: item });
+    const spr = buildColorizedSprite('bike_rear', IMG.bike_rear, c2);
+    if (spr) drawCropCover(g, spr, spr.width * .18, 0, spr.width * .64, spr.height * .36, CW, CH);
+  } else if (item.slot === 'suit') {
+    const c2 = Object.assign({}, base, { suit: item });
+    const spr = buildColorizedSprite('bike_rear', IMG.bike_rear, c2);
+    if (spr) drawCropCover(g, spr, spr.width * .16, spr.height * .05, spr.width * .72, spr.height * .52, CW, CH);
+  } else {
+    const c2 = Object.assign({}, base, { glove: item });
+    const spr = buildColorizedSprite('cockpit_wide', IMG.cockpit_wide, c2);
+    if (spr) drawCropCover(g, spr, spr.width * .10, spr.height * .50, spr.width * .30, spr.height * .36, CW, CH);
+  }
+}
+function drawShopPreview(canvas, cfg) {
+  if (!canvas) return;
+  const g = canvas.getContext('2d'), CW = canvas.width, CH = canvas.height;
+  drawThumbBg(g, CW, CH);
+  drawBikeThumb(g, CW, CH, cfg);
+}
+function modelStatPills(m, compact) {
+  const st = m.stats;
+  const parts = [['加速', st.accel], ['操控', st.handling], ['刹车', st.brake], ['稳定', st.stability]];
+  return (compact ? '<span class="shop-statpill">极速上限 <b>500</b></span>' : '') + parts.map(([k, v]) => `<span class="shop-statpill">${k} <b>${Math.round(v * 100)}</b></span>`).join('');
+}
+function shopCardHtml(cat, item) {
+  const owned = isOwned(cat, item), eq = isEquipped(cat, item), afford = garage.wallet >= item.price;
+  const slotLabel = cat === 'gear' ? item.slotName : (cat === 'models' ? item.en : item.en);
+  let sw = '', extra = '', btn = '';
+  if (cat === 'paints') {
+    sw = `<div class="shop-swatches" title="车壳主色 / 饰条 / 轮毂"><i style="background:${item.body}"></i>主色<i style="background:${item.accent}"></i>饰条<i style="background:${item.wheel}"></i>轮毂</div>`;
+  } else if (cat === 'gear') {
+    sw = `<div class="shop-swatches"><i style="background:${item.color}"></i>${item.colorName || item.slotName}</div>`;
+  } else {
+    extra = `<div class="shop-stats">${modelStatPills(item)}</div>`;
+  }
+  if (eq) btn = `<button class="shop-buy equipped" type="button" disabled>已装备 ✓</button>`;
+  else if (owned) btn = `<button class="shop-buy owned" type="button" data-shop-act="equip" data-cat="${cat}" data-id="${item.id}">已拥有 · 点击装备</button>`;
+  else if (afford) btn = `<button class="shop-buy" type="button" data-shop-act="buy" data-cat="${cat}" data-id="${item.id}">未解锁 · ${fmtInt(item.price)} 积分 · 购买</button>`;
+  else btn = `<button class="shop-buy locked" type="button" disabled title="积分不足，还差 ${fmtInt(item.price - garage.wallet)} 积分">未解锁 · ${fmtInt(item.price)} 积分 · 还差 ${fmtInt(item.price - garage.wallet)}</button>`;
+  return `<article class="shop-card ${eq ? 'equipped' : ''} ${(!owned && !afford) ? 'locked' : ''}">
+    <canvas class="shop-thumb" data-thumb-cat="${cat}" data-thumb-id="${item.id}" width="320" height="210" aria-label="${escHtml(item.name)} 预览"></canvas>
+    <h4><span>${escHtml(item.name)}</span><em>${escHtml(slotLabel)}</em></h4>
+    <div class="shop-desc">${escHtml(item.desc || '')}</div>
+    ${sw}${extra}${btn}
+  </article>`;
+}
+function renderShop() {
+  updateWalletUI();
+  const cfg = currentCfg();
+  const nameEl = $('curSetupName');
+  if (nameEl) nameEl.textContent = cfg.model.name + ' · ' + cfg.paint.name;
+  const statsEl = $('curStatsRow');
+  if (statsEl) statsEl.innerHTML = modelStatPills(cfg.model, true);
+  const colorsEl = $('curColorRow');
+  if (colorsEl) colorsEl.innerHTML = `<span><i style="background:${cfg.paint.body}"></i>${escHtml(cfg.paint.bodyName)}</span><span><i style="background:${cfg.paint.accent}"></i>${escHtml(cfg.paint.accentName)}</span><span><i style="background:${cfg.paint.wheel}"></i>${escHtml(cfg.paint.wheelName)}</span><span><i style="background:${cfg.helmet.color}"></i>${escHtml(cfg.helmet.name)}</span><span><i style="background:${cfg.glove.color}"></i>${escHtml(cfg.glove.name)}</span>`;
+  drawShopPreview($('shopPreviewCanvas'), cfg);
+  document.querySelectorAll('[data-shop-tab]').forEach(b => b.classList.toggle('on', b.dataset.shopTab === shopTab));
+  const grid = $('shopGrid'); if (!grid) return;
+  const items = SHOP_CATALOG[shopTab] || [];
+  grid.innerHTML = items.map(it => shopCardHtml(shopTab, it)).join('');
+  grid.querySelectorAll('canvas.shop-thumb').forEach(cv => drawShopThumb(cv, cv.dataset.thumbCat, shopItem(cv.dataset.thumbCat, cv.dataset.thumbId)));
+}
+function openShop() {
+  // 行驶中不直接弹商城：若由调试/快捷入口触发，先暂停再打开车库
+  if (state.mode === 'running') pauseGame();
+  setHelp(false);
+  shopTab = 'models'; renderShop();
+  shopOpen = true;
+  $('shopOverlay').classList.add('show'); $('shopOverlay').setAttribute('aria-hidden', 'false');
+  setTimeout(() => { if (shopOpen) renderShop(); }, 320);
+}
+function closeShop() {
+  closeShopConfirm();
+  shopOpen = false;
+  $('shopOverlay').classList.remove('show'); $('shopOverlay').setAttribute('aria-hidden', 'true');
+  shopBanner('');
+}
+function openShopConfirm(cat, id) {
+  const item = shopItem(cat, id); if (!item || isOwned(cat, item)) return;
+  if (garage.wallet < item.price) { shopBanner('积分不足：还差 ' + fmtInt(item.price - garage.wallet) + ' 积分，继续跑一局赚积分吧'); renderShop(); return; }
+  shopConfirm = { cat, id, item };
+  $('confirmItemName').textContent = item.name + ' · ' + fmtInt(item.price) + ' 积分';
+  $('confirmWallet').textContent = fmtInt(garage.wallet);
+  $('confirmPrice').textContent = fmtInt(item.price);
+  $('confirmAfter').textContent = fmtInt(garage.wallet - item.price);
+  $('shopConfirmBuy').textContent = '确认购买 · -' + fmtInt(item.price) + ' 积分';
+  $('shopConfirmOverlay').classList.add('show'); $('shopConfirmOverlay').setAttribute('aria-hidden', 'false');
+}
+function closeShopConfirm() {
+  shopConfirm = null;
+  const ov = $('shopConfirmOverlay'); if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+}
+function confirmShopPurchase() {
+  if (!shopConfirm) return;
+  const { cat, id, item } = shopConfirm;
+  if (isOwned(cat, item)) { closeShopConfirm(); renderShop(); return; }
+  if (garage.wallet < item.price) {
+    shopBanner('积分不足，无法购买 · 还差 ' + fmtInt(item.price - garage.wallet) + ' 积分');
+    closeShopConfirm(); renderShop(); return;
+  }
+  garage.wallet -= item.price;
+  garage.owned.push(ownedKey(cat, id));
+  garage.owned = Array.from(new Set(garage.owned));
+  garage.equipped[equippedSlotFor(cat, item)] = id;
+  saveGarage(); invalidateSpriteCache();
+  closeShopConfirm(); updateWalletUI();
+  shopBanner('已购买并装备：' + item.name + ' · 扣除 ' + fmtInt(item.price) + ' 积分');
+  renderShop();
+}
+function equipShopItem(cat, id) {
+  const item = shopItem(cat, id); if (!item || !isOwned(cat, item)) return false;
+  garage.equipped[equippedSlotFor(cat, item)] = id;
+  saveGarage(); invalidateSpriteCache(); updateWalletUI();
+  shopBanner('已装备：' + item.name);
+  renderShop();
+  return true;
+}
+function initShopUI() {
+  document.querySelectorAll('[data-shop-tab]').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.shopTab; renderShop(); }));
+  const grid = $('shopGrid');
+  if (grid) grid.addEventListener('click', e => {
+    const btn = e.target.closest('[data-shop-act]'); if (!btn) return;
+    const cat = btn.dataset.cat, id = btn.dataset.id;
+    if (btn.dataset.shopAct === 'equip') equipShopItem(cat, id);
+    else if (btn.dataset.shopAct === 'buy') openShopConfirm(cat, id);
+  });
+  $('shopCloseBtn') && $('shopCloseBtn').addEventListener('click', closeShop);
+  $('garageOpenMenu') && $('garageOpenMenu').addEventListener('click', openShop);
+  $('garageOpenPause') && $('garageOpenPause').addEventListener('click', openShop);
+  $('shopConfirmCancel') && $('shopConfirmCancel').addEventListener('click', closeShopConfirm);
+  $('shopConfirmBuy') && $('shopConfirmBuy').addEventListener('click', confirmShopPurchase);
+  $('shopConfirmOverlay') && $('shopConfirmOverlay').addEventListener('click', e => { if (e.target === $('shopConfirmOverlay')) closeShopConfirm(); });
+  $('shopOverlay') && $('shopOverlay').addEventListener('click', e => { if (e.target === $('shopOverlay')) closeShop(); });
+  updateWalletUI();
+  renderShop();
+  setTimeout(() => { if (shopOpen) renderShop(); }, 420);
+}
+
 /* ===== 全网排行榜（匿名共享 JSON + 本机缓存兜底；真实同步状态 + 超时重试 + 多路回退 + 500 钳制） ===== */
 const LB_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2bc79cf3f35cf';
 const LB_KEY = 'ih_lb_v1', PID_KEY = 'ih_pid_v1', NAME_KEY = 'ih_name_v1', PENDING_KEY = 'ih_lb_pending_v1';
-const LB_TIMEOUT = 4200, LB_SAVE_TIMEOUT = 5600;
-let lbPlayers = {}, playerId = '', playerName = '', lbBusy = false;
+const LB_TIMEOUT = 15000, LB_SAVE_TIMEOUT = 18000;
+const LB_RETRY_DELAYS = [600, 1500]; // 2 次重试退避：600ms / 1500ms
+let lbPlayers = {}, playerId = '', playerName = '', lbBusy = false, lbLastErr = null;
 let lbSyncState = 'idle'; // idle | syncing | ok | offline | error
 let pendingRec = null;    // { pid, rec } 待同步到全网的本机成绩
 try {
   playerName = localStorage.getItem(NAME_KEY) || '';
   playerId = localStorage.getItem(PID_KEY) || '';
   pendingRec = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
+  if (!(pendingRec && pendingRec.pid && pendingRec.rec && typeof pendingRec.rec === 'object')) pendingRec = null;
 } catch (e) {}
 if (!playerId) {
   playerId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
   try { localStorage.setItem(PID_KEY, playerId); } catch (e) {}
 }
 const lbScore = (dist, top) => Math.round((+dist || 0) + clamp(+top || 0, 0, MAX_SPEED) * 12);
+function runBaseScore(st) {
+  return Math.round((+st.distance || 0) + clamp(+st.topSpeed || 0, 0, MAX_SPEED) * 12 + Math.max(0, +st.overtakes || 0) * 5);
+}
+function liveScore() {
+  return Math.min(MAX_TOTAL_SCORE, Math.max(0, runBaseScore(state) + Math.max(0, Math.round(state.pickupScore || 0)) + Math.max(0, Math.round(state.stuntScore || 0))));
+}
 const escHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lbOnline = () => { try { return navigator.onLine !== false; } catch (e) { return true; } };
 const lbSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -2181,7 +3293,10 @@ function sanitizeRec(r, fallbackName) {
   const top = clamp(Math.round(+r.top || 0), 0, MAX_SPEED);
   const dist = Math.max(0, +r.dist || 0);
   const n = String(r.n || fallbackName || '玩家').trim().slice(0, 12) || '玩家';
-  const rec = { n, top, dist: +dist.toFixed(1), score: lbScore(dist, top), at: +r.at || Date.now() };
+  let score = Math.round(+r.score);
+  if (!isFinite(score) || score < 0) score = lbScore(dist, top);
+  score = Math.min(MAX_TOTAL_SCORE, Math.max(0, score));
+  const rec = { n, top, dist: +dist.toFixed(1), score, at: +r.at || Date.now() };
   return rec;
 }
 function sanitizePlayers(obj) {
@@ -2199,10 +3314,10 @@ function mergeLB(a, b) {
   for (const k of Object.keys(bb)) {
     const c = bb[k], o = out[k];
     if (!o) { out[k] = Object.assign({}, c); continue; }
-    const pick = lbScore(c.dist, c.top) > lbScore(o.dist, o.top) ? c : o;
+    const pick = c.score > o.score ? c : o;
     const other = pick === c ? o : c;
-    // 取更优一局并保留同一局的顶速/里程，避免拼出不一致数据；任何值都已被钳制 <=500
-    out[k] = { n: pick.n || other.n || '玩家', top: clamp(+pick.top || 0, 0, MAX_SPEED), dist: Math.max(0, +pick.dist || 0), score: lbScore(pick.dist, pick.top), at: pick.at || other.at || 0 };
+    // 取更优一局并保留同一局的顶速/里程/总分，避免拼出不一致数据；最高时速始终钳制 <=500
+    out[k] = { n: pick.n || other.n || '玩家', top: clamp(+pick.top || 0, 0, MAX_SPEED), dist: Math.max(0, +pick.dist || 0), score: Math.min(MAX_TOTAL_SCORE, Math.max(0, Math.round(+pick.score || 0))), at: pick.at || other.at || 0 };
   }
   return out;
 }
@@ -2215,13 +3330,14 @@ function loadLocalLB() {
 }
 function saveLocalLB() { try { localStorage.setItem(LB_KEY, JSON.stringify({ players: sanitizePlayers(lbPlayers) })); } catch (e) {} }
 function savePending() { try { if (pendingRec) localStorage.setItem(PENDING_KEY, JSON.stringify(pendingRec)); else localStorage.removeItem(PENDING_KEY); } catch (e) {} }
-function recordFor(pid, name, top, dist) {
+function recordFor(pid, name, top, dist, total) {
   const safeTop = clamp(Math.round(+top || 0), 0, MAX_SPEED);
   const safeDist = Math.max(0, +dist || 0);
-  const rec = sanitizeRec({ n: name || (lbPlayers[pid] && lbPlayers[pid].n) || '玩家', top: safeTop, dist: safeDist, at: Date.now() });
+  const rawScore = total == null || !isFinite(+total) ? lbScore(safeDist, safeTop) : +total;
+  const rec = sanitizeRec({ n: name || (lbPlayers[pid] && lbPlayers[pid].n) || '玩家', top: safeTop, dist: safeDist, score: rawScore, at: Date.now() });
   const score = rec.score;
   const cur = sanitizeRec(lbPlayers[pid]);
-  if (!cur || score >= lbScore(cur.dist, cur.top)) {
+  if (!cur || score >= cur.score) {
     lbPlayers[pid] = rec;
   } else if (name && cur.n !== name) cur.n = rec.n;
   saveLocalLB(); renderRank();
@@ -2229,8 +3345,7 @@ function recordFor(pid, name, top, dist) {
 function sortedLB() {
   return Object.keys(lbPlayers).map(k => {
     const r = sanitizeRec(lbPlayers[k]); return r ? Object.assign({ pid: k }, r) : null;
-  }).filter(p => p && (lbScore(p.dist, p.top) > 0 || p.dist > 0 || p.top > 0))
-    .map(p => Object.assign(p, { score: lbScore(p.dist, p.top) }))
+  }).filter(p => p && (p.score > 0 || p.dist > 0 || p.top > 0))
     .sort((a, b) => b.score - a.score || b.top - a.top || b.dist - a.dist);
 }
 function renderRank() {
@@ -2256,8 +3371,11 @@ function updateRankStatus() {
   let txt;
   if (lbSyncState === 'syncing') txt = '同步中… · 本机缓存 ' + rows.length + ' 条';
   else if (lbSyncState === 'ok') txt = '已同步 · ' + base;
-  else if (!lbOnline() || lbSyncState === 'offline') txt = '当前离线 · 显示本机 ' + rows.length + ' 条成绩；联网后会自动同步';
-  else if (lbSyncState === 'error') txt = '排行榜服务暂时连不上 · 显示本机缓存 ' + rows.length + ' 条';
+  else if (navigator.onLine === false || lbSyncState === 'offline') txt = '当前离线 · 显示本机 ' + rows.length + ' 条成绩；联网后会自动同步';
+  else if (lbSyncState === 'error') {
+    const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
+    txt = (to ? '排行榜响应超时' : '排行榜服务暂时连不上') + ' · 显示本机缓存 ' + rows.length + ' 条';
+  }
   else txt = base;
   st.textContent = txt;
   const rb = $('rankRetryBtn'); if (rb) rb.style.display = (lbSyncState === 'error' || lbSyncState === 'offline') ? '' : 'none';
@@ -2296,32 +3414,19 @@ async function lbReadUrl(url, timeout) {
   if (!p) throw new Error('排行榜数据无效');
   return p;
 }
-/* 多路读取：直连主存储（2 次指数退避重试）→ 备用 CORS 代理并行回退 */
+/* 读取：直连主存储（15s 超时，2 次重试退避 600ms/1500ms）；已移除失效代理，避免 4 秒误判失败 */
 async function readRemoteLB() {
   if (!lbOnline()) throw offlineErr();
   let lastErr = null;
-  for (let k = 0; k < 2; k++) {
+  for (let k = 0; k < 3; k++) {
     try { return await lbReadUrl(LB_URL + '?t=' + Date.now(), LB_TIMEOUT); }
     catch (e) {
       lastErr = e;
       if (!lbOnline()) throw offlineErr();
-      if (k === 0) await lbSleep(450);
+      if (k < 2) await lbSleep(LB_RETRY_DELAYS[k]);
     }
   }
-  const proxied = [
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(LB_URL + '?t=' + Date.now()),
-    'https://test.cors.workers.dev/?' + LB_URL + '?t=' + Date.now()
-  ];
-  const attempts = proxied.map(u => lbReadUrl(u, 5000));
-  try {
-    if (Promise.any) return await Promise.any(attempts);
-    return await new Promise((resolve, reject) => {
-      let left = attempts.length; attempts.forEach(pr => pr.then(resolve, err => { lastErr = err; if (--left === 0) reject(lastErr); }));
-    });
-  } catch (e) {
-    if (!lbOnline()) throw offlineErr();
-    throw (e && e.errors && e.errors.length ? e.errors[e.errors.length - 1] : (lastErr || e));
-  }
+  throw lastErr || new Error('排行榜服务暂时连不上');
 }
 /* 多路写入：主存储 3 次指数退避重试，写入前后均清洗并再次钳制 500 */
 async function putLB() {
@@ -2337,7 +3442,7 @@ async function putLB() {
     } catch (e) {
       lastErr = e;
       if (!lbOnline()) throw offlineErr();
-      if (k < 2) await lbSleep(500 * Math.pow(2, k));
+      if (k < 2) await lbSleep(LB_RETRY_DELAYS[k]);
     }
   }
   throw lastErr || new Error('写入失败');
@@ -2351,8 +3456,9 @@ function allSync(reason) {
 }
 async function runAllSync(reason) {
   lbBusy = true;
-  const hadPending = !!(pendingRec && pendingRec.pid);
+  const hadPending = !!(pendingRec && pendingRec.pid && pendingRec.rec);
   const wasSubmit = reason === 'submit';
+  lbLastErr = null;
   lbSyncState = 'syncing';
   updateRankStatus(); syncButtons();
   if (wasSubmit) { setSubmitHint('正在同步全网排行榜…', ''); setSubmitRetry(false); }
@@ -2366,6 +3472,7 @@ async function runAllSync(reason) {
       if (safe) lbPlayers[pr.pid] = mergeLB({ [pr.pid]: lbPlayers[pr.pid] || {} }, { [pr.pid]: safe })[pr.pid];
     }
     saveLocalLB(); renderRank();
+    if (wasSubmit) setSubmitHint('正在同步全网排行榜…（读取远端并写入本局总分）', '');
     if (hadPending || hadAnomaly) {
       await putLB();
       pendingRec = null; savePending(); saveLocalLB();
@@ -2379,11 +3486,14 @@ async function runAllSync(reason) {
     }
     return true;
   } catch (e) {
-    const off = !lbOnline() || (e && e.code === 'offline');
+    lbLastErr = e;
+    const off = navigator.onLine === false || (e && e.code === 'offline');
+    const isTimeout = !!(e && (e.timeout || /超时/.test(e.message || '')));
     lbSyncState = off ? 'offline' : 'error';
     updateRankStatus(); syncButtons();
     if (wasSubmit || hadPending) {
       if (off) setSubmitHint('当前离线，本机成绩已保存；联网后会自动同步', 'err');
+      else if (isTimeout) setSubmitHint('排行榜响应超时，本机成绩已保存 · 请点「重试同步」', 'err');
       else setSubmitHint('排行榜服务暂时连不上，本机成绩已保存 · 请点「重试同步」', 'err');
       setSubmitRetry(true);
     }
@@ -2399,11 +3509,15 @@ async function fetchLB() {
   return lbPlayers;
 }
 async function retrySync() {
-  const hadPending = !!(pendingRec && pendingRec.pid);
+  const hadPending = !!(pendingRec && pendingRec.pid && pendingRec.rec);
   const ok = await allSync(hadPending ? 'submit' : 'fetch');
   if (!ok) {
     if (hadPending) {
-      setSubmitHint(lbSyncState === 'offline' ? '当前离线，本机成绩已保存；联网后会自动同步' : '排行榜服务暂时连不上，本机成绩已保存 · 请稍后再点「重试同步」', 'err');
+      if (navigator.onLine === false || lbSyncState === 'offline') setSubmitHint('当前离线，本机成绩已保存；联网后会自动同步', 'err');
+      else {
+        const to = !!(lbLastErr && (lbLastErr.timeout || /超时/.test(lbLastErr.message || '')));
+        setSubmitHint((to ? '排行榜响应超时' : '排行榜服务暂时连不上') + '，本机成绩已保存 · 请稍后再点「重试同步」', 'err');
+      }
       setSubmitRetry(true);
     }
   }
@@ -2419,17 +3533,20 @@ async function submitScore(auto) {
   playerName = nm;
   try { localStorage.setItem(NAME_KEY, playerName); } catch (e) {}
   if (inp) inp.value = playerName;
-  const s = state.crashStats || { top: state.topSpeed, dist: state.distance };
-  recordFor(playerId, playerName, s.top, s.dist);
-  const rec = sanitizeRec(Object.assign({}, lbPlayers[playerId], { n: playerName, top: clamp(Math.round(+s.top || 0), 0, MAX_SPEED), dist: Math.max(0, +s.dist || 0), at: Date.now() }));
+  const s = state.crashStats || { top: state.topSpeed, dist: state.distance, score: liveScore() };
+  const sScore = s.score == null ? liveScore() : s.score;
+  recordFor(playerId, playerName, s.top, s.dist, sScore);
+  const rec = sanitizeRec(Object.assign({}, lbPlayers[playerId], { n: playerName, top: clamp(Math.round(+s.top || 0), 0, MAX_SPEED), dist: Math.max(0, +s.dist || 0), score: sScore, at: Date.now() }));
   lbPlayers[playerId] = rec;
   pendingRec = { pid: playerId, rec };
   savePending(); saveLocalLB(); renderRank();
+  if (!auto) setSubmitHint('正在同步全网排行榜…', '');
+  setSubmitRetry(false);
   return await allSync('submit');
 }
 function onRunEnd() {
   const s = state.crashStats; if (!s) return;
-  recordFor(playerId, playerName || '玩家', s.top, s.dist);
+  recordFor(playerId, playerName || '玩家', s.top, s.dist, s.score == null ? liveScore() : s.score);
   $('playerName').value = playerName;
   if (playerName) { submitScore(true).catch(() => {}); }
   else { setSubmitHint('输入昵称并点「记录成绩」，即可把本局最佳成绩记入全网排行榜', ''); setSubmitRetry(false); }
@@ -2439,7 +3556,9 @@ function openRank() {
   $('rankNameInput').value = playerName;
   $('rankOverlay').classList.add('show');
   renderRank();
-  fetchLB().catch(() => {});
+  // 每次打开排行榜：若存在待同步成绩，自动补传，否则读取最新榜单
+  if (pendingRec && pendingRec.pid && pendingRec.rec) retrySync().catch(() => {});
+  else fetchLB().catch(() => {});
 }
 function closeRank() { $('rankOverlay').classList.remove('show'); }
 function saveRankName() {
@@ -2448,7 +3567,7 @@ function saveRankName() {
   playerName = nm; try { localStorage.setItem(NAME_KEY, playerName); } catch (e) {}
   const cur = lbPlayers[playerId];
   if (cur) {
-    cur.n = playerName; cur.score = lbScore(cur.dist, cur.top); saveLocalLB(); renderRank();
+    cur.n = playerName; cur.score = sanitizeRec(cur).score; saveLocalLB(); renderRank();
     pendingRec = { pid: playerId, rec: sanitizeRec(cur) }; savePending();
     allSync('name');
   }
@@ -2492,6 +3611,9 @@ function startRun(resetBestOverlay) {
   state.env = { tint: ENV_DEFAULT.tint.slice(), fog: ENV_DEFAULT.fog, bright: ENV_DEFAULT.bright, cloud: ENV_DEFAULT.cloud, warm: ENV_DEFAULT.warm };
   state.scrape = 0; state.railSide = 0; state.railTilt = 0; state.scrapeT = 0; state.scrapeWarnAt = -9;
   state.susp = 0; state.suspV = 0; state.landT = 9; state.jumps = 0; state.jumpBonus = 0; state.particles = []; state.sparkAcc = 0;
+  state.pickupScore = 0; state.stuntScore = 0; state.pickupCombo = 0; state.pickupComboT = -9; state.pickupMaxCombo = 0;
+  state.stuntCaps = { jump: 0, near: 0, tunnel: 0 }; state.stuntJumpScore = 0; state.nearBonus = 0; state.tunnelBonus = 0;
+  state.tunnelRunT = 0; state.tunnelStuntOn = false; state.scorePops = []; state.bursts = [];
   state.crashStats = null;
   $('cruiseBtn').classList.remove('on'); updateCruiseLabel();
   $('startOverlay').classList.remove('show');
@@ -2508,6 +3630,7 @@ function startRun(resetBestOverlay) {
     window.__deskHintT = setTimeout(() => dh.classList.add('hide'), 4200);
   }
   resetTraffic();
+  resetPickups();
   Sound.ensure();
   lastFrame = performance.now();
   // 首次进入只给左上角小提示，约 2 秒后自动淡出；不在屏幕中央放任何大提示框
@@ -2529,7 +3652,11 @@ function crash(reason) {
   state.crashReason = reason || 'car';
   state.crashT = 0; state.crashDir = state.steer >= 0 ? 1 : -1;
   state.crashAt = performance.now();
-  state.crashStats = { dist: state.distance, top: state.topSpeed, pass: state.overtakes, near: state.nearMisses };
+  const cBase = runBaseScore(state), cPick = Math.min(MAX_TOTAL_SCORE, state.pickupScore || 0), cStunt = Math.min(MAX_TOTAL_SCORE, state.stuntScore || 0);
+  const cScore = Math.min(MAX_TOTAL_SCORE, cBase + cPick + cStunt);
+  state.crashStats = { dist: state.distance, top: state.topSpeed, pass: state.overtakes, near: state.nearMisses, base: cBase, pickup: cPick, stunt: cStunt, score: cScore, reward: 0 };
+  // 结算瞬间入账“可用积分”钱包（只入账一次；不扣排行榜历史最高；失败回归不重复入账）
+  state.crashStats.reward = bankRunReward(cScore);
   state.shake = 1.35;
   state.speed = Math.min(state.speed, 50);
   saveBest();
@@ -2549,6 +3676,13 @@ function crash(reason) {
     $('crashTop').textContent = fmtInt(s.top);
     $('crashPass').textContent = s.pass;
     $('crashNear').textContent = s.near;
+    const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    setTxt('crashScore', fmtInt(s.score == null ? 0 : s.score));
+    setTxt('crashBase', fmtInt(s.base || 0));
+    setTxt('crashPick', '+' + fmtInt(s.pickup || 0));
+    setTxt('crashStunt', '+' + fmtInt(s.stunt || 0));
+    const cb = $('crashBank'); if (cb) cb.innerHTML = s.reward > 0 ? ('本局积分 <b>+' + fmtInt(s.reward) + '</b> 已存入可用积分钱包 · 当前余额 <b>' + fmtInt(garage.wallet) + '</b> · 车库消费只扣钱包、不影响排行榜最高分') : '本局未获得新积分 · 当前可用积分 <b>' + fmtInt(garage.wallet) + '</b>';
+    updateWalletUI();
     $('crashOverlay').classList.add('show');
     $('flash').classList.remove('on');
     onRunEnd();
@@ -2585,11 +3719,21 @@ $('rankCloseBtn').addEventListener('click', closeRank);
 $('rankRefreshBtn').addEventListener('click', () => { fetchLB().catch(() => {}); });
 $('rankRetryBtn') && $('rankRetryBtn').addEventListener('click', () => { retrySync(); });
 $('retrySyncBtn') && $('retrySyncBtn').addEventListener('click', () => { retrySync(); });
-window.addEventListener('online', () => { if (pendingRec || lbSyncState === 'offline' || lbSyncState === 'error') { const had = !!pendingRec; allSync(had ? 'submit' : 'fetch'); } });
-window.addEventListener('offline', () => { lbSyncState = 'offline'; updateRankStatus(); syncButtons(); });
+window.addEventListener('online', () => { if (pendingRec || lbSyncState === 'offline' || lbSyncState === 'error') retrySync(); });
+window.addEventListener('offline', () => { if (navigator.onLine === false) { lbSyncState = 'offline'; updateRankStatus(); syncButtons(); } });
+document.addEventListener('visibilitychange', () => {
+  // 微信/手机切回前台：若本机仍有待同步成绩，立即自动补传（不阻塞 UI）
+  if (document.visibilityState === 'visible' && pendingRec && pendingRec.pid && pendingRec.rec && !lbBusy) retrySync();
+});
+window.addEventListener('pageshow', () => {
+  if (pendingRec && pendingRec.pid && pendingRec.rec && !lbBusy) setTimeout(() => retrySync(), 400);
+});
+// 启动后自动检查待同步成绩（微信重开后 pendingRec 从 localStorage 恢复，自动补传不丢）
+setTimeout(() => { if (pendingRec && pendingRec.pid && pendingRec.rec && !lbBusy) retrySync(); }, 900);
 $('rankSaveName').addEventListener('click', saveRankName);
 $('rankOverlay').addEventListener('click', e => { if (e.target === $('rankOverlay')) closeRank(); });
 $('cruiseOverlay').addEventListener('click', e => { if (e.target === $('cruiseOverlay')) closeCruisePanel(true); });
+initShopUI();
 
 let hudCache = {};
 function setText(id, txt) { if (hudCache[id] !== txt) { hudCache[id] = txt; $(id).textContent = txt; } }
@@ -2608,6 +3752,14 @@ function updateHUD(force) {
   setText('topValSmall', '最高 ' + fmtInt(state.topSpeed));
   setText('passVal', fmtInt(state.overtakes));
   setText('nearVal', fmtInt(state.nearMisses));
+  setText('scoreVal', fmtInt(liveScore()));
+  const cl = $('comboLive');
+  if (cl) {
+    const cb = state.pickupCombo || 0;
+    const ct = cb >= 2 ? ('×' + (1 + Math.min(.5, (cb - 1) * .10)).toFixed(1) + ' 连击') : '';
+    if (hudCache.combo !== ct) { hudCache.combo = ct; cl.textContent = ct; cl.classList.toggle('on', !!ct); }
+  }
+  const wv = $('walletVal'); if (wv && hudCache.wallet !== garage.wallet) { hudCache.wallet = garage.wallet; wv.textContent = fmtInt(garage.wallet); }
 }
 
 /* ============================================================
@@ -2638,6 +3790,7 @@ function update(dt, now) {
     state.steer *= Math.pow(.02, dt);
     state.shake *= Math.pow(.02, dt);
   } else if (state.mode === 'running') {
+    const mdStats = (currentCfg().model && currentCfg().model.stats) || { accel: 1, handling: 1, brake: 1, stability: 1 };
     const keyThr = down('throttle'), brk = down('brake');
     const ct = state.cruiseTarget;
     const fixedCruise = state.cruise && ct != null && !keyThr && !brk;
@@ -2645,14 +3798,14 @@ function update(dt, now) {
     if (fixedCruise) {
       // 定速巡航：自动收放油门，把车速锁在设定的固定码数（≤500）；拧油门/刹车仍可手动接管
       const err = Math.min(MAX_SPEED, ct) - state.speed;
-      if (Math.abs(err) > 1.0) state.speed += clamp(err * 2.4, -170, 150) * dt;
+      if (Math.abs(err) > 1.0) state.speed += clamp(err * 2.4, -170 * mdStats.brake, 150 * mdStats.accel) * dt;
       else state.speed += err * 4.0 * dt + (Math.abs(err) > .05 ? Math.sign(err) * 10 * dt : 0);
     } else if (thr) {
       // 最高 500 km/h 硬上限：接近 500 时加速度平滑收敛，到达 500 即封顶不再上涨
-      const a = (35 / (1 + state.speed / 620) + 4.6) * Math.max(.20, clamp((MAX_SPEED - state.speed) / 9, 0, 1));
+      const a = (35 / (1 + state.speed / 620) + 4.6) * mdStats.accel * Math.max(.20, clamp((MAX_SPEED - state.speed) / 9, 0, 1));
       state.speed += a * dt;
     } else if (brk) {
-      state.speed -= (72 + state.speed * 0.035) * dt;
+      state.speed -= (72 + state.speed * 0.035) * mdStats.brake * dt;
     } else {
       state.speed -= (9 + state.speed * 0.028) * dt;
     }
@@ -2664,7 +3817,7 @@ function update(dt, now) {
     let target = ((down('right') ? 1 : 0) - (down('left') ? 1 : 0)) * moveK;
     state.steer += (target - state.steer) * Math.min(1, dt * 10.5);
     if (Math.abs(state.steer) < .002) state.steer = 0;
-    const latSpeed = (11.6 + Math.min(3.2, state.speed * 0.0035)) * moveK;
+    const latSpeed = (11.6 + Math.min(3.2, state.speed * 0.0035)) * mdStats.handling * moveK;
     state.bikeX += state.steer * latSpeed * dt;
     // 两侧护栏：世界坐标与渲染护栏共用 RAIL_X / BIKE_HALF_W，车身真正接触才触发刮擦（不判死）
     let hitRail = 0;
@@ -2689,38 +3842,53 @@ function update(dt, now) {
     if (state.air) {
       const a = state.air;
       a.vy -= 16.5 * dt; a.h += a.vy * dt; a.t += dt;
+      a.maxH = Math.max(a.maxH || 0, a.h);
       state.speed *= Math.pow(.90, dt); // 滞空轻微风阻，制造减速感
       state.shake *= Math.pow(.4, dt);
       if (a.h <= 0) {
-        const airTime = a.t;
+        const airTime = a.t, maxH = Math.max(0, a.maxH || 0), airDist = Math.max(0, state.distance - (a.d0 == null ? state.distance : a.d0));
         state.air = null; state.landT = 0;
         state.susp = 15; state.suspV = 5.2; // 落地压缩悬挂 -> 回弹
         state.shake = Math.max(state.shake, .82);
-        state.jumps++; state.jumpBonus += 100;
+        state.jumps++;
+        const rawJump = 120 + airTime * 95 + maxH * 85 + airDist * 0.18;
+        let jumpGain = clamp(Math.round(rawJump), 120, 650);
+        const jumpRemain = Math.max(0, STUNT_CAPS.jump - (state.stuntCaps.jump || 0));
+        jumpGain = Math.min(jumpGain, jumpRemain);
+        if (jumpGain > 0) {
+          state.stuntCaps.jump += jumpGain; state.stuntJumpScore = (state.stuntJumpScore || 0) + jumpGain; state.stuntScore = Math.min(MAX_TOTAL_SCORE, state.stuntScore + jumpGain);
+          state.jumpBonus = state.stuntJumpScore;
+          addScoreFx('+' + jumpGain + ' 飞跃落地', 'stunt');
+        }
         spawnParticles('land', quality.preset.particles || 18);
         Sound.land();
-        showToast('飞跃成功 +100', '滞空 ' + airTime.toFixed(2) + 's · 落地减震 OK · 累计 +' + state.jumpBonus, 'warm', 1500);
+        showToast(jumpGain > 0 ? ('飞跃落地 +' + jumpGain) : '飞跃落地 · 特技分已达上限', '滞空 ' + airTime.toFixed(2) + 's · 高度 ' + maxH.toFixed(2) + 'm · 距离 ' + Math.round(airDist) + 'm · 累计 +' + fmtInt(state.stuntJumpScore || 0), 'warm', 1500);
       }
     }
     // 悬挂减震弹簧（落地/压弯/高速颠簸）
     state.suspV += (-state.susp * 125 - state.suspV * 14) * dt;
     state.susp += state.suspV * dt;
-    // 微粒：火花 / 落地尘
+    // 微粒：火花 / 落地尘 / 拾取爆闪
     for (const pt of state.particles) { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += pt.grav * dt; pt.vx *= Math.pow(.55, dt); pt.life -= dt; }
-    if (state.particles.length > 140) state.particles.splice(0, state.particles.length - 140);
+    if (state.particles.length > 180) state.particles.splice(0, state.particles.length - 180);
     if (state.particles.length) state.particles = state.particles.filter(pt => pt.life > 0);
+    for (const b of state.bursts || []) b.life -= dt;
+    if (state.bursts && state.bursts.length) state.bursts = state.bursts.filter(b => b.life > 0);
+    for (const q of state.scorePops || []) q.life -= dt;
+    if (state.scorePops && state.scorePops.length) state.scorePops = state.scorePops.filter(q => q.life > 0);
     state.speed = clamp(state.speed, 0, MAX_SPEED);
     // 里程
     const oldDist = state.distance;
     state.distance += state.speed / 3.6 * dt;
     state.time += dt;
-    state.shake *= Math.pow(.06, dt);
+    state.shake *= Math.pow(.06 / Math.max(.82, mdStats.stability), dt);
     // 里程碑提示
     const ms = state.milestones;
     if (state.speed >= 225 && !ms.m225) { ms.m225 = 1; showToast('已突破 225 km/h', '最高 500 km/h · 继续加速', 'warm'); state.shake = Math.max(state.shake, .20); }
     if (state.speed >= 350 && !ms.m350) { ms.m350 = 1; showToast('350 km/h 达成', '最高 500 km/h · 还能更快', 'warm'); state.shake = Math.max(state.shake, .20); }
     if (state.speed >= 450 && !ms.m450) { ms.m450 = 1; showToast('450 km/h', '还差 50 km/h 到满格', 'warm'); state.shake = Math.max(state.shake, .22); }
     if (state.speed >= 499.8 && !ms.m500) { ms.m500 = 1; showToast('500 km/h 极速达成', '最高 500 km/h · 已到达满格', 'warm', 1600); state.shake = Math.max(state.shake, .24); }
+    updatePickups(oldDist, dt);
     updateTraffic(dt, oldDist);
     const znAt = zoneAt(state.distance);
     // 纯里程主控、四场景固定顺序循环：0–1.4 city → 1.4–3.1 beach → 3.1–5.3 mountain → 5.3–7.6 country → 回到 city。
@@ -2757,6 +3925,25 @@ function update(dt, now) {
     if (tunOn && !state.tunnelOn) showToast('进入穿山隧道 · 大灯自动开启', 'AUTO HEADLIGHT ON · 隧道内保持车道', 'warm', 1200);
     if (!tunOn && state.tunnelOn) showToast('驶出隧道 · 恢复自然光', 'AUTO HEADLIGHT OFF · 大灯随环境自动调节', 'warm', 1200);
     state.tunnelOn = tunOn;
+    // 隧道疾驰特技：保持 ≥280 km/h，每 0.8 秒 +6~+16，单项累计上限 900
+    if (state.tunnelOn && state.speed >= 280) {
+      if (!state.tunnelStuntOn) {
+        state.tunnelStuntOn = true;
+        showToast('隧道疾驰加分 · 保持 ≥280 km/h', '每 0.8 秒 +6~+16 特技分 · 累计上限 900', 'warm', 1300);
+      }
+      state.tunnelRunT = (state.tunnelRunT || 0) + dt;
+      while (state.tunnelRunT >= TUNNEL_STUNT_INTERVAL) {
+        state.tunnelRunT -= TUNNEL_STUNT_INTERVAL;
+        const remain = Math.max(0, STUNT_CAPS.tunnel - (state.stuntCaps.tunnel || 0));
+        const gain = Math.min(remain, clamp(Math.round(6 + (state.speed - 280) / 220 * 10), 6, 16));
+        if (gain > 0) {
+          state.stuntCaps.tunnel += gain; state.tunnelBonus = (state.tunnelBonus || 0) + gain; state.stuntScore = Math.min(MAX_TOTAL_SCORE, state.stuntScore + gain);
+          addScoreFx('+' + gain + ' 隧道疾驰', 'tunnel'); Sound.stunt('tunnel');
+        }
+      }
+    } else {
+      state.tunnelStuntOn = false; state.tunnelRunT = 0;
+    }
   } else if (state.mode === 'crash') {
     state.crashT += dt;
     state.speed *= Math.pow(.025, dt);
@@ -5095,9 +6282,12 @@ function drawThirdPerson(now, crashMode) {
   const baseY = H * .915 + bob + susp * 1.5 * bs - (state.air ? state.air.h * 36 * bs : 0);
   const cx = view.cx + state.steer * W * .035 + (state.railTilt || 0) * W * .012;
   const lean = state.steer * .34 + (state.railTilt || 0) * .46 + Math.sin(t * 2.1) * .008;
+  const cfgNow = currentCfg();
   const rear = IMG.bike_rear, side = IMG.bike_side;
   const rearReady = !!(rear && rear.complete && rear.naturalWidth);
   const sideReady = !!(side && side.complete && side.naturalWidth);
+  const rearSpr = rearReady ? buildColorizedSprite('bike_rear', rear, cfgNow) : null;
+  const sideSpr = sideReady ? buildColorizedSprite('bike_side', side, cfgNow) : null;
   // 地面投影
   ctx.save();
   const airFade = clamp(1 - (state.air ? state.air.h : 0) * .18, .32, 1);
@@ -5112,10 +6302,12 @@ function drawThirdPerson(now, crashMode) {
     ctx.scale(bs * (1 - Math.min(.28, ct * .42)), bs * (1 - Math.min(.28, ct * .42)));
     if (sideReady) {
       const uh = 500, uw = uh * side.naturalWidth / side.naturalHeight;
-      ctx.drawImage(side, -uw / 2, -uh + 10, uw, uh);
+      ctx.drawImage(sideSpr || side, -uw / 2, -uh + 10, uw, uh);
+      if (sideSpr) drawModelKit(ctx, cfgNow.model.kit, uw, uh, cfgNow.paint);
     } else if (rearReady) {
       const uh = 520, uw = uh * rear.naturalWidth / rear.naturalHeight;
-      ctx.drawImage(rear, -uw / 2, -uh + 10, uw, uh);
+      ctx.drawImage(rearSpr || rear, -uw / 2, -uh + 10, uw, uh);
+      if (rearSpr) drawModelKit(ctx, cfgNow.model.kit, uw, uh, cfgNow.paint);
     } else {
       drawThirdPersonBike(t, true);
       ctx.save(); ctx.translate(0, -176); drawRiderFigure(ctx, t, true, dir); ctx.restore();
@@ -5138,7 +6330,8 @@ function drawThirdPerson(now, crashMode) {
   if (rearReady) {
     // 写实仿赛整车 + 皮衣全盔骑手（透明底高清素材）：后轮着地于 baseY，随转向/悬挂/腾空整体运动
     const uh = 548, uw = uh * rear.naturalWidth / rear.naturalHeight;
-    ctx.drawImage(rear, -uw / 2, -uh + 6, uw, uh);
+    ctx.drawImage(rearSpr || rear, -uw / 2, -uh + 6, uw, uh);
+    if (rearSpr) drawModelKit(ctx, cfgNow.model.kit, uw, uh, cfgNow.paint);
     // 随环境/速度的轻微冷暖受光（叠加而非覆盖素材细节）
     const lightK = clamp(.16 + (state.dayMix || 0) * .10 + (state.duskMix || 0) * .20, 0, .4);
     const spK = clamp(sp / 500, 0, 1);
@@ -5226,9 +6419,65 @@ function drawThirdPersonBike(t, crashed) {
     g.beginPath(); g.moveTo(-36, -164); g.quadraticCurveTo(-58, -132, -54, -102); g.stroke();
   }
 }
+function shopCss(c, a, mixW, mixB) {
+  let r = c[0], g = c[1], b = c[2];
+  if (mixW) { r += (255 - r) * mixW; g += (255 - g) * mixW; b += (255 - b) * mixW; }
+  if (mixB) { r *= (1 - mixB); g *= (1 - mixB); b *= (1 - mixB); }
+  return `rgba(${Math.round(r)},${Math.round(g)},${Math.round(b)},${a == null ? 1 : a})`;
+}
+/* 第一视角真实手套/袖口：握把处可见的护块手套 + 骑行服袖口（随装备换色，布局不挡视野中心） */
+function drawRiderGlove(g, cx, cy, gw, gh, side, cfg) {
+  const gc = shopRgb(cfg.glove.color), gac = cfg.glove.accent, sc = shopRgb(cfg.suit.color), sac = cfg.suit.accent;
+  g.save(); g.translate(cx, cy); g.rotate(side * .13);
+  // 骑行服袖口：从画面下缘伸向手腕（外下侧）
+  const sx = side * gw * .10;
+  g.beginPath(); g.moveTo(sx - gw * .42, gh * .10); g.lineTo(sx + gw * .42, gh * .03); g.lineTo(sx + gw * .70, gh * 1.95); g.lineTo(sx - gw * .62, gh * 2.05); g.closePath();
+  const sg = g.createLinearGradient(-gw * .5, gh * .1, gw * .5, gh * 1.6);
+  sg.addColorStop(0, shopCss(sc, 1, .16)); sg.addColorStop(.45, shopCss(sc, 1, .04)); sg.addColorStop(1, shopCss(sc, 1, 0, .45));
+  g.fillStyle = sg; g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = Math.max(1.2, gw * .028); g.stroke();
+  g.strokeStyle = shopCss(shopRgb(sac), .92); g.lineWidth = Math.max(1.8, gw * .055); g.beginPath(); g.moveTo(sx - gw * .32, gh * .42); g.lineTo(sx + gw * .36, gh * .33); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = Math.max(1, gw * .022); g.beginPath(); g.moveTo(sx - gw * .27, gh * .54); g.lineTo(sx + gw * .34, gh * .46); g.stroke();
+  // 投影
+  g.fillStyle = 'rgba(0,0,0,.34)'; g.beginPath(); g.ellipse(-side * gw * .02, gh * .18, gw * .50, gh * .48, 0, 0, TAU); g.fill();
+  // 手掌 + 手指（俯视握把）：主色渐变保留高光
+  const pg = g.createLinearGradient(-gw * .5, -gh * .6, gw * .42, gh * .55);
+  pg.addColorStop(0, shopCss(gc, 1, .34)); pg.addColorStop(.28, shopCss(gc, 1, .12)); pg.addColorStop(.62, shopCss(gc, 1, 0)); pg.addColorStop(1, shopCss(gc, 1, 0, .48));
+  g.fillStyle = pg; rr(g, -gw * .48, -gh * .56, gw * .98, gh * 1.02, gw * .23); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.62)'; g.lineWidth = Math.max(1.3, gw * .032); rr(g, -gw * .48, -gh * .56, gw * .98, gh * 1.02, gw * .23); g.stroke();
+  // 四指（卷握把的圆柱指节）
+  for (let i = 0; i < 4; i++) {
+    const fx = -gw * .39 + i * gw * .225, fy = gh * .26 + Math.abs(i - 1.5) * gh * .03;
+    const fg = g.createLinearGradient(fx, fy, fx + gw * .2, fy + gh * .3);
+    fg.addColorStop(0, shopCss(gc, 1, .22)); fg.addColorStop(.55, shopCss(gc, 1, .02)); fg.addColorStop(1, shopCss(gc, 1, 0, .5));
+    g.fillStyle = fg; rr(g, fx, fy, gw * .20, gh * .34, gw * .075); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,.52)'; g.lineWidth = Math.max(1, gw * .026); rr(g, fx, fy, gw * .20, gh * .34, gw * .075); g.stroke();
+    g.fillStyle = shopCss(gc, .55, .55); rr(g, fx + gw * .025, fy + gh * .035, gw * .15, gh * .055, gw * .03); g.fill(); // 指背高光
+  }
+  // 拇指（内侧）
+  g.save(); g.rotate(-side * .48); const tg = g.createLinearGradient(-gw * .2, 0, gw * .25, gh * .4);
+  tg.addColorStop(0, shopCss(gc, 1, .24)); tg.addColorStop(1, shopCss(gc, 1, 0, .42)); g.fillStyle = tg; rr(g, side * gw * .32, -gh * .48, gw * .26, gh * .58, gw * .12); g.fill(); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = Math.max(1, gw * .026); rr(g, side * gw * .32, -gh * .48, gw * .26, gh * .58, gw * .12); g.stroke(); g.restore();
+  // 碳纤护块 / 指关节护壳 + 涂装色饰线
+  g.fillStyle = 'rgba(8,11,13,.86)'; rr(g, -gw * .38, -gh * .48, gw * .72, gh * .32, gw * .10); g.fill();
+  g.fillStyle = shopCss(shopRgb(gac), .9); rr(g, -gw * .34, -gh * .45, gw * .64, gh * .065, gw * .03); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.28)'; rr(g, -gw * .33, -gh * .39, gw * .56, gh * .05, gw * .025); g.fill();
+  g.fillStyle = shopCss(gc, .95, .48); g.beginPath(); g.ellipse(-side * gw * .16, gh * .06, gw * .16, gh * .15, -.25, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = Math.max(1, gw * .022); g.stroke();
+  g.restore();
+}
+function drawCockpitGloves(g, dw, dh, portraitMode, cfg) {
+  const w = portraitMode ? dw * .105 : dw * .070;
+  const h = portraitMode ? dh * .070 : dh * .082;
+  const lx = portraitMode ? -dw * .32 : -dw * .285, rx = portraitMode ? dw * .32 : dw * .285;
+  const y = portraitMode ? -dh * .335 : -dh * .305;
+  drawRiderGlove(g, lx, y, w, h, -1, cfg);
+  drawRiderGlove(g, rx, y, w, h, 1, cfg);
+}
 function drawCockpit(now) {
   const ci = portrait ? IMG.cockpit_portrait : IMG.cockpit_wide;
   if (!ci || !ci.complete || !ci.naturalWidth) { drawCockpitProcedural(now); return; }
+  const cfgNow = currentCfg();
+  const ciSpr = buildColorizedSprite(portrait ? 'cockpit_portrait' : 'cockpit_wide', ci, cfgNow);
   const t = now / 1000;
   const run = state.mode === 'running' || state.mode === 'crash';
   const vib = run ? clamp(state.speed / 1800, 0, 1) : 0;
@@ -5247,7 +6496,9 @@ function drawCockpit(now) {
   ctx.rotate(lean * (1 - airK * .6) + (state.air ? Math.sin(t * 4.2) * .012 * airK : 0));
   const cscale = 1 - airK * .07;
   ctx.scale(cscale, cscale);
-  ctx.drawImage(ci, -dw / 2, -dh, dw, dh);
+  ctx.drawImage(ciSpr || ci, -dw / 2, -dh, dw, dh);
+  drawCockpitKit(ctx, cfgNow.model.kit, dw, dh, portrait, cfgNow.paint);
+  drawCockpitGloves(ctx, dw, dh, portrait, cfgNow);
   // 动态时速写入素材 TFT（按素材内真实仪表坐标同一比例映射；遮住素材静态数字避免重影）
   const tf = portrait ? { x: .517, y: .627, w: .135, h: .052 } : { x: .493, y: .577, w: .100, h: .076 };
   const sx = (tf.x - .5) * dw, sy = -dh + tf.y * dh, sw = tf.w * dw, sh = tf.h * dh;
@@ -5432,6 +6683,17 @@ function drawTunnelLighting(now) {
 }
 
 function drawParticles(now) {
+  // 拾取爆闪圆环（金币/星币）
+  for (const b of state.bursts || []) {
+    const k = clamp(b.life / b.max, 0, 1), e = 1 - k;
+    const rad = Math.max(8, b.r1 * Math.min(W, H) * (0.25 + .75 * e));
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    ctx.strokeStyle = `rgba(${b.col},${.72 * k})`; ctx.lineWidth = Math.max(1.6, rad * .075);
+    ctx.beginPath(); ctx.arc(b.x * W, b.y * H, rad, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = `rgba(${b.col},${.34 * k})`; ctx.lineWidth = Math.max(1, rad * .035);
+    ctx.beginPath(); ctx.arc(b.x * W, b.y * H, rad * .66, 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
   // 落地尘土/火花粒子（归一化屏幕坐标，随窗口自适应）
   const ps = state.particles || [];
   for (const pt of ps) {
@@ -5493,6 +6755,7 @@ function render(now) {
   applyPhotoTextures();
   drawEnvGrade();
   drawTunnelLighting(now);
+  drawPickups(now); // 路面金币/星币：在隧道压暗与头灯光束之后、车流之前绘制，洞内自发光清晰可见
   drawTraffic();
   if (state.mode === 'crash' || state.viewMode === 'tp') drawThirdPerson(now, state.mode === 'crash');
   else drawCockpit(now);
@@ -5608,6 +6871,10 @@ window.__game = {
   isDown: down,
   openRank, fetchLB, submitScore, openCruisePanel, applyCruise, drawFlatbed3D,
   getLB: () => ({ players: lbPlayers, pid: playerId }),
+  pickups, garage, shopCatalog: SHOP_CATALOG, currentCfg, openShop, closeShop, renderShop,
+  equip: equipShopItem, bankRunReward, liveScore, STUNT_CAPS,
+  pickupSpawn: (s, lane, kind, value) => { const p = { id: 90000 + pickups.length, s, x: LANES[lane], lane, kind: kind || 'coin', value: value || 10, seed: 1, taken: false, takenT: 0, phase: .2 }; pickups.push(p); return p; },
+  zoneAt: (d) => { const z = zoneAt(d); return { n: z.n, label: z.label, tunnel: ((((d % LOOP) + LOOP) % LOOP) >= TUN_A - 60 && (((d % LOOP) + LOOP) % LOOP) <= TUN_B + 4) }; },
 };
 })();
 </script>
