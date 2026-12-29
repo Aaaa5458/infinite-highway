@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v21 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v22 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -4501,6 +4501,8 @@ function mpLeaveRoom() {
   mpResetRoomState('');
   $('mpOverlay').classList.remove('show');
   const hud = $('mpHud'); if (hud) hud.hidden = true;
+  // 离开房间后必须回到主菜单，避免停留在只剩赛道画面的“无按钮”状态
+  toMenu();
 }
 function mpHomeAndLeave() {
   if (mp.inRoom) mpLeaveRoom();
