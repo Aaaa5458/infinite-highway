@@ -443,6 +443,69 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
 .rank-tools-btns{display:inline-flex;align-items:center;gap:6px}
 .rank-tools #rankRetryBtn{background:rgba(214,255,63,.16);border-color:rgba(214,255,63,.55);color:#e6ff88;font-weight:700}
 </style>
+
+<style id="v13-notice-overrides">
+/* ===== v13：低存在感提示系统：更小、更透明、贴边安全区、绝不挡路 ===== */
+.toast-wrap{position:fixed!important;z-index:26!important;left:max(10px,env(safe-area-inset-left))!important;right:auto!important;bottom:auto!important;top:calc(max(10px,env(safe-area-inset-top)) + 136px)!important;transform:none!important;align-items:flex-start!important;gap:0!important;width:auto!important;max-width:min(196px,42vw)!important;pointer-events:none!important}
+.toast-wrap .toast{max-width:100%!important;padding:3px 7px 4px!important;border-radius:7px!important;background:rgba(6,11,13,.56)!important;border:1px solid rgba(255,255,255,.12)!important;border-left:2px solid rgba(214,255,63,.58)!important;backdrop-filter:blur(5px) saturate(1.08);-webkit-backdrop-filter:blur(5px) saturate(1.08);box-shadow:0 3px 10px rgba(0,0,0,.14)!important;transform:translateY(-3px);transition:opacity .18s ease,transform .18s ease!important;pointer-events:none!important}
+.toast-wrap .toast.show{transform:none;opacity:1!important}
+.toast-wrap .toast b{font-size:9.5px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:.01em!important;color:rgba(214,255,63,.92)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-wrap .toast span{font-size:6.8px!important;line-height:1.25!important;letter-spacing:.04em!important;color:rgba(255,255,255,.62)!important;margin-top:1px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-wrap .toast.warm{border-left-color:rgba(255,166,98,.66)!important}
+.toast-wrap .toast.warm b{color:rgba(255,222,184,.94)!important}
+.toast-wrap .toast.danger{border-left-color:rgba(255,86,60,.72)!important}
+.toast-wrap .toast.danger b{color:rgba(255,170,150,.96)!important}
+
+/* 帮助面板：默认收起的小按钮；展开也尽量薄、尽量透，贴右上角不挡路 */
+.help-pop{top:calc(max(10px,env(safe-area-inset-top)) + 42px)!important;right:max(10px,env(safe-area-inset-right))!important;width:min(268px,calc(100vw - 20px))!important;padding:8px 10px 7px!important;border-radius:11px!important;border:1px solid rgba(255,255,255,.13)!important;background:rgba(7,13,15,.72)!important;backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05);box-shadow:0 8px 22px rgba(0,0,0,.26)!important}
+.help-head{margin-bottom:3px!important}
+.help-head strong{font-size:10px!important;letter-spacing:.12em!important}
+.help-close{width:20px!important;height:20px!important;border-radius:6px!important;font-size:13px!important}
+.help-row{gap:7px!important;padding:3px 0!important;font-size:9px!important;line-height:1.42!important}
+.help-row b{flex:0 0 30px!important;font-size:8.5px!important}
+.help-row .key{font-size:7.5px!important;min-width:15px!important;padding:1px 3px!important}
+.help-foot{font-size:7.5px!important;line-height:1.4!important;margin-top:3px!important;padding-top:4px!important}
+
+/* 桌面底部常驻键位条：开局数秒后自动淡出，不再常驻 */
+.desk-hint{pointer-events:none!important;background:rgba(6,11,13,.56)!important;border-color:rgba(255,255,255,.10)!important;backdrop-filter:blur(5px);font-size:9px!important;padding:5px 12px!important;opacity:.88;transition:opacity .55s ease}
+.desk-hint.hide{opacity:0!important}
+
+/* 开始页说明默认折叠为小按钮；面板本身更紧凑更透 */
+.start-help-toggle{height:28px;margin-top:2px;padding:0 11px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:rgba(255,255,255,.78);font-size:9.5px;font-weight:800;letter-spacing:.08em;pointer-events:auto}
+.start-guide{text-align:left;max-height:38vh;overflow:auto}
+.start-guide .lead{margin-top:8px}
+.start-guide[hidden]{display:none!important}
+#startOverlay .panel{background:rgba(8,14,16,.86)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#pauseOverlay .panel{width:min(340px,calc(100vw - 24px))!important;padding:18px 20px 16px!important;background:rgba(8,14,16,.82)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#pauseOverlay .lead{font-size:10.5px!important;margin-top:6px!important}
+#pauseOverlay .pause-actions{margin-top:12px!important}
+#pauseOverlay .primary,#pauseOverlay .ghost{height:44px!important;font-size:12.5px!important}
+
+@media (max-width:820px) and (orientation:portrait){
+  .toast-wrap{top:calc(max(12px,env(safe-area-inset-top)) + 202px)!important;left:max(10px,env(safe-area-inset-left))!important;max-width:min(188px,52vw)!important}
+  /* 竖屏帮助放到下方虚拟按键之上，不压速度仪表 */
+  .help-pop{top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 232px)!important;right:max(8px,env(safe-area-inset-right))!important;left:auto!important;width:min(268px,calc(100vw - 16px))!important;max-height:min(330px,38vh)!important;overflow:auto!important;font-size:8.5px!important}
+  .toast-wrap .toast{padding:3px 6px 4px!important}
+  .toast-wrap .toast b{font-size:9px!important}
+  .toast-wrap .toast span{font-size:6.5px!important}
+  .start-help-toggle{display:none}
+}
+@media (max-width:420px) and (orientation:portrait){
+  .toast-wrap{top:calc(max(12px,env(safe-area-inset-top)) + 242px)!important;left:max(8px,env(safe-area-inset-left))!important;max-width:min(176px,56vw)!important}
+}
+@media (max-height:540px) and (orientation:landscape){
+  .toast-wrap{top:calc(max(8px,env(safe-area-inset-top)) + 92px)!important;left:max(8px,env(safe-area-inset-left))!important;max-width:min(176px,32vw)!important}
+  .toast-wrap .toast{padding:2px 6px 3px!important}
+  .toast-wrap .toast b{font-size:8.8px!important}
+  .toast-wrap .toast span{font-size:6.2px!important}
+  .help-pop{top:calc(max(8px,env(safe-area-inset-top)) + 34px)!important;right:max(8px,env(safe-area-inset-right))!important;width:min(232px,34vw)!important;padding:7px 9px 6px!important;max-height:calc(100% - 40px)!important;overflow:auto!important}
+  .help-row{font-size:8px!important;padding:2.5px 0!important}
+  .help-row b{flex-basis:27px!important;font-size:7.8px!important}
+  .help-foot{font-size:6.8px!important}
+  .desk-hint{display:none!important}
+}
+</style>
+
 </head>
 <body>
 <!-- 微信抓图回退：真实 JPG，置于最底层且不可见/不可点击，不影响游戏界面 -->
@@ -493,7 +556,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <div class="help-row"><b>刹车</b><span><span class="key">S</span> / <span class="key">↓</span> 或右下「刹车」减速</span></div>
   <div class="help-row"><b>其他</b><span><span class="key">C</span> 定速巡航（≤500） · <span class="key">V</span> 第一/第三人称 · <span class="key">空格</span>/下方中央按钮 按喇叭 · <span class="key">P</span> 暂停 · 擦护栏会掉速与火花，不会直接判死</span></div>
   <div class="help-row"><b>飞跃</b><span>对准平板车尾部斜坡冲上去即可腾空飞越一小段；两侧护栏已封死，不能从路肩绕车</span></div>
-  <div class="help-foot">横竖屏会自动重排按钮与视野，旋转不会中断本局；左上角的小提示 3–4 秒后自动淡出。</div>
+  <div class="help-foot">横竖屏会自动重排按钮与视野，旋转不会中断本局；左上角小提示约 2 秒自动淡出。</div>
 </div>
 
 <!-- ===== CRUISE OVERLAY ===== -->
@@ -556,14 +619,17 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <div class="panel">
     <p class="eyebrow">G500 · HIGHWAY RUNNER</p>
     <h1 class="title">高速<em>骑行</em><span class="thin">HIGHWAY 500</span></h1>
-    <p class="lead">高速 3D 摩托骑行，写实公路视效。最高时速 500 km/h——左右变道、贴身超车、冲上平板车飞跃，还能定速巡航。第一/第三人称随时切换，按喇叭开路，撞车还有骑手飞出动画。</p>
     <div class="chips"><span class="chip hot">最高 500 km/h</span><span class="chip">四车道高速</span><span class="chip">平板车飞跃</span><span class="chip">定速巡航</span><span class="chip">全网排行榜</span><span class="chip">第一/第三人称</span><span class="chip hot">人车飞跃</span></div>
+    <button class="start-help-toggle" id="startGuideToggle" type="button" aria-expanded="false" aria-controls="startGuide">玩法说明 ▾</button>
+    <div class="start-guide" id="startGuide" hidden>
+    <p class="lead">高速 3D 摩托骑行，写实公路视效。最高时速 500 km/h——左右变道、贴身超车、冲上平板车飞跃，还能定速巡航。第一/第三人称随时切换，按喇叭开路，撞车还有骑手飞出动画。</p>
     <div class="howto">
       <div class="howto-item"><div class="keys"><span class="key">W</span><span class="key">↑</span></div><small>按住油门 · 最高 500 km/h</small></div>
       <div class="howto-item"><div class="keys"><span class="key">A</span><span class="key">D</span><span class="key">←</span><span class="key">→</span></div><small>左右变道 · 躲避车辆</small></div>
       <div class="howto-item"><div class="keys"><span class="key">S</span><span class="key">↓</span></div><small>刹车减速</small></div>
       <div class="howto-item"><div class="keys"><span class="key">C</span><span class="key">P</span></div><small>定速巡航 · 暂停</small></div>
       <div class="howto-item"><div class="keys"><span class="key">V</span><span class="key">空格</span></div><small>切换视角 · 按喇叭</small></div>
+    </div>
     </div>
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button></div>
@@ -2003,16 +2069,18 @@ let toastTimer = 0, lastToastKey = '', lastToastAt = 0;
 function showToast(title, sub, cls, duration) {
   const key = title + '|' + sub;
   const now = performance.now();
-  if (key === lastToastKey && now - lastToastAt < 750) return;
+  if (key === lastToastKey && now - lastToastAt < 900) return;
   lastToastKey = key; lastToastAt = now;
   const wrap = $('toastWrap');
+  // 同时只保留一条小提示，避免叠成“提示墙”挡住视野
+  wrap.innerHTML = '';
   const el = document.createElement('div');
   el.className = 'toast ' + (cls || '');
   el.innerHTML = `<b>${title}</b><span>${sub || ''}</span>`;
   wrap.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
-  while (wrap.children.length > 2) wrap.removeChild(wrap.firstChild);
-  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 280); }, duration || 1200);
+  const ms = clamp(duration || 1900, 1700, 2400);
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 220); }, ms);
 }
 /* 玩法/帮助：默认收起为小按钮；首次发车只显示左上角小提示，3.6 秒后自动淡出 */
 let tutorialShown = false;
@@ -2024,6 +2092,13 @@ function setHelp(open) {
   helpBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 helpBtn.addEventListener('click', e => { e.stopPropagation(); setHelp(!isHelpOpen()); });
+const startGuideToggle = $('startGuideToggle'), startGuide = $('startGuide');
+if (startGuideToggle && startGuide) startGuideToggle.addEventListener('click', () => {
+  const open = startGuide.hasAttribute('hidden');
+  if (open) startGuide.removeAttribute('hidden'); else startGuide.setAttribute('hidden', '');
+  startGuideToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  startGuideToggle.textContent = open ? '收起说明 ▴' : '玩法说明 ▾';
+});
 $('helpClose').addEventListener('click', () => setHelp(false));
 document.addEventListener('pointerdown', e => {
   if (isHelpOpen() && !helpPop.contains(e.target) && !helpBtn.contains(e.target)) setHelp(false);
@@ -2425,13 +2500,20 @@ function startRun(resetBestOverlay) {
   $('hud').classList.remove('is-menu');
   setHelp(false);
   document.body.classList.add('running');
+  // 桌面底部键位提示只在开局短暂出现，随后自动淡出，不常驻挡视野
+  const dh = document.querySelector('.desk-hint');
+  if (dh) {
+    dh.classList.remove('hide');
+    clearTimeout(window.__deskHintT);
+    window.__deskHintT = setTimeout(() => dh.classList.add('hide'), 4200);
+  }
   resetTraffic();
   Sound.ensure();
   lastFrame = performance.now();
-  // 首次进入只给左上角小提示，3.6 秒后自动淡出；不在屏幕中央放任何大提示框
+  // 首次进入只给左上角小提示，约 2 秒后自动淡出；不在屏幕中央放任何大提示框
   if (!tutorialShown) {
     tutorialShown = true;
-    showToast('按住油门 · 最高 500 km/h', '左右变道 · V 切视角 · 空格/下方按钮喇叭', 'warm', 1200);
+    showToast('按住油门 · 最高 500 km/h', '左右变道 · V 切视角 · 空格/下方喇叭', 'warm', 1900);
   }
   updateHUD(true);
 }
