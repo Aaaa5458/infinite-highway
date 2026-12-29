@@ -901,7 +901,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v32 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v33 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v32 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v33 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -2347,7 +2347,7 @@ function drawMoto(car, d, alpha) {
   ctx.save();
   ctx.beginPath(); ctx.ellipse(0, -36, st === 2 ? 22 : 17, 40, 0, 0, TAU); ctx.clip();
   for (let k = 0; k < 5; k++) {
-    const yy = -76 + ((mph + k / 5) % 1) * 80;
+    const yy = 4 - ((mph + k / 5) % 1) * 80;
     ctx.strokeStyle = 'rgba(2,3,4,.55)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(-20, yy); ctx.lineTo(20, yy + 6); ctx.stroke();
     ctx.strokeStyle = 'rgba(180,190,198,.18)'; ctx.lineWidth = 1.2;
@@ -2356,7 +2356,7 @@ function drawMoto(car, d, alpha) {
   ctx.restore();
   ctx.save();
   ctx.beginPath(); ctx.ellipse(0, -36, 9, 20, 0, 0, TAU); ctx.clip();
-  ctx.translate(0, -36); ctx.scale(9, 20); ctx.rotate(mph * TAU);
+  ctx.translate(0, -36); ctx.scale(9, 20); ctx.rotate(-mph * TAU);
   ctx.fillStyle = 'rgba(218,226,232,.46)';
   for (let i = 0; i < 5; i++) { ctx.rotate(TAU / 5); ctx.fillRect(-.10, -.82, .20, .64); }
   ctx.restore();
@@ -7760,7 +7760,7 @@ function drawThirdRearWheelSpin(uw, uh, spin, speed) {
   const blurK = clamp(kmh / 320, 0, 1);
   const ph = ((spin % 1) + 1) % 1;
   const period = 58;
-  const layers = blurK > .18 ? [[ph * period - period * .34, .30], [ph * period, 1], [ph * period + period * .34, .30]] : [[ph * period, 1]];
+  const layers = blurK > .18 ? [[-ph * period - period * .34, .30], [-ph * period, 1], [-ph * period + period * .34, .30]] : [[-ph * period, 1]];
   for (const [off, la] of layers) {
     ctx.globalAlpha = la;
     for (let k = -1; k < 9; k++) {
@@ -7775,7 +7775,7 @@ function drawThirdRearWheelSpin(uw, uh, spin, speed) {
     // 胎肩旋转反光标记：随轮子滚动上下掠过
     ctx.fillStyle = 'rgba(196,204,210,.20)';
     for (let k = 0; k < 3; k++) {
-      const yy = 588 + ((ph + k / 3) % 1) * 386;
+      const yy = 588 + ((1 - ph + k / 3) % 1) * 386;
       rrPath(ctx, 211, yy, 8, 30, 4); ctx.fill();
       rrPath(ctx, 321, yy, 8, 30, 4); ctx.fill();
     }
@@ -7876,12 +7876,12 @@ function drawThirdPersonBike(t, crashed) {
   g.save();
   g.globalAlpha = .55;
   for (let k = 0; k < 6; k++) {
-    const yy = wheelY - ry + ((wph + k / 6) % 1) * ry * 2;
+    const yy = wheelY + ry - ((wph + k / 6) % 1) * ry * 2;
     g.strokeStyle = 'rgba(2,3,4,.8)'; g.lineWidth = 3;
     g.beginPath(); g.moveTo(-rx, yy); g.lineTo(rx, yy + 8); g.stroke();
   }
   g.globalAlpha = 1;
-  g.translate(0, wheelY); g.scale(1, 1.55); g.rotate(wph * TAU);
+  g.translate(0, wheelY); g.scale(1, 1.55); g.rotate(-wph * TAU);
   for (let i = 0; i < 5; i++) {
     g.rotate(TAU / 5);
     g.fillStyle = 'rgba(210,218,224,.42)';
