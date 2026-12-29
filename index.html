@@ -446,7 +446,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
 
 <style id="v13-notice-overrides">
 /* ===== v13：低存在感提示系统：更小、更透明、贴边安全区、绝不挡路 ===== */
-.toast-wrap{position:fixed!important;z-index:26!important;left:max(10px,env(safe-area-inset-left))!important;right:auto!important;bottom:auto!important;top:calc(max(10px,env(safe-area-inset-top)) + 136px)!important;transform:none!important;align-items:flex-start!important;gap:0!important;width:auto!important;max-width:min(196px,42vw)!important;pointer-events:none!important}
+.toast-wrap{position:fixed!important;z-index:26!important;left:max(10px,env(safe-area-inset-left))!important;right:auto!important;bottom:auto!important;top:calc(max(10px,env(safe-area-inset-top)) + 136px)!important;transform:none!important;align-items:flex-start!important;gap:0!important;width:auto!important;max-width:min(152px,38vw)!important;pointer-events:none!important}
 .toast-wrap .toast{max-width:100%!important;padding:3px 7px 4px!important;border-radius:7px!important;background:rgba(6,11,13,.56)!important;border:1px solid rgba(255,255,255,.12)!important;border-left:2px solid rgba(214,255,63,.58)!important;backdrop-filter:blur(5px) saturate(1.08);-webkit-backdrop-filter:blur(5px) saturate(1.08);box-shadow:0 3px 10px rgba(0,0,0,.14)!important;transform:translateY(-3px);transition:opacity .18s ease,transform .18s ease!important;pointer-events:none!important}
 .toast-wrap .toast.show{transform:none;opacity:1!important}
 .toast-wrap .toast b{font-size:9.5px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:.01em!important;color:rgba(214,255,63,.92)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -901,7 +901,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v26 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v28 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v26 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v28 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -2523,10 +2523,10 @@ function respawnCar(car, initial, forceD, forceVariant, forceLane) {
   car.s = state.distance + d; car.prevD = d;
 }
 function trafficTargetCount() {
-  // 六车道混合车流：随里程/时间由 10 增至 18 辆；好友房按房间车流密度缩放（同局所有客户端一致）
-  const base = Math.min(18, 10 + Math.floor(state.distance / 900) + Math.floor(state.time / 26));
+  // 六车道混合车流：随里程/时间由 14 增至 26 辆；好友房密集模式再按 1.9 倍放大，最多 48 辆
+  const base = Math.min(26, 14 + Math.floor(state.distance / 700) + Math.floor(state.time / 22));
   const f = (typeof mpTrafficFactor === 'function') ? mpTrafficFactor() : 1;
-  return Math.max(6, Math.min(24, Math.round(base * f)));
+  return Math.max(6, Math.min(64, Math.round(base * f)));
 }
 function respawnDistance() {
   // 刷新距离：按当前相对速度保证约 4.2 秒前方可见反应时间（最低 380m、最高 940m），高速也留在可见范围
@@ -2575,6 +2575,21 @@ function resetTraffic() {
     const car = makeTrafficCar();
     traffic.push(car);
     respawnCar(car, true, it.d, it.v, it.l);
+  }
+  // 好友房车流密度：按房间倍率补足开局近场车流，让“密集/标准”一开局就看得出差别
+  const tf = (typeof mpTrafficFactor === 'function') ? mpTrafficFactor() : 1;
+  const extra = Math.max(0, Math.round(init.length * (tf - 1)));
+  const exLanes = [0, 3, 5, 2, 4, 1];
+  const exVars = ['flatbed', 'suv', 'van', 'pickup', 'car', 'bus', 'minitruck'];
+  const edgeOn = (typeof mpEdgeEnabled !== 'function') || mpEdgeEnabled();
+  for (let i = 0; i < extra; i++) {
+    let lane = exLanes[i % exLanes.length];
+    if (!edgeOn && lane >= 4) lane = 2;
+    const d = 42 + i * 38;
+    const v = (lane >= 4) ? 'moto' : exVars[i % exVars.length];
+    const car = makeTrafficCar();
+    traffic.push(car);
+    respawnCar(car, true, d, v, lane);
   }
 }
 function updateTraffic(dt, oldDist) {
@@ -2942,7 +2957,7 @@ function showToast(title, sub, cls, duration) {
   el.innerHTML = `<b>${title}</b><span>${sub || ''}</span>`;
   wrap.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
-  const ms = clamp(duration || 1900, 1700, 2400);
+  const ms = clamp(duration || 1300, 600, 1800);
   setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 220); }, ms);
 }
 /* 玩法/帮助：默认收起为小按钮；首次发车只显示左上角小提示，3.6 秒后自动淡出 */
@@ -4834,12 +4849,12 @@ function mpRaceSeedForRun() {
 function mpTrafficFactor() {
   if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.set) return 1;
   const tr = mp.room.set.tr;
-  return tr === 'low' ? 0.68 : tr === 'high' ? 1.28 : 1;
+  return tr === 'low' ? 0.72 : tr === 'high' ? 2.50 : 1.20;
 }
 function mpTrafficSpeedFactor() {
   if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.set) return 1;
   const tv = mp.room.set.tv;
-  return tv === 'slow' ? 0.86 : tv === 'fast' ? 1.14 : 1;
+  return tv === 'slow' ? 0.82 : tv === 'fast' ? 1.20 : 1;
 }
 function mpEdgeEnabled() {
   if (typeof mp === 'undefined' || !mp.inRoom || !mp.room || !mp.room.set) return true;
@@ -5004,7 +5019,7 @@ function startRun(resetBestOverlay) {
   // 首次进入只给左上角小提示，约 2 秒后自动淡出；不在屏幕中央放任何大提示框
   if (!tutorialShown) {
     tutorialShown = true;
-    showToast('按住油门 · 最高 500 km/h', '左右变道 · V 切视角 · 空格/下方喇叭', 'warm', 1900);
+    showToast('按住油门出发', '最高 500 km/h · 左右变道', 'warm', 1400);
   }
   updateHUD(true);
 }
@@ -8497,7 +8512,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
 window.__game = {
   state, traffic, world, quality, TEX, setQuality, resize, setFpsCap, openSettingsPanel, closeSettingsPanel, updatePerfUI,
   getSettings: () => ({ quality: quality.level, fps: fpsSetting }),
-  start: startGame, restart: restartGame, pause: pauseGame, crash,
+  start: startGame, startRun: startRun, restart: restartGame, pause: pauseGame, crash,
   perf: () => ({ fps: quality.fps, level: quality.level, fpsCap: fpsSetting, auto: quality.auto, renderScale: +(quality.renderScale || 1).toFixed(2), W, H, DPR: +DPR.toFixed(2), canvas: [canvas.width, canvas.height], preset: quality.preset, portrait }),
   getState: () => ({ mode: state.mode, speed: state.speed, top: state.topSpeed, distance: state.distance, x: state.bikeX, passes: state.overtakes, near: state.nearMisses, traffic: traffic.map(c => ({ d: +(c.s - state.distance).toFixed(1), lane: c.lane })) }),
   setSpeed: v => { state.speed = clamp(v, 0, MAX_SPEED); state.topSpeed = Math.max(state.topSpeed, state.speed); },
