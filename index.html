@@ -901,7 +901,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v31 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v32 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v31 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v32 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -1319,7 +1319,7 @@ if (window.visualViewport) window.visualViewport.addEventListener('resize', () =
 ============================================================ */
 const state = {
   mode: 'menu', // menu | running | paused | crash
-  speed: 80, topSpeed: 80, distance: 0, time: 0,
+  speed: 80, topSpeed: 80, distance: 0, time: 0, wheelSpin: 0,
   bikeX: LANES[1], steer: 0, lean: 0,
   throttle: 0, brake: 0, cruise: false, cruiseTarget: null, soundOn: true, air: null, crashReason: '',
   viewMode: 'fp', crashT: 0, crashDir: 1, steerVel: 0, zoneKey: '', phaseKey: '', zoneMix: { city: 1, beach: 0, mountain: 0, country: 0 }, cityFade: 1,
@@ -2341,6 +2341,25 @@ function drawMoto(car, d, alpha) {
   const hg = ctx.createRadialGradient(-3, -42, 1, 0, -36, 22); hg.addColorStop(0, '#c3cbd0'); hg.addColorStop(.5, '#6c747a'); hg.addColorStop(1, '#1a1d20');
   ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, -36, 9, 20, 0, 0, TAU); ctx.fill();
   ctx.fillStyle = '#0b0d0f'; ctx.beginPath(); ctx.ellipse(0, -36, 4, 9, 0, 0, TAU); ctx.fill();
+  // 后轮转动：胎纹滚动 + 轮辐旋转（交通摩托按自身里程，联机车手按玩家车速）
+  const mspinBase = car.s != null ? car.s * .12 : (state.wheelSpin || 0);
+  const mph = ((mspinBase % 1) + 1) % 1;
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(0, -36, st === 2 ? 22 : 17, 40, 0, 0, TAU); ctx.clip();
+  for (let k = 0; k < 5; k++) {
+    const yy = -76 + ((mph + k / 5) % 1) * 80;
+    ctx.strokeStyle = 'rgba(2,3,4,.55)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-20, yy); ctx.lineTo(20, yy + 6); ctx.stroke();
+    ctx.strokeStyle = 'rgba(180,190,198,.18)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(-20, yy + 4); ctx.lineTo(20, yy + 10); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(0, -36, 9, 20, 0, 0, TAU); ctx.clip();
+  ctx.translate(0, -36); ctx.scale(9, 20); ctx.rotate(mph * TAU);
+  ctx.fillStyle = 'rgba(218,226,232,.46)';
+  for (let i = 0; i < 5; i++) { ctx.rotate(TAU / 5); ctx.fillRect(-.10, -.82, .20, .64); }
+  ctx.restore();
   // 双排气
   for (const sd of [-1, 1]) {
     const eg = ctx.createLinearGradient(sd * 28 - 8, 0, sd * 28 + 8, 0); eg.addColorStop(0, '#3b4147'); eg.addColorStop(.45, '#cdd4d9'); eg.addColorStop(1, '#22262a');
@@ -4999,6 +5018,7 @@ function startRun(resetBestOverlay) {
   state.pickupScore = 0; state.stuntScore = 0; state.pickupCombo = 0; state.pickupComboT = -9; state.pickupMaxCombo = 0;
   state.stuntCaps = { jump: 0, near: 0, tunnel: 0 }; state.stuntJumpScore = 0; state.nearBonus = 0; state.tunnelBonus = 0;
   state.tunnelRunT = 0; state.tunnelStuntOn = false; state.scorePops = []; state.bursts = [];
+  state.wheelSpin = 0;
   state.crashStats = null;
   $('cruiseBtn').classList.remove('on'); updateCruiseLabel();
   $('startOverlay').classList.remove('show');
@@ -5301,6 +5321,9 @@ function update(dt, now) {
     const oldDist = state.distance;
     state.distance += state.speed / 3.6 * dt;
     state.time += dt;
+    // 车轮视觉转角（圈）：随车速累加，低速慢慢滚、高速只剩高速旋转的模糊胎纹
+    state.wheelSpin += dt * clamp((state.speed / 3.6) * 0.24, 0.05, 13);
+    state.wheelSpin %= 1024;
     state.shake *= Math.pow(.06 / Math.max(.82, mdStats.stability), dt);
     // 里程碑提示
     const ms = state.milestones;
@@ -7718,6 +7741,49 @@ function drawRiderFigure(g, t, flying, dir) {
   g.restore();
   g.restore();
 }
+/* 第三人称实拍整车：后轮后视只露出胎面，用滚动的人字胎纹 + 胎肩反光标记表现车轮转动 */
+function drawThirdRearWheelSpin(uw, uh, spin, speed) {
+  const sc = uh / 1000;
+  ctx.save();
+  ctx.translate(-uw / 2, -uh + 6);
+  ctx.scale(sc, sc);
+  ctx.save();
+  rrPath(ctx, 208, 582, 124, 400, 56); ctx.clip();
+  // 覆盖一层带胎肩受光的深色胎面，压掉静态原图胎纹，再画随车速滚动的动态胎纹
+  const base = ctx.createLinearGradient(208, 0, 332, 0);
+  base.addColorStop(0, 'rgba(5,6,7,.92)'); base.addColorStop(.16, 'rgba(17,19,21,.86)'); base.addColorStop(.45, 'rgba(27,30,33,.82)'); base.addColorStop(.72, 'rgba(18,20,22,.86)'); base.addColorStop(1, 'rgba(4,5,6,.94)');
+  ctx.fillStyle = base; ctx.fillRect(208, 582, 124, 400);
+  const sh = ctx.createLinearGradient(0, 582, 0, 982);
+  sh.addColorStop(0, 'rgba(0,0,0,.22)'); sh.addColorStop(.42, 'rgba(255,255,255,.05)'); sh.addColorStop(.84, 'rgba(0,0,0,.12)'); sh.addColorStop(1, 'rgba(0,0,0,.28)');
+  ctx.fillStyle = sh; ctx.fillRect(208, 582, 124, 400);
+  const kmh = Math.max(0, speed || 0);
+  const blurK = clamp(kmh / 320, 0, 1);
+  const ph = ((spin % 1) + 1) % 1;
+  const period = 58;
+  const layers = blurK > .18 ? [[ph * period - period * .34, .30], [ph * period, 1], [ph * period + period * .34, .30]] : [[ph * period, 1]];
+  for (const [off, la] of layers) {
+    ctx.globalAlpha = la;
+    for (let k = -1; k < 9; k++) {
+      const y = 560 + off + k * period;
+      // 人字胎纹：车往前走时，后视可见胎面向下滚动
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(2,3,4,.78)'; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(194, y - 26); ctx.quadraticCurveTo(238, y - 5, 270, y + 23); ctx.quadraticCurveTo(302, y - 5, 346, y - 26); ctx.stroke();
+      ctx.strokeStyle = 'rgba(146,156,164,.26)'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(203, y - 36); ctx.quadraticCurveTo(240, y - 16, 270, y + 10); ctx.quadraticCurveTo(300, y - 16, 337, y - 36); ctx.stroke();
+    }
+    // 胎肩旋转反光标记：随轮子滚动上下掠过
+    ctx.fillStyle = 'rgba(196,204,210,.20)';
+    for (let k = 0; k < 3; k++) {
+      const yy = 588 + ((ph + k / 3) % 1) * 386;
+      rrPath(ctx, 211, yy, 8, 30, 4); ctx.fill();
+      rrPath(ctx, 321, yy, 8, 30, 4); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  ctx.restore();
+}
 function drawThirdPerson(now, crashMode) {
   const t = now / 1000;
   const run = state.mode === 'running' || state.mode === 'crash';
@@ -7778,6 +7844,7 @@ function drawThirdPerson(now, crashMode) {
     // 写实仿赛整车 + 皮衣全盔骑手（透明底高清素材）：后轮着地于 baseY，随转向/悬挂/腾空整体运动
     const uh = 590, uw = uh * rear.naturalWidth / rear.naturalHeight;
     ctx.drawImage(rearSpr || rear, -uw / 2, -uh + 6, uw, uh);
+    drawThirdRearWheelSpin(uw, uh, state.wheelSpin || 0, state.speed || 0);
     if (rearSpr) drawModelKit(ctx, cfgNow.model.kit, uw, uh, cfgNow.paint);
   } else {
     drawThirdPersonBike(t, false);
@@ -7804,6 +7871,23 @@ function drawThirdPersonBike(t, crashed) {
   for (let i = -5; i <= 5; i++) { g.beginPath(); g.moveTo(i * 8 - 6, wheelY - ry); g.lineTo(i * 8 + 10, wheelY + ry); g.stroke(); }
   g.fillStyle = 'rgba(130,146,160,.28)'; g.beginPath(); g.ellipse(0, wheelY, 18, 31, 0, 0, TAU); g.fill();
   g.fillStyle = 'rgba(8,10,12,.85)'; g.beginPath(); g.ellipse(0, wheelY, 9, 17, 0, 0, TAU); g.fill();
+  // 后轮转动：滚动胎纹 + 旋转轮辐
+  const wph = (((state.wheelSpin || 0) % 1) + 1) % 1;
+  g.save();
+  g.globalAlpha = .55;
+  for (let k = 0; k < 6; k++) {
+    const yy = wheelY - ry + ((wph + k / 6) % 1) * ry * 2;
+    g.strokeStyle = 'rgba(2,3,4,.8)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(-rx, yy); g.lineTo(rx, yy + 8); g.stroke();
+  }
+  g.globalAlpha = 1;
+  g.translate(0, wheelY); g.scale(1, 1.55); g.rotate(wph * TAU);
+  for (let i = 0; i < 5; i++) {
+    g.rotate(TAU / 5);
+    g.fillStyle = 'rgba(210,218,224,.42)';
+    rr(g, -1.6, -17, 3.2, 15, 1.4); g.fill();
+  }
+  g.restore();
   g.restore();
   // 摇臂与双排气
   g.fillStyle = '#181c20'; rr(g, -19, wheelY - 28, 38, 52, 9); g.fill();
