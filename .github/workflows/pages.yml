@@ -25,10 +25,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/l3n5YR7rxf'
+          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/XvBTqWQzVu'
           curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/WT3ZCcu43H'
           touch _site/.nojekyll
           grep -q '高速骑行' _site/index.html
+          grep -q 'v14 · 2026-12-29' _site/index.html
+          grep -q 'LB_TIMEOUT = 15000' _site/index.html
           grep -q 'og:image:secure_url' _site/index.html
           test "$(stat -c%s _site/index.html)" -gt 50000
           file _site/share-cover.jpg
