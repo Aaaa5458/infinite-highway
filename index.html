@@ -901,7 +901,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v24 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v25 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -992,7 +992,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v24 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v25 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -7894,6 +7894,150 @@ function drawRiderGlove(g, cx, cy, gw, gh, side, cfg) {
   g.restore();
   g.restore();
 }
+/* 反光镜实时镜面反射：镜片内随环境/昼夜/速度变化的动态后视画面（天空、山线、路面、车道线、护栏与骑手肩影） */
+const MIRROR_GLASS = {
+  portrait: {
+    left: [[.045,.5442],[.11625,.540],[.175,.5583],[.18875,.5733],[.145,.5917],[.09875,.5942],[.0475,.5758],[.0425,.5558]],
+    right: [[.815,.56],[.85,.5458],[.93375,.55],[.95,.5583],[.94625,.565],[.92125,.585],[.85875,.5958],[.82125,.5858],[.80625,.5683]]
+  },
+  wide: {
+    left: [[.145,.3978],[.1769,.3867],[.2206,.3922],[.25125,.4389],[.25125,.4589],[.2231,.4856],[.19375,.4944],[.16125,.4833],[.145,.4589],[.1406,.42]],
+    right: [[.7794,.3911],[.8106,.3856],[.8606,.3922],[.86375,.4056],[.85,.4533],[.82625,.4833],[.80125,.4944],[.7575,.4833],[.7469,.4578],[.7544,.4144]]
+  }
+};
+function mirrorLerp3(a, b, k) { k = clamp(k, 0, 1); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
+function mirrorRgb(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (a == null ? 1 : a) + ')'; }
+function drawMirrorReflection(g, side, portraitMode, dw, dh, t) {
+  const key = portraitMode ? 'portrait' : 'wide';
+  const glass = MIRROR_GLASS[key][side < 0 ? 'left' : 'right'];
+  const pts = glass.map(([fx, fy]) => [(fx - .5) * dw, -dh + fy * dh]);
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  for (const [x, y] of pts) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+  const w = maxX - minX, h = maxY - minY;
+  if (w < 4 || h < 4) return;
+  const env = state.env || ENV_DEFAULT;
+  const night = clamp(state.nightMix || 0, 0, 1), tunnel = clamp(state.tunnelMix || 0, 0, 1);
+  const warm = clamp(env.warm == null ? .2 : env.warm, 0, 1);
+  const bright = clamp(env.bright == null ? 1 : env.bright, .5, 1.35);
+  const spd = state.mode === 'running' ? clamp(state.speed / 500, 0, 1) : 0;
+  const dist = state.distance || 0;
+  const skyTop = mirrorLerp3(mirrorLerp3([66, 124, 198], [7, 12, 32], night), [88, 116, 178], warm * .30);
+  const skyBot = mirrorLerp3(mirrorLerp3([205, 226, 246], [24, 33, 58], night), [255, 172, 110], warm * .58);
+  const farCol = mirrorLerp3([92, 108, 130], [16, 22, 38], night);
+  const roadCol = mirrorLerp3([78, 86, 98], [18, 21, 29], night);
+  const roadCol2 = mirrorLerp3([106, 112, 122], [30, 34, 44], night);
+  const sh = clamp(tunnel * .5 + night * .25, 0, .7);
+  g.save();
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.closePath(); g.clip();
+  // 天空与地平线
+  const skg = g.createLinearGradient(0, minY, 0, minY + h * .62);
+  skg.addColorStop(0, mirrorRgb(mirrorLerp3(skyTop, [20, 26, 40], tunnel * .8), 1));
+  skg.addColorStop(.62, mirrorRgb(mirrorLerp3(skyBot, [60, 62, 72], tunnel * .8), 1));
+  skg.addColorStop(1, mirrorRgb(farCol, 1));
+  g.fillStyle = skg; g.fillRect(minX, minY, w, h);
+  const horizonY = minY + h * .40;
+  // 云层（随车速缓缓向后移动，镜中方向与左右镜相反）
+  g.save();
+  g.globalAlpha = clamp((.35 + (env.cloud == null ? .8 : env.cloud) * .35) * (1 - tunnel * .75), 0, .8);
+  for (let i = 0; i < 5; i++) {
+    const cx = minX + (((i * .27 + t * (.012 + spd * .055) * (side < 0 ? 1 : -1)) % 1 + 1) % 1) * w;
+    const cy = minY + h * (.10 + (i % 3) * .075);
+    const cw = w * (.20 + (i % 2) * .10), ch = h * (.045 + (i % 3) * .012);
+    const cgr = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(cw, ch));
+    cgr.addColorStop(0, mirrorRgb(mirrorLerp3([255, 248, 236], [52, 64, 92], night), .72));
+    cgr.addColorStop(.55, mirrorRgb(mirrorLerp3([248, 224, 196], [30, 42, 70], night), .34));
+    cgr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = cgr; g.beginPath(); g.ellipse(cx, cy, cw, ch, -.12, 0, TAU); g.fill();
+  }
+  g.restore();
+  // 远山剪影（镜中倒像略倾斜翻转）
+  g.fillStyle = mirrorRgb(farCol, .92);
+  g.beginPath(); g.moveTo(minX, horizonY + 1);
+  const peaks = [0, .20, .19, .36, .34, .52, .55, .72, .60, .86, .73, 1.0];
+  for (let i = 0; i < peaks.length; i += 2) g.lineTo(minX + (side < 0 ? peaks[i] : 1 - peaks[i]) * w, horizonY - h * (.10 + peaks[i + 1] * .16));
+  g.lineTo(maxX, horizonY + 1); g.closePath(); g.fill();
+  // 路面：从地平线向镜片下缘展开（镜面里看到身后的路）
+  const vx = minX + w * (side < 0 ? .44 : .56);
+  const road = new Path2D();
+  road.moveTo(vx - w * .035, horizonY); road.lineTo(vx + w * .035, horizonY);
+  road.lineTo(minX + w * 1.16, maxY + 2); road.lineTo(minX - w * .16, maxY + 2); road.closePath();
+  const rg = g.createLinearGradient(0, horizonY, 0, maxY);
+  rg.addColorStop(0, mirrorRgb(roadCol, .96)); rg.addColorStop(1, mirrorRgb(roadCol2, .98));
+  g.fillStyle = rg; g.fill(road);
+  g.save(); g.clip(road);
+  // 动态速度线/车道虚线
+  const phase = (dist * .022) % 1;
+  const laneAlpha = clamp(.75 - night * .2 + spd * .15, 0, .95);
+  const drawDash = (lane, d0, d1) => {
+    const yAt = d => horizonY + (maxY - horizonY) * Math.pow(d, 1.35);
+    const xAt = (l, d) => vx + (l * .24 * d) * w;
+    const y0 = yAt(d0), y1 = yAt(d1);
+    const w0 = Math.max(.4, .010 * w * (d0 * d0 + .15)), w1 = Math.max(.5, .010 * w * (d1 * d1 + .15));
+    g.fillStyle = 'rgba(238,242,236,' + (laneAlpha * (.45 + d0 * .5)) + ')';
+    g.beginPath(); g.moveTo(xAt(lane, d0) - w0, y0); g.lineTo(xAt(lane, d0) + w0, y0); g.lineTo(xAt(lane, d1) + w1, y1); g.lineTo(xAt(lane, d1) - w1, y1); g.closePath(); g.fill();
+  };
+  for (let i = 0; i < 7; i++) {
+    const base = ((i / 7 + phase) % 1 + 1) % 1;
+    const d0 = .10 + base * .82, d1 = Math.min(1.04, d0 + .055 + base * .045);
+    if (d1 > d0) { drawDash(0, d0, d1); }
+  }
+  for (const lane of [-1, 1]) {
+    g.strokeStyle = 'rgba(232,236,230,' + (.28 + spd * .10) + ')'; g.lineWidth = Math.max(1, w * .010);
+    g.beginPath(); g.moveTo(vx + lane * w * .035, horizonY); g.lineTo(vx + lane * w * .33, maxY + 2); g.stroke();
+  }
+  // 护栏立柱向后掠过
+  for (let i = 0; i < 6; i++) {
+    const dp = (((i / 6 + dist * .030) % 1) + 1) % 1;
+    const d = .16 + dp * .84;
+    const py = horizonY + (maxY - horizonY) * Math.pow(d, 1.32);
+    const ph = Math.max(1.2, h * .020 * (d * d + .18));
+    for (const s2 of [-1, 1]) {
+      const px = vx + s2 * w * (.15 + .46 * d);
+      g.fillStyle = mirrorRgb(mirrorLerp3([220, 224, 226], [34, 40, 54], night), .70);
+      g.fillRect(px - Math.max(.4, w * .006 * d), py - ph, Math.max(.8, w * .014 * d), ph);
+    }
+  }
+  // 路面反光/速度拖影
+  if (spd > .02) {
+    g.strokeStyle = 'rgba(255,255,255,' + (.10 * spd) + ')'; g.lineWidth = 1;
+    for (let i = 0; i < 4; i++) {
+      const xx = minX + w * (.18 + i * .22);
+      g.beginPath(); g.moveTo(xx, horizonY + h * .12); g.lineTo(xx + (xx - vx) * .25, maxY); g.stroke();
+    }
+  }
+  g.restore();
+  // 镜中骑手肩部/袖口倒影（靠近车体内侧下缘）
+  const inner = side < 0 ? 1 : -1; // 左镜内侧在右，右镜内侧在左
+  const bx = inner > 0 ? maxX + w * .02 : minX - w * .02;
+  const shg = g.createLinearGradient(bx, maxY, bx - inner * w * .55, maxY - h * .68);
+  const suit = (typeof currentCfg === 'function' ? shopRgb(currentCfg().suit.color) : [24, 28, 34]);
+  const suitDark = mirrorLerp3(suit, [0, 0, 0], .42);
+  shg.addColorStop(0, mirrorRgb(suitDark, .94)); shg.addColorStop(.7, mirrorRgb(suit, .76)); shg.addColorStop(1, mirrorRgb(suit, 0));
+  g.fillStyle = shg;
+  g.beginPath(); g.moveTo(bx, maxY + 2);
+  g.quadraticCurveTo(bx - inner * w * .08, maxY - h * .20, bx - inner * w * .22, maxY - h * .58);
+  g.quadraticCurveTo(bx - inner * w * .40, maxY - h * .44, bx - inner * w * .38, maxY + 2);
+  g.closePath(); g.fill();
+  if (typeof currentCfg === 'function') {
+    const ac = shopRgb(currentCfg().suit.accent);
+    g.strokeStyle = mirrorRgb(ac, .78); g.lineWidth = Math.max(1.2, w * .026); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(bx - inner * w * .08, maxY - h * .10); g.lineTo(bx - inner * w * .26, maxY - h * .46); g.stroke();
+  }
+  // 镜面玻璃质感：冷色反射层 + 斜向高光 + 四周暗角
+  g.fillStyle = 'rgba(12,22,34,' + (.05 + tunnel * .22) + ')'; g.fillRect(minX, minY, w, h);
+  const gl = g.createLinearGradient(minX, minY, maxX, maxY);
+  gl.addColorStop(0, 'rgba(210,232,255,.20)'); gl.addColorStop(.32, 'rgba(210,232,255,.04)');
+  gl.addColorStop(.52, 'rgba(255,255,255,.12)'); gl.addColorStop(.68, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(20,30,44,.16)');
+  g.fillStyle = gl; g.fillRect(minX, minY, w, h);
+  const vg = g.createRadialGradient(minX + w * .5, minY + h * .5, Math.min(w, h) * .22, minX + w * .5, minY + h * .5, Math.max(w, h) * .72);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.30)');
+  g.fillStyle = vg; g.fillRect(minX, minY, w, h);
+  g.strokeStyle = 'rgba(188,212,234,.30)'; g.lineWidth = Math.max(1, w * .012);
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); g.stroke();
+  g.restore();
+}
 function drawCockpitGloves(g, dw, dh, portraitMode, cfg) {
   // 坐标直接对齐素材里的左右握把中心（见 cockpit_portrait / cockpit_wide），手套不再悬在车把上方
   const w = portraitMode ? dw * .100 : dw * .086;
@@ -7932,6 +8076,9 @@ function drawCockpit(now) {
   ctx.translate(0, pivotY); ctx.rotate(steerAng); ctx.translate(0, -pivotY);
   ctx.drawImage(ciSpr || ci, -dw / 2, -dh, dw, dh);
   drawCockpitKit(ctx, cfgNow.model.kit, dw, dh, portrait, cfgNow.paint);
+  // 动态镜面反射覆盖素材里静态反光镜玻璃，转向时随整组座舱一起转动
+  drawMirrorReflection(ctx, -1, portrait, dw, dh, t);
+  drawMirrorReflection(ctx, 1, portrait, dw, dh, t);
   drawCockpitGloves(ctx, dw, dh, portrait, cfgNow);
   // 动态时速写入素材 TFT（按素材内真实仪表坐标同一比例映射；遮住素材静态数字避免重影）
   const tf = portrait ? { x: .517, y: .627, w: .135, h: .052 } : { x: .493, y: .577, w: .100, h: .076 };
