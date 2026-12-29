@@ -374,6 +374,11 @@ body.touch.running .touch-controls{display:block;opacity:1}
 .rank-row .nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank-row .sc{font-weight:900;color:var(--lime)}
 .rank-row .sp,.rank-row .ds{color:rgba(255,255,255,.75)}
+.rank-row.ai{background:rgba(86,160,255,.09)}
+.rank-row .nm .ai-badge{display:inline-flex;align-items:center;justify-content:center;height:14px;padding:0 4px;margin-right:4px;border-radius:4px;background:linear-gradient(135deg,#7ad7ff,#4f8dff);color:#041220;font-size:8px;font-weight:900;letter-spacing:.04em;vertical-align:1px}
+.ai-bot-status{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:6px 9px;border-radius:9px;background:rgba(86,160,255,.10);border:1px solid rgba(120,190,255,.24);font-size:10px;line-height:1.4;color:rgba(214,234,255,.88)}
+.ai-bot-status i{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#67c7ff;box-shadow:0 0 8px #67c7ff;animation:aiBotPulse 1.4s ease-in-out infinite}
+@keyframes aiBotPulse{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.16)}}
 .rank-empty{padding:28px 12px;text-align:center;font-size:12px;color:rgba(255,255,255,.45)}
 .rank-me{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .rank-me label{font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.5);font-weight:800}
@@ -898,10 +903,11 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <h2 class="title">排行榜<span class="thin">BEST RUNS</span></h2>
     <p class="lead">每位玩家只保留单局最高总分：基础分（里程 + 最高时速×12 + 超车×5）+ 拾取分 + 特技分；最高时速封顶 500。车库消费只扣可用积分钱包，不扣排行榜历史最高分。</p>
     <div class="rank-tools"><span id="rankStatus">同步中…</span><span class="rank-tools-btns"><button class="ghost xs" id="rankRetryBtn" type="button" style="display:none">重试同步</button><button class="ghost xs" id="rankRefreshBtn" type="button">刷新</button></span></div>
+    <div class="ai-bot-status" id="aiBotStatus"><i></i><span>AI 玩家豆包：自动跑分中…</span></div>
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v33 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v34 · 2026-12-29 · 画质 4 档 / 帧率最高 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -992,7 +998,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v33 · 2026-12-29 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v34 · 2026-12-29 更新 · 好友房同屏联机版</div>
   </div>
 </section>
 
@@ -3917,13 +3923,15 @@ function renderRank() {
   else {
     let html = '<div class="rank-head"><span>#</span><span>玩家</span><span>平均时速</span><span>里程</span><span>积分</span></div>';
     rows.slice(0, 60).forEach((p, i) => {
-      const cls = 'rank-row' + (p.pid === playerId ? ' me' : '') + (i < 3 ? ' top' + (i + 1) : '');
+      const isAI = p.pid === AI_BOT_PID;
+      const cls = 'rank-row' + (p.pid === playerId ? ' me' : '') + (isAI ? ' ai' : '') + (i < 3 ? ' top' + (i + 1) : '');
       const avg = clamp(+p.avg || 0, 0, MAX_SPEED);
-      html += `<div class="${cls}"><span class="rk">${i + 1}</span><span class="nm">${escHtml(p.n || '玩家')}</span><span class="sp">${avg > 0 ? fmtInt(avg) + ' KM/H' : '—'}</span><span class="ds">${((+p.dist || 0) / 1000).toFixed(2)} KM</span><span class="sc">${fmtInt(p.score)}</span></div>`;
+      html += `<div class="${cls}"><span class="rk">${i + 1}</span><span class="nm">${isAI ? '<span class="ai-badge">AI</span>' : ''}${escHtml(p.n || '玩家')}</span><span class="sp">${avg > 0 ? fmtInt(avg) + ' KM/H' : '—'}</span><span class="ds">${((+p.dist || 0) / 1000).toFixed(2)} KM</span><span class="sc">${fmtInt(p.score)}</span></div>`;
     });
     list.innerHTML = html;
   }
   updateRankStatus();
+  try { updateAiBotStatus(); } catch (e) {}
 }
 function updateRankStatus() {
   const st = $('rankStatus'); if (!st) return;
@@ -3942,6 +3950,94 @@ function updateRankStatus() {
   else txt = base;
   st.textContent = txt;
   const rb = $('rankRetryBtn'); if (rb) rb.style.display = (lbSyncState === 'error' || lbSyncState === 'offline') ? '' : 'none';
+}
+/* ============================================================
+   AI 玩家「豆包」：按真实时间自动对局，个人最佳成绩和玩家一起上榜
+============================================================ */
+const AI_BOT_PID = 'e7dfc6e0-9473-4125-b456-81c26583fbb5';
+const AI_BOT_NAME = '豆包';
+const AI_BOT_EPOCH = Date.UTC(2026, 11, 28, 16, 0, 0); // 北京时间 2026-12-29 00:00 开始自动跑局
+const AI_BOT_CYCLE_MS = 45000; // 每 45 秒结算一局
+const AI_BOT_WINDOW = 800;     // 回看最近 800 局，取其中最高一局作为「豆包」的最新个人最佳（不会倒退）
+let aiBotSyncAt = 0;
+/* 单局模拟：固定种子 + 局数决定 AI 的成长，所有设备算出的豆包成绩完全一致 */
+function aiBotRun(n) {
+  const seed = (0x9e3779b9 ^ Math.imul((n + 1) >>> 0, 0x85ebca6b)) >>> 0;
+  const rnd = mulberry32(seed);
+  const skill = Math.min(.95, .35 + n * .00010);
+  const r1 = rnd(), r2 = rnd(), r3 = rnd(), r4 = rnd(), r5 = rnd(), r6 = rnd();
+  const hot = r6 < (.025 + .10 * skill); // 偶尔状态火热，跑得更远更久
+  const dur = 28 + Math.pow(r1, 1.15) * (hot ? 32 : 50);
+  const avg = Math.min(475, Math.max(210, 255 + 95 * skill + (r2 - .5) * 120 + (hot ? (40 + 40 * skill) : 0)));
+  const top = Math.min(500, Math.round(370 + 80 * skill + Math.pow(r3, 1.3) * (130 + 20 * skill) + (hot ? 40 : 0)));
+  const dist = +(avg / 3.6 * dur).toFixed(1);
+  const overtakes = Math.max(0, Math.round(dist / 110 * (.55 + r4 * .75)));
+  const trickBonus = Math.round(dist / 1000 * (600 + 500 * r5) * (hot ? 1.3 : 1.0));
+  const score = Math.round(dist + top * 12 + overtakes * 5 + trickBonus);
+  return { n: AI_BOT_NAME, top, avg: Math.round(avg), dist, score, at: AI_BOT_EPOCH + (n + 1) * AI_BOT_CYCLE_MS };
+}
+function aiBotBest(now) {
+  const elapsed = now - AI_BOT_EPOCH;
+  if (elapsed <= 0) return null;
+  const completed = Math.floor(elapsed / AI_BOT_CYCLE_MS);
+  if (completed < 1) return null;
+  const end = completed - 1;
+  const start = Math.max(0, end - AI_BOT_WINDOW + 1);
+  let best = null;
+  for (let n = start; n <= end; n++) {
+    const r = aiBotRun(n);
+    if (!best || r.score > best.score) best = r;
+  }
+  return best;
+}
+function aiBotMerge() {
+  if (navigator.onLine === false) return false;
+  const best = aiBotBest(Date.now());
+  if (!best) return false;
+  let oldScore = 0;
+  for (const k of Object.keys(lbPlayers)) {
+    const r = lbPlayers[k];
+    if (r && lbNameKey(r.n) === lbNameKey(AI_BOT_NAME)) oldScore = Math.max(oldScore, +r.score || 0);
+  }
+  if (best.score <= oldScore) return false;
+  const rec = sanitizeRec(best, AI_BOT_NAME);
+  if (!rec) return false;
+  for (const k of Object.keys(lbPlayers)) {
+    if (k !== AI_BOT_PID && lbPlayers[k] && lbNameKey(lbPlayers[k].n) === lbNameKey(AI_BOT_NAME)) {
+      const sc = +lbPlayers[k].score || 0;
+      if (sc <= rec.score) delete lbPlayers[k]; else oldScore = Math.max(oldScore, sc);
+    }
+  }
+  if (rec.score <= oldScore) return false;
+  lbPlayers[AI_BOT_PID] = rec;
+  saveLocalLB();
+  upsertPending(AI_BOT_PID, rec);
+  renderRank();
+  return true;
+}
+function aiBotTick() {
+  if (lbBusy) return;
+  let updated = false;
+  try { updated = aiBotMerge(); } catch (e) {}
+  if (updated && navigator.onLine !== false && Date.now() - aiBotSyncAt > 3000) {
+    aiBotSyncAt = Date.now();
+    allSync('ai').catch(() => {});
+  } else {
+    try { updateAiBotStatus(); } catch (e) {}
+  }
+}
+function updateAiBotStatus() {
+  const el = $('aiBotStatus'); if (!el) return;
+  const now = Date.now();
+  const elapsed = Math.max(0, now - AI_BOT_EPOCH);
+  const completed = Math.floor(elapsed / AI_BOT_CYCLE_MS);
+  const idx = completed + 1;
+  const left = Math.max(1, Math.ceil((AI_BOT_CYCLE_MS - (elapsed % AI_BOT_CYCLE_MS)) / 1000));
+  const last = completed >= 1 ? aiBotRun(completed - 1) : null;
+  const best = sanitizeRec(lbPlayers[AI_BOT_PID]);
+  el.innerHTML = '<i></i><span>AI 豆包 · 自己跑分中 · 第 ' + idx + ' 局 ' + left + ' 秒后结算' +
+    (last ? ' · 上局 ' + fmtInt(last.score) + ' 分' : '') +
+    ((!last && best && best.score) ? ' · 最佳 ' + fmtInt(best.score) + ' 分' : '') + '</span>';
 }
 function setRankStatus(t) { const e = $('rankStatus'); if (e) e.textContent = t; }
 function setSubmitHint(txt, cls) { const e = $('submitHint'); if (!e) return; e.textContent = txt || ''; e.className = 'submit-hint' + (cls ? ' ' + cls : ''); }
@@ -4960,8 +5056,8 @@ function openRank() {
   $('rankOverlay').classList.add('show');
   renderRank();
   // 每次打开排行榜：若存在待同步成绩，自动补传，否则读取最新榜单
-  if (pendingCount() > 0) retrySync().catch(() => {});
-  else fetchLB().catch(() => {});
+  const p = pendingCount() > 0 ? retrySync().catch(() => {}) : fetchLB().catch(() => {});
+  p.then(() => { if (!lbBusy) { try { aiBotTick(); } catch (e) {} } else setTimeout(() => { try { aiBotTick(); } catch (e) {} }, 1500); });
 }
 function closeRank() { $('rankOverlay').classList.remove('show'); }
 function saveRankName() {
@@ -8607,7 +8703,10 @@ function frame(now) {
 ============================================================ */
 resize();
 try { loadLocalLB(); renderRank(); } catch (e) {}
-fetchLB().catch(() => {});
+fetchLB().then(() => { try { aiBotTick(); } catch (e) {} }).catch(() => {});
+setTimeout(() => { try { aiBotTick(); } catch (e) {} }, 2500);
+setInterval(() => { try { aiBotTick(); } catch (e) {} }, 10000);
+setInterval(() => { try { updateAiBotStatus(); } catch (e) {} }, 1000);
 buildTrafficSprites();
 buildWorld();
 renderBest();
