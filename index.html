@@ -658,8 +658,11 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
 #crashOverlay .submit-hint{text-align:center;margin:5px 0 0;min-height:16px}
 #crashOverlay #restartBtn{margin-top:15px}
 #crashOverlay .panel-tools,#crashOverlay .crash-rank,#crashOverlay .submit-hint-row{display:none!important}
-#crashOverlay #crashRankBtn{display:block;margin:10px auto 0;padding:8px 16px;background:transparent;border:1px solid rgba(160,220,255,.42);border-radius:999px;color:#a8ddff;font-size:12px;line-height:1;cursor:pointer;font-family:inherit;pointer-events:auto}
+#crashOverlay .crash-actions{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+#crashOverlay #crashRankBtn,#crashOverlay #crashHomeBtn{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:8px 15px;background:rgba(8,14,18,.42);border:1px solid rgba(160,220,255,.42);border-radius:999px;color:#a8ddff;font-size:12px;line-height:1;cursor:pointer;font-family:inherit;pointer-events:auto}
+#crashOverlay #crashHomeBtn{border-color:rgba(255,255,255,.28);color:#e8f2f6}
 #crashOverlay #crashRankBtn:active{background:rgba(120,200,255,.14)}
+#crashOverlay #crashHomeBtn:active{background:rgba(255,255,255,.12)}
 @media (max-width:560px){
  .brand-perf{font-size:6.5px;letter-spacing:.02em;max-width:150px}
  .settings-btn{padding:0 7px}
@@ -811,7 +814,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v17 · 2026-12-29 · 画质 4 档 / 帧率最高 · 三云端同步 / 回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v19 · 2026-12-29 · 画质 4 档 / 帧率最高 · Supabase 主同步 + 三备用 / 回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -902,7 +905,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v17 · 2026-12-29 更新 · 三云端防冲突同步版</div>
+    <div class="app-ver" id="appVer">v19 · 2026-12-29 更新 · Supabase 排行榜同步版</div>
   </div>
 </section>
 
@@ -941,7 +944,10 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="submit-hint" id="submitHint"></div>
     <button class="primary" id="restartBtn" type="button">立刻重开 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="crash-hint">按 空格 / 回车 也可立即重开</div>
-    <button id="crashRankBtn" type="button">查看排行榜</button>
+    <div class="crash-actions">
+      <button id="crashRankBtn" type="button">查看排行榜</button>
+      <button id="crashHomeBtn" type="button">返回首页</button>
+    </div>
   </div>
 </section>
 
@@ -1963,6 +1969,15 @@ function buildTrafficSprites() {
   for (const c of busCols) trafficSprites.push({ sprite: makeSpecialSprite('bus', c, seed++), variant: 'bus', worldW: 2.55, bodyL: 12.2, color: c, proc: true });
   const miniCols = ['#dcdedb', '#3b7ca8', '#c8a24a'];
   for (const c of miniCols) trafficSprites.push({ sprite: makeSpecialSprite('minitruck', c, seed++), variant: 'minitruck', worldW: 2.04, bodyL: 5.0, color: c, proc: true });
+  // 新增车种：两厢小车 / 双门轿跑 / 加长礼宾车 / 房车
+  const hatchCols = ['#e05a2b', '#4c7fb8', '#d9d9d2', '#7a4a3a'];
+  for (const c of hatchCols) trafficSprites.push({ sprite: makeSpecialSprite('hatch', c, seed++), variant: 'hatch', worldW: 1.96, bodyL: 3.95, color: c, proc: true });
+  const coupeCols = ['#c29a2e', '#1f4f8c', '#a62b2b', '#2b2e31'];
+  for (const c of coupeCols) trafficSprites.push({ sprite: makeSpecialSprite('coupe', c, seed++), variant: 'coupe', worldW: 2.02, bodyL: 4.55, color: c, proc: true });
+  const limoCols = ['#151515', '#e8e8e2', '#5b2b3a'];
+  for (const c of limoCols) trafficSprites.push({ sprite: makeSpecialSprite('limo', c, seed++), variant: 'limo', worldW: 2.08, bodyL: 6.3, color: c, proc: true });
+  const rvCols = ['#f1eee2', '#6b8f7a', '#c76a3a'];
+  for (const c of rvCols) trafficSprites.push({ sprite: makeSpecialSprite('rv', c, seed++), variant: 'rv', worldW: 2.32, bodyL: 6.6, color: c, proc: true });
   // AI 摩托车：3 种风格/颜色，常规车流成员，四条主车道与两侧路肩都会出现
   const motoDefs = [{ c: '#c8302c', s: 0 }, { c: '#2c66b8', s: 0 }, { c: '#e6e4dc', s: 1 }, { c: '#26292c', s: 2 }, { c: '#d8a028', s: 0 }, { c: '#3a8b6a', s: 1 }];
   for (const m of motoDefs) trafficSprites.push({ sprite: makeMotoSprite(m.c, m.s, seed++), variant: 'moto', worldW: .84, bodyL: 2.25, color: m.c, mstyle: m.s, proc: true });
@@ -2032,6 +2047,59 @@ function makeSpecialSprite(variant, color, seed) {
     lamp(58, 250, 28, 132); lamp(474, 250, 28, 132);
     g.fillStyle = '#171a1d'; rr(g, 50, 492, 460, 34, 10); g.fill(); plate(218, 440, 124, 38, 'G500·BUS');
     wheel(136, 522, 46, 38); wheel(424, 522, 46, 38); wheel(172, 524, 32, 26); wheel(388, 524, 32, 26);
+  } else if (variant === 'hatch') {
+    const bg = bodyGrad(96, 464, 92, 470); g.fillStyle = bg; rr(g, 92, 96, 376, 388, 30); g.fill();
+    g.fillStyle = shade(color, .48); rr(g, 90, 76, 380, 28, 13); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.18)'; rr(g, 104, 100, 352, 18, 9); g.fill();
+    glass(124, 120, 312, 168, 14);
+    g.strokeStyle = 'rgba(12,16,20,.58)'; g.lineWidth = 4; g.beginPath(); g.moveTo(280, 296); g.lineTo(280, 446); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(284, 300, 1.6, 140);
+    lamp(96, 302, 34, 114); lamp(430, 302, 34, 114);
+    g.fillStyle = shade(color, .4); rr(g, 92, 444, 376, 44, 12); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(104, 448, 352, 3);
+    plate(216, 404, 128, 38, 'G500·H');
+    wheel(142, 486, 44, 38); wheel(418, 486, 44, 38);
+    g.fillStyle = 'rgba(245,248,250,.74)'; g.font = '800 22px Arial'; g.textAlign = 'center'; g.fillText('G500 CITY', 280, 340);
+  } else if (variant === 'coupe') {
+    g.fillStyle = bodyGrad(84, 476, 148, 430); rr(g, 86, 148, 388, 292, 28); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.2)'; rr(g, 98, 154, 364, 18, 9); g.fill();
+    glass(164, 108, 232, 122, 18);
+    g.fillStyle = bodyGrad(64, 496, 300, 474); rr(g, 64, 300, 432, 172, 24); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.14)'; rr(g, 72, 304, 416, 12, 6); g.fill();
+    lamp(104, 304, 352, 34);
+    g.fillStyle = 'rgba(255,214,160,.7)'; rr(g, 112, 310, 336, 8, 4); g.fill();
+    g.fillStyle = '#15181b'; rr(g, 82, 442, 396, 48, 12); g.fill();
+    for (const ex of [174, 238, 322, 386]) { g.fillStyle = '#0a0c0e'; g.beginPath(); g.ellipse(ex, 468, 19, 10, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(190,198,204,.55)'; g.lineWidth = 3; g.stroke(); }
+    plate(216, 404, 128, 34, 'G500·GT');
+    wheel(124, 486, 48, 42); wheel(436, 486, 48, 42);
+    g.fillStyle = 'rgba(255,255,255,.74)'; g.font = '900 24px Arial'; g.textAlign = 'center'; g.fillText('G500 GT', 280, 374);
+  } else if (variant === 'limo') {
+    const bg = bodyGrad(82, 478, 94, 470); g.fillStyle = bg; rr(g, 84, 98, 392, 372, 26); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.16)'; rr(g, 96, 104, 368, 18, 9); g.fill();
+    glass(148, 124, 264, 122, 12);
+    g.fillStyle = 'rgba(18,22,26,.42)'; rr(g, 136, 164, 26, 58, 5); g.fill(); rr(g, 398, 164, 26, 58, 5); g.fill();
+    g.strokeStyle = 'rgba(220,198,128,.62)'; g.lineWidth = 3; g.beginPath(); g.moveTo(90, 288); g.lineTo(470, 288); g.stroke();
+    g.strokeStyle = 'rgba(12,16,20,.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(280, 108); g.lineTo(280, 448); g.stroke();
+    lamp(92, 306, 36, 106); lamp(432, 306, 36, 106);
+    g.fillStyle = shade(color, .42); rr(g, 90, 444, 380, 42, 11); g.fill();
+    plate(214, 402, 132, 38, 'G500·L');
+    wheel(136, 486, 42, 36); wheel(424, 486, 42, 36);
+    g.fillStyle = 'rgba(232,214,150,.8)'; g.font = '800 20px Arial'; g.textAlign = 'center'; g.fillText('G500 LIMO', 280, 350);
+  } else if (variant === 'rv') {
+    const bg = bodyGrad(70, 490, 42, 512); g.fillStyle = bg; rr(g, 72, 48, 416, 458, 26); g.fill();
+    g.fillStyle = '#d8d5cb'; rr(g, 218, 26, 124, 36, 8); g.fill(); g.fillStyle = '#8e8b83'; rr(g, 236, 31, 88, 20, 4); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.18)'; rr(g, 86, 56, 388, 18, 9); g.fill();
+    glass(118, 96, 324, 122, 12);
+    g.fillStyle = 'rgba(214,255,63,.5)'; g.fillRect(86, 250, 388, 10);
+    g.strokeStyle = 'rgba(12,16,20,.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(280, 232); g.lineTo(280, 450); g.stroke();
+    g.strokeStyle = 'rgba(226,232,236,.62)'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(462, 130); g.lineTo(462, 420); g.moveTo(486, 130); g.lineTo(486, 420); g.stroke();
+    for (let ly = 148; ly < 420; ly += 34) { g.beginPath(); g.moveTo(462, ly); g.lineTo(486, ly); g.stroke(); }
+    lamp(76, 356, 30, 112); lamp(454, 356, 30, 112);
+    g.fillStyle = shade(color, .4); rr(g, 72, 444, 416, 40, 11); g.fill();
+    plate(216, 404, 128, 38, 'G500·RV');
+    wheel(134, 490, 46, 40); wheel(426, 490, 46, 40);
+    g.fillStyle = 'rgba(245,248,250,.7)'; g.font = '900 22px Arial'; g.textAlign = 'center'; g.fillText('G500 CAMPER', 280, 330);
   } else { // minitruck 小货车
     g.fillStyle = bodyGrad(176, 384, 76, 260); rr(g, 176, 82, 208, 174, 16); g.fill();
     glass(198, 102, 164, 86, 8);
@@ -2190,17 +2258,21 @@ function pickTrafficSprite(lane, forceVariant) {
   else if (lane >= 4) {
     // 路肩：以 AI 摩托为主（贴边也持续有障碍），穿插窄体轿车/跑车/面包车
     if (r < .62) pool = trafficSprites.filter(t => t.variant === 'moto');
-    else pool = trafficSprites.filter(t => ['car', 'sports', 'suv', 'van', 'pickup', 'minitruck', 'moto'].includes(t.variant) && t.worldW <= 2.35);
+    else pool = trafficSprites.filter(t => ['car', 'sports', 'suv', 'van', 'pickup', 'minitruck', 'moto', 'hatch', 'coupe'].includes(t.variant) && t.worldW <= 2.35);
   }
-  else if (r < 0.075) pool = trafficSprites.filter(t => t.variant === 'flatbed');
-  else if (r < 0.155) pool = trafficSprites.filter(t => t.variant === 'truck');
-  else if (r < 0.235) pool = trafficSprites.filter(t => t.variant === 'bus');
-  else if (r < 0.345) pool = trafficSprites.filter(t => t.variant === 'van');
-  else if (r < 0.445) pool = trafficSprites.filter(t => t.variant === 'pickup');
-  else if (r < 0.535) pool = trafficSprites.filter(t => t.variant === 'minitruck');
-  else if (r < 0.675) pool = trafficSprites.filter(t => t.variant === 'suv');
-  else if (r < 0.785) pool = trafficSprites.filter(t => t.variant === 'sports');
-  else if (r < 0.875) pool = trafficSprites.filter(t => t.variant === 'moto');
+  else if (r < 0.06) pool = trafficSprites.filter(t => t.variant === 'flatbed');
+  else if (r < 0.12) pool = trafficSprites.filter(t => t.variant === 'truck');
+  else if (r < 0.19) pool = trafficSprites.filter(t => t.variant === 'bus');
+  else if (r < 0.27) pool = trafficSprites.filter(t => t.variant === 'van');
+  else if (r < 0.34) pool = trafficSprites.filter(t => t.variant === 'pickup');
+  else if (r < 0.41) pool = trafficSprites.filter(t => t.variant === 'minitruck');
+  else if (r < 0.49) pool = trafficSprites.filter(t => t.variant === 'hatch');
+  else if (r < 0.56) pool = trafficSprites.filter(t => t.variant === 'coupe');
+  else if (r < 0.61) pool = trafficSprites.filter(t => t.variant === 'limo');
+  else if (r < 0.67) pool = trafficSprites.filter(t => t.variant === 'rv');
+  else if (r < 0.76) pool = trafficSprites.filter(t => t.variant === 'suv');
+  else if (r < 0.84) pool = trafficSprites.filter(t => t.variant === 'sports');
+  else if (r < 0.92) pool = trafficSprites.filter(t => t.variant === 'moto');
   else pool = trafficSprites.filter(t => t.variant === 'car');
   if (!pool || !pool.length) pool = trafficSprites.filter(t => t.variant === 'car');
   return pool[Math.floor(Math.random() * pool.length)] || trafficSprites[0];
@@ -2212,7 +2284,9 @@ function applyTrafficSprite(car, sp, lane) {
   car.nearW = car.colW + 0.9;
   const spd = sp.variant === 'flatbed' ? rand(98, 78) : sp.variant === 'truck' ? rand(86, 66) : sp.variant === 'bus' ? rand(92, 72)
     : sp.variant === 'moto' ? rand(152, 96) : sp.variant === 'sports' ? rand(148, 104) : sp.variant === 'van' ? rand(114, 94)
-    : sp.variant === 'pickup' ? rand(118, 96) : sp.variant === 'minitruck' ? rand(106, 86) : rand(124, 86);
+    : sp.variant === 'pickup' ? rand(118, 96) : sp.variant === 'minitruck' ? rand(106, 86)
+    : sp.variant === 'hatch' ? rand(124, 98) : sp.variant === 'coupe' ? rand(148, 110)
+    : sp.variant === 'limo' ? rand(104, 82) : sp.variant === 'rv' ? rand(96, 78) : rand(124, 86);
   car.v = spd;
   car.nearDone = false; car.jumped = false; car.lc = 0; car.lcTimer = 1.0 + Math.random() * 3.2; car.reactT = 0;
   car.x = lane >= 4 ? (lane === 4 ? -1 : 1) * (sp.variant === 'moto' || sp.variant === 'sports' ? 7.64 : 7.28) + rand(.10, -.10) : LANES[lane] + (sp.worldW > 2.3 ? rand(.16, -.16) : rand(.35, -.35));
@@ -2497,7 +2571,7 @@ function pickupScreenPos(p, d) {
   const dd = Math.max(d, .8);
   const gy = groundY(p.x, dd);
   const h = (view.focal / Math.max(dd, 1)) * .68;
-  return { x: screenX(p.x, Math.max(dd, .65)), y: gy - h, gy, r: Math.min((view.focal / Math.max(dd, 1)) * (p.kind === 'star' ? .48 : .42), Math.min(W * .052, H * .030)) };
+  return { x: screenX(p.x, Math.max(dd, .65)), y: gy - h, gy, r: Math.min((view.focal / Math.max(dd, 1)) * (p.kind === 'star' ? .48 : .42), Math.min(W * .032, H * .018)) };
 }
 function spawnPickupBurst(kind, px, py, big) {
   const wx = clamp(px / Math.max(1, W), 0, 1), wy = clamp(py / Math.max(1, H), 0, 1);
@@ -2572,15 +2646,16 @@ function drawPickups(now) {
   for (const p of pickups) {
     if (p.taken) continue;
     const d = p.s - rd;
-    if (d > 2.0 && d < 620) list.push({ p, d });
+    if (d > 2.0 && d < 190) list.push({ p, d });
   }
   list.sort((a, b) => b.d - a.d);
   for (const { p, d } of list) {
     const sp = pickupScreenPos(p, d);
     if (sp.x < -80 || sp.x > W + 80 || sp.y > H + 80) continue;
-    const fade = clamp((620 - d) / 36, 0, 1) * clamp((d - 2.2) / 3.2, 0, 1);
+    const fade = clamp((190 - d) / 42, 0, 1) * clamp((d - 2.2) / 3.2, 0, 1);
     if (fade <= .005) continue;
-    const r = Math.max(2.4, sp.r);
+    const farK = clamp((150 - d) / 95, 0, 1); // 远处积分更小更淡，不遮住远处车流
+    const r = Math.max(1.7, sp.r * (0.72 + 0.28 * farK));
     const isStar = p.kind === 'star';
     const spin = p.seed + t * (isStar ? 2.7 : (4.6 + clamp(state.speed / 500, 0, 1) * 5.2));
     const hoverPulse = 0.5 + 0.5 * Math.sin(t * 4.2 + p.seed);
@@ -2592,10 +2667,11 @@ function drawPickups(now) {
     // 外发光：严格收在本体 1.2–1.5 倍内，低透明度、普通合成，不盖路面
     ctx.save();
     if (quality.preset.glow) {
-const glowR = r * (tunK > .08 ? 1.5 : 1.35) * (1 + hoverPulse * .025);
-    const gg = ctx.createRadialGradient(sp.x, cy, r * .62, sp.x, cy, glowR);
-    if (isStar) { gg.addColorStop(0, `rgba(190,246,255,${(.22 + tunK * .06) * fade})`); gg.addColorStop(.55, `rgba(110,220,255,${(.10 + tunK * .04) * fade})`); gg.addColorStop(1, 'rgba(70,180,255,0)'); }
-    else { gg.addColorStop(0, `rgba(255,232,156,${(.22 + tunK * .05) * fade})`); gg.addColorStop(.55, `rgba(255,200,84,${(.10 + tunK * .03) * fade})`); gg.addColorStop(1, 'rgba(255,170,40,0)'); }
+const glowR = r * (tunK > .08 ? 1.42 : 1.25) * (1 + hoverPulse * .025);
+    const gg = ctx.createRadialGradient(sp.x, cy, r * .68, sp.x, cy, glowR);
+    const gk = fade * (.35 + .65 * farK);
+    if (isStar) { gg.addColorStop(0, `rgba(190,246,255,${(.16 + tunK * .05) * gk})`); gg.addColorStop(.55, `rgba(110,220,255,${(.07 + tunK * .03) * gk})`); gg.addColorStop(1, 'rgba(70,180,255,0)'); }
+    else { gg.addColorStop(0, `rgba(255,232,156,${(.16 + tunK * .04) * gk})`); gg.addColorStop(.55, `rgba(255,200,84,${(.07 + tunK * .025) * gk})`); gg.addColorStop(1, 'rgba(255,170,40,0)'); }
     ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(sp.x, cy, glowR, 0, TAU); ctx.fill();
     }
     ctx.restore();
@@ -2637,10 +2713,10 @@ const glowR = r * (tunK > .08 ? 1.5 : 1.35) * (1 + hoverPulse * .025);
       ctx.fillStyle = `rgba(255,255,240,${.90 * fade})`; ctx.beginPath(); ctx.ellipse(-sxw * .34, -r * .42, Math.max(1, r * .16), Math.max(.7, r * .10), -.5, 0, TAU); ctx.fill();
       ctx.restore();
     }
-    if (d > 24 && d < 135) {
-      ctx.save(); ctx.globalAlpha = fade * .84; ctx.textAlign = 'center'; ctx.fillStyle = isStar ? 'rgba(176,238,255,.95)' : 'rgba(255,224,130,.92)';
-      ctx.font = `800 ${Math.max(7, Math.min(11, r * .9))}px Arial,sans-serif`;
-      ctx.fillText(isStar ? '★' + p.value : '+' + p.value, sp.x, cy - r * 1.35); ctx.restore();
+    if (d > 14 && d < 62) {
+      ctx.save(); ctx.globalAlpha = fade * .62; ctx.textAlign = 'center'; ctx.fillStyle = isStar ? 'rgba(176,238,255,.95)' : 'rgba(255,224,130,.92)';
+      ctx.font = `800 ${Math.max(6.5, Math.min(9, r * .85))}px Arial,sans-serif`;
+      ctx.fillText(isStar ? '★' + p.value : '+' + p.value, sp.x, cy - r * 1.28); ctx.restore();
     }
     ctx.restore();
   }
@@ -3439,6 +3515,8 @@ const LB_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2bc79cf3f
 const LB_BACKUP_URL = 'https://mantledb.sh/v2/aaaa5458-highway-lb/players';
 const LB_MQTT_URL = 'wss://test.mosquitto.org:8081/mqtt';
 const LB_MQTT_TOPIC = 'aaaa5458/infinite-highway/lb/v2';
+const SB_URL = 'https://pvqpayheqvlxyrdjyoda.supabase.co';
+const SB_KEY = 'sb_publishable_1pCOPT8ewZt6fDeb_GNauQ_6ajD0FJv';
 const LB_KEY = 'ih_lb_v1', PID_KEY = 'ih_pid_v1', NAME_KEY = 'ih_name_v1', PENDING_KEY = 'ih_lb_pending_v1', PENDING_Q_KEY = 'ih_lb_pending_q_v1';
 const LB_TIMEOUT = 6000, LB_SAVE_TIMEOUT = 6000; // 三后端并发读各 6s 超时；写 6s；至少一个成功即可
 const LB_RETRY_DELAYS = [600, 1500]; // 2 次重试退避：600ms / 1500ms
@@ -3549,12 +3627,12 @@ function clearPendingCovered(snapshot) {
   pendingQueue = pendingQueue.filter(it => {
     const s = snapshot[it.pid]; if (!s) return true;
     const r = sanitizeRec(it.rec); if (!r) return false;
-    return r.score > s.score || r.at > s.at;
+    return r.score > s.score;
   });
   if (pendingRec) {
     const s = snapshot[pendingRec.pid];
     const r = sanitizeRec(pendingRec.rec);
-    if (s && r && r.score <= s.score && r.at <= s.at) pendingRec = null;
+    if (s && r && r.score <= s.score) pendingRec = null;
   }
   savePending();
 }
@@ -3676,28 +3754,71 @@ async function lbWriteBackup(players) {
   const body = JSON.stringify({ players: sanitizePlayers(players) });
   return lbWriteRaw(LB_BACKUP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
 }
-/* 读取：主、备并发（各 12s 超时）；至少一个成功即成功；仅当两边都失败时再并行重试一轮。
+
+/* ---------- 主后端：Supabase 排行榜（table public.leaderboard + RPC submit_leaderboard） ---------- */
+function sbHeaders(extra) {
+  return Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, extra || {});
+}
+async function lbReadSupabaseOnce() {
+  if (!lbOnline()) throw offlineErr();
+  const url = SB_URL + '/rest/v1/leaderboard?select=player_id,name,top_speed,avg_speed,distance,score,updated_at&order=score.desc&limit=200';
+  const rows = await lbFetchJson(url, { headers: sbHeaders({ 'Cache-Control': 'no-cache' }) }, LB_TIMEOUT);
+  if (!Array.isArray(rows)) throw new Error('排行榜数据无效');
+  const out = {};
+  for (const row of rows) {
+    if (!row || !row.player_id) continue;
+    out[row.player_id] = {
+      n: row.name,
+      top: row.top_speed,
+      avg: row.avg_speed,
+      dist: row.distance,
+      score: row.score,
+      at: Date.parse(row.updated_at) || Date.now()
+    };
+  }
+  return sanitizePlayers(out);
+}
+async function lbWriteSupabase(players) {
+  if (!lbOnline()) throw offlineErr();
+  const clean = sanitizePlayers(players);
+  const pids = Object.keys(clean);
+  for (const pid of pids) {
+    const p = clean[pid];
+    const body = JSON.stringify({ p_player_id: pid, p_name: p.n, p_top: p.top, p_avg: p.avg, p_distance: p.dist, p_score: p.score });
+    await lbWriteRaw(SB_URL + '/rest/v1/rpc/submit_leaderboard', { method: 'POST', headers: sbHeaders({ 'Content-Type': 'application/json' }), body });
+  }
+  return true;
+}
+/* 读取：优先 Supabase；为空或失败时回退旧三后端。
    能连上的都参与 union-merge（每 pid 取更高一局，top 钳制 <=500，不拼数据）；保留原始 top>500 异常标记。 */
 async function readRemoteLB() {
   if (!lbOnline()) throw offlineErr();
   if (typeof navigator !== 'undefined' && navigator.onLine === false) throw offlineErr();
+  let sb = null, sbErr = null;
+  try { sb = await lbReadSupabaseOnce(); } catch (e) { sbErr = e; }
+  // Supabase 有数据：直接使用主榜，不再等旧备用线路，打开排行榜更快
+  if (sb && Object.keys(sb).length) {
+    const rawAnomaly = Object.keys(sb).some(k => (+sb[k].top || 0) > MAX_SPEED);
+    return { players: sb, supabasePlayers: sanitizePlayers(sb), supabaseOk: true, primaryPlayers: {}, primaryOk: false, backupPlayers: {}, backupOk: false, mqttPlayers: {}, mqttOk: false, rawAnomaly };
+  }
+  // Supabase 为空或暂时失败：回退旧三后端读取，合并后交给 anyBehind 补写回 Supabase
   let rp = await Promise.allSettled([lbReadRawPrimary(), lbReadRawBackup(), lbReadMqttOnce()]);
   if (rp.every(x => x.status === 'rejected')) {
     if (!lbOnline()) throw offlineErr();
-    await lbSleep(450);
+    await lbSleep(350);
     if (!lbOnline()) throw offlineErr();
     rp = await Promise.allSettled([lbReadRawPrimary(), lbReadRawBackup(), lbReadMqttOnce()]);
   }
   const primaryOk = rp[0].status === 'fulfilled', backupOk = rp[1].status === 'fulfilled', mqttOk = rp[2].status === 'fulfilled';
   if (!primaryOk && !backupOk && !mqttOk) {
     if (!lbOnline()) throw offlineErr();
-    const e = rp[0].reason || rp[1].reason || rp[2].reason || new Error('排行榜服务暂时连不上');
+    const e = sbErr || rp[0].reason || rp[1].reason || rp[2].reason || new Error('排行榜服务暂时连不上');
     throw e;
   }
   const rawP = primaryOk ? rp[0].value : {}, rawB = backupOk ? rp[1].value : {}, rawM = mqttOk ? rp[2].value : {};
   const rawAnomaly = [rawP, rawB, rawM].some(obj => Object.keys(obj).some(k => (+obj[k].top || 0) > MAX_SPEED));
   const players = mergeLB(mergeLB(rawP, rawB), rawM);
-  return { players, primaryPlayers: sanitizePlayers(rawP), backupPlayers: sanitizePlayers(rawB), mqttPlayers: sanitizePlayers(rawM), primaryOk, backupOk, mqttOk, rawAnomaly };
+  return { players, supabasePlayers: sanitizePlayers(sb || {}), supabaseOk: !!sb, primaryPlayers: sanitizePlayers(rawP), backupPlayers: sanitizePlayers(rawB), mqttPlayers: sanitizePlayers(rawM), primaryOk, backupOk, mqttOk, rawAnomaly };
 }
 /* ---------- 第三后端：Mosquitto 公共 MQTT（WSS 8081，服务端保留整份排行榜 retained 消息；不经 Cloudflare，双云端超时时兜底） ---------- */
 let lbMqttClient = null, lbMqttReady = null, lbMqttLatest = {}, lbMqttLatestAt = 0, lbMqttWaiters = [];
@@ -3776,41 +3897,50 @@ async function putLB(expectedOverride) {
   if (!lbOnline()) throw offlineErr();
   const snapshot = expectedOverride && Object.keys(expectedOverride).length ? expectedOverride : pendingBestMap();
   const snapKeys = Object.keys(snapshot);
-  let lastErr = null, primaryReachable = false, backupReachable = false, mqttReachable = false;
+  let lastErr = null, supabaseReachable = false, primaryReachable = false, backupReachable = false, mqttReachable = false;
   const verify = (remote) => {
     if (!remote) return false;
     if (Object.keys(remote).some(k => (+remote[k].top || 0) > MAX_SPEED)) return false;
     for (const pid of snapKeys) {
       const r = remote[pid], ex = snapshot[pid];
-      if (!r || r.score < ex.score || r.at < ex.at - 1500) return false;
+      if (!r || r.score < ex.score) return false;
     }
     return true;
   };
   for (let round = 0; round < 3; round++) {
     if (!lbOnline()) throw offlineErr();
     const clean = sanitizePlayers(lbPlayers);
-    const [wp, wb, wm] = await Promise.allSettled([lbWritePrimary(clean), lbWriteBackup(clean), lbWriteMqtt(clean)]);
-    if (wp.status === 'rejected') lastErr = wp.reason;
-    if (wb.status === 'rejected') lastErr = wb.reason;
-    if (wm.status === 'rejected') lastErr = wm.reason;
-    // 等 600ms 让并发写入落地
-    await lbSleep(600);
-    const [rp, rb, rm] = await Promise.allSettled([lbReadPrimaryOnce(), lbReadBackupOnce(), lbReadMqttOnce()]);
-    const pm = rp.status === 'fulfilled' ? rp.value : null;
-    const bm = rb.status === 'fulfilled' ? rb.value : null;
-    const mm = rm.status === 'fulfilled' ? rm.value : null;
-    primaryReachable = !!pm; backupReachable = !!bm; mqttReachable = !!mm;
-    if (pm) lbPlayers = mergeLB(lbPlayers, pm);
-    if (bm) lbPlayers = mergeLB(lbPlayers, bm);
-    if (mm) lbPlayers = mergeLB(lbPlayers, mm);
-    const pOk = verify(pm), bOk = verify(bm), mOk = verify(mm);
-    if (pOk || bOk || mOk) return { primary: pOk, backup: bOk, mqtt: mOk, primaryReachable, backupReachable, mqttReachable };
-    // 冲突或尚未落地：把远端最新 + 本地全部 + pending 快照重新合并再双写
+    // 旧三后端后台补写，不阻塞 Supabase 主榜；主榜提交后 350ms 回读核验
+    let oldErr = null;
+    lbWritePrimary(clean).catch(e => { oldErr = e; });
+    lbWriteBackup(clean).catch(e => { oldErr = e; });
+    lbWriteMqtt(clean).catch(e => { oldErr = e; });
+    let sbWriteErr = null;
+    try { await lbWriteSupabase(clean); } catch (e) { sbWriteErr = e; lastErr = e; }
+    await lbSleep(350);
+    let sm = null;
+    try { sm = await lbReadSupabaseOnce(); supabaseReachable = true; } catch (e) { if (!lastErr) lastErr = e; }
+    if (sm) lbPlayers = mergeLB(lbPlayers, sm);
+    if (verify(sm)) return { supabase: true, primary: false, backup: false, mqtt: false, supabaseReachable: true, primaryReachable, backupReachable, mqttReachable };
+    // Supabase 失败/冲突时，检查旧备用是否已经写入成功（用于备用线路兜底）
+    if (sbWriteErr || !sm) {
+      const [rp, rb, rm] = await Promise.allSettled([lbReadPrimaryOnce(), lbReadBackupOnce(), lbReadMqttOnce()]);
+      const pm = rp.status === 'fulfilled' ? rp.value : null;
+      const bm = rb.status === 'fulfilled' ? rb.value : null;
+      const mm = rm.status === 'fulfilled' ? rm.value : null;
+      primaryReachable = !!pm; backupReachable = !!bm; mqttReachable = !!mm;
+      if (pm) lbPlayers = mergeLB(lbPlayers, pm);
+      if (bm) lbPlayers = mergeLB(lbPlayers, bm);
+      if (mm) lbPlayers = mergeLB(lbPlayers, mm);
+      const pOk = verify(pm), bOk = verify(bm), mOk = verify(mm);
+      if (pOk || bOk || mOk) return { supabase: false, primary: pOk, backup: bOk, mqtt: mOk, supabaseReachable, primaryReachable, backupReachable, mqttReachable };
+      if (oldErr && !lastErr) lastErr = oldErr;
+    }
     for (const pid of snapKeys) lbPlayers[pid] = mergeLB({ [pid]: lbPlayers[pid] || {} }, { [pid]: snapshot[pid] })[pid];
-    lastErr = new Error('写入回读校验未通过（并发覆盖），正在重试'); lastErr.conflict = true;
-    if (round < 2) await lbSleep(550);
+    lastErr = lastErr || new Error('写入回读校验未通过（并发覆盖），正在重试'); lastErr.conflict = true;
+    if (round < 2) await lbSleep(400);
   }
-  lastErr = lastErr || new Error('双后端写入核验失败'); lastErr.primaryReachable = primaryReachable; lastErr.backupReachable = backupReachable; lastErr.mqttReachable = mqttReachable;
+  lastErr = lastErr || new Error('排行榜写入核验失败'); lastErr.supabaseReachable = supabaseReachable; lastErr.primaryReachable = primaryReachable; lastErr.backupReachable = backupReachable; lastErr.mqttReachable = mqttReachable;
   throw lastErr;
 }
 let lbChain = Promise.resolve();
@@ -3832,7 +3962,10 @@ async function runAllSync(reason) {
   try {
     const rr = await readRemoteLB();
     const hadAnomaly = rr.rawAnomaly;
-    lbPlayers = mergeLB(lbPlayers, rr.players);
+    // 以云端为准（删除的玩家不会因本机旧缓存复活），只把本机待同步成绩合并进来
+    const pendingObj = {};
+    for (const pid of Object.keys(snapshot)) pendingObj[pid] = snapshot[pid];
+    lbPlayers = mergeLB(rr.players, pendingObj);
     if (hadPending) {
       for (const pid of Object.keys(snapshot)) {
         const safe = sanitizeRec(Object.assign({}, snapshot[pid], { n: (pid === playerId && playerName) || snapshot[pid].n }));
@@ -3840,25 +3973,25 @@ async function runAllSync(reason) {
       }
     }
     let anyBehind = false;
-    const backendSets = [[rr.primaryPlayers, rr.primaryOk], [rr.backupPlayers, rr.backupOk], [rr.mqttPlayers, rr.mqttOk]];
+    const backendSets = [[rr.supabasePlayers, rr.supabaseOk], [rr.primaryPlayers, rr.primaryOk], [rr.backupPlayers, rr.backupOk], [rr.mqttPlayers, rr.mqttOk]];
     for (const [bp, ok] of backendSets) {
       if (!ok || !bp) continue;
       for (const pid of Object.keys(lbPlayers)) {
         const cur = lbPlayers[pid], rem = bp[pid];
-        if (!rem || (+rem.score || 0) < (+cur.score || 0) || (+rem.at || 0) < (+cur.at || 0) - 1500) { anyBehind = true; break; }
+        if (!rem || (+rem.score || 0) < (+cur.score || 0) || (rem.n || '') !== (cur.n || '')) { anyBehind = true; break; }
       }
       if (anyBehind) break;
     }
     saveLocalLB(); renderRank();
     const needWrite = hadPending || hadAnomaly || anyBehind || lbBackupBehind;
-    if (wasSubmit) setSubmitHint('正在同步…（主备双写后回读核验）', '');
+    if (wasSubmit) setSubmitHint('正在同步…（Supabase 提交并回读核验）', '');
     if (needWrite) {
       const explicit = hadPending ? snapshot : sanitizePlayers(lbPlayers);
       const res = await putLB(explicit);
-      if (res.primary || res.backup || res.mqtt) {
+      if (res.supabase || res.primary || res.backup || res.mqtt) {
         clearPendingCovered(snapshot);
-        lbBackupBehind = !(res.primary && res.backup);
-        lbSyncState = res.primary ? 'ok' : 'backup';
+        lbBackupBehind = !res.supabase;
+        lbSyncState = res.supabase ? 'ok' : 'backup';
       } else {
         lbBackupBehind = false;
         lbSyncState = 'error';
@@ -4129,6 +4262,7 @@ $('rankOpenMenu') && $('rankOpenMenu').addEventListener('click', openRank);
 $('rankOpenPause') && $('rankOpenPause').addEventListener('click', openRank);
 $('rankOpenCrash') && $('rankOpenCrash').addEventListener('click', openRank);
 $('crashRankBtn') && $('crashRankBtn').addEventListener('click', openRank);
+$('crashHomeBtn') && $('crashHomeBtn').addEventListener('click', toMenu);
 $('rankCloseBtn').addEventListener('click', closeRank);
 $('rankRefreshBtn').addEventListener('click', () => { fetchLB().catch(() => {}); });
 $('rankRetryBtn') && $('rankRetryBtn').addEventListener('click', () => { retrySync(); });
@@ -5514,6 +5648,10 @@ const PHOTO_CAR_META = {
   pickup: { cropFrac: 0.96, x: 0.33, w: 0.19, top: 0.12, bottom: 0.015, r: 0.30 },
   bus:    { cropFrac: 0.96, x: 0.33, w: 0.19, top: 0.09, bottom: 0.012, r: 0.25 },
   minitruck: { cropFrac: 0.96, x: 0.33, w: 0.19, top: 0.12, bottom: 0.015, r: 0.28 },
+  hatch:  { cropFrac: 0.96, x: 0.33, w: 0.19, top: 0.12, bottom: 0.02, r: 0.30 },
+  coupe:  { cropFrac: 0.96, x: 0.33, w: 0.19, top: 0.10, bottom: 0.012, r: 0.30 },
+  limo:   { cropFrac: 0.96, x: 0.33, w: 0.19, top: 0.12, bottom: 0.015, r: 0.27 },
+  rv:     { cropFrac: 0.96, x: 0.33, w: 0.19, top: 0.09, bottom: 0.015, r: 0.27 },
 };
 function rrPath(c, x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2);
@@ -5574,6 +5712,18 @@ const CAR_3D_STYLE = {
   minitruck: { hScale: 1.04, rK: .68, beltF: .68, botF: .13, roofF: .88, hoodF: .55, zRs: .03, zRr: .08, zRf: .84, zWb: .94, axleR: .20, axleF: .81, boxy: true,
             body: '#dcdedb', bodyDark: '#a9aba7', hi: '#ffffff', lo: '#70736f', roof: '#e9ebe7',
             glassTop: 'rgba(196,148,118,.95)', glassMid: '#2a3d4a', glassBot: '#0c161d' },
+  hatch:  { hScale: 1.22, rK: .68, beltF: .68, botF: .115, roofF: .975, hoodF: .58, zRs: .08, zRr: .18, zRf: .84, zWb: .93, axleR: .19, axleF: .82,
+            body: '#8a2b22', bodyDark: '#551710', hi: '#d2553f', lo: '#2a0a07', roof: '#9c3429',
+            glassTop: 'rgba(190,144,118,.95)', glassMid: '#2a3c49', glassBot: '#0c151c' },
+  coupe:  { hScale: 1.02, rK: .70, beltF: .70, botF: .085, roofF: .93, hoodF: .64, zRs: .10, zRr: .24, zRf: .58, zWb: .76, axleR: .20, axleF: .80,
+            body: '#8a6f1f', bodyDark: '#4d3d0f', hi: '#d8b64a', lo: '#2a2008', roof: '#9d7f2a',
+            glassTop: 'rgba(170,126,106,.92)', glassMid: '#22333f', glassBot: '#081015' },
+  limo:   { hScale: 1.16, rK: .66, beltF: .67, botF: .105, roofF: .975, hoodF: .60, zRs: .10, zRr: .18, zRf: .82, zWb: .92, axleR: .14, axleF: .88,
+            body: '#202124', bodyDark: '#0e0f11', hi: '#565a60', lo: '#050607', roof: '#2a2c30',
+            glassTop: 'rgba(180,138,112,.95)', glassMid: '#273a47', glassBot: '#0a141b' },
+  rv:     { hScale: 1.42, rK: .68, beltF: .74, botF: .14, roofF: .985, hoodF: .62, zRs: .03, zRr: .05, zRf: .94, zWb: .97, axleR: .25, axleF: .84, boxy: true,
+            body: '#efede5', bodyDark: '#b9b6ac', hi: '#ffffff', lo: '#85827a', roof: '#f7f5ed',
+            glassTop: 'rgba(196,150,120,.95)', glassMid: '#2b3f4d', glassBot: '#0c161e' },
 };
 function draw3DCar(car, d, srcImg, srcW, srcH, cropH, meta, alpha) {
   const f = view.focal, camX = view.camX, hy = view.horizon;
@@ -5928,31 +6078,46 @@ function drawFlatbed3D(car, d, alpha) {
     if (sameLane) {
       // 正后方视角：只露出车尾下方两条后轮（带金属轮毂与胎纹），不再投出巨大悬空黑圆
       for (const sgn of [-1, 1]) {
-        const c = Pr(sgn * hw * .64, z, .43), D = c[2], ry0 = Math.min(.46 * f / D, H * .075), rx0 = ry0 * .34;
-        const tg = ctx.createLinearGradient(c[0] - rx0, 0, c[0] + rx0, 0);
-        tg.addColorStop(0, '#090b0d'); tg.addColorStop(.35, '#353b40'); tg.addColorStop(.6, '#1b1e21'); tg.addColorStop(1, '#050607');
-        ctx.fillStyle = tg; ctx.beginPath(); ctx.ellipse(c[0], c[1], rx0, ry0, 0, 0, TAU); ctx.fill();
+        const c = Pr(sgn * hw * .64, z, .43), D = c[2], ry0 = Math.min(.46 * f / D, H * .075), rx0 = ry0 * .27;
+        // 正后方双胎：两条并排窄椭圆，中间留缝，下面是胎纹、上面是轮毂
+        for (const off of [-rx0 * 1.05, rx0 * 1.05]) {
+          const tg = ctx.createLinearGradient(c[0] + off - rx0, 0, c[0] + off + rx0, 0);
+          tg.addColorStop(0, '#090b0d'); tg.addColorStop(.35, '#353b40'); tg.addColorStop(.6, '#1b1e21'); tg.addColorStop(1, '#050607');
+          ctx.fillStyle = tg; ctx.beginPath(); ctx.ellipse(c[0] + off, c[1], rx0, ry0, 0, 0, TAU); ctx.fill();
+          if (detail) {
+            ctx.strokeStyle = 'rgba(170,180,188,.2)'; ctx.lineWidth = Math.max(.8, rx0 * .18);
+            for (const k of [-.45, 0, .45]) { ctx.beginPath(); ctx.moveTo(c[0] + off + k * rx0, c[1] - ry0 * .82); ctx.lineTo(c[0] + off + k * rx0, c[1] + ry0 * .82); ctx.stroke(); }
+          }
+        }
         if (detail) {
-          const hg = ctx.createRadialGradient(c[0], c[1], 1, c[0], c[1], rx0 * .8);
-          hg.addColorStop(0, '#aeb6bc'); hg.addColorStop(.55, '#5b6369'); hg.addColorStop(1, '#1b1e21');
-          ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(c[0], c[1], rx0 * .52, ry0 * .46, 0, 0, TAU); ctx.fill();
+          const hg = ctx.createLinearGradient(c[0] - rx0, 0, c[0] + rx0, 0);
+          hg.addColorStop(0, '#1b1e21'); hg.addColorStop(.45, '#aeb6bc'); hg.addColorStop(1, '#5b6369');
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(c[0], c[1] - ry0 * .08, rx0 * 1.1, ry0 * .30, 0, 0, TAU); ctx.fill();
         }
       }
     } else {
       const c = Pr(sideX, z, .5), D = c[2], rr0 = Math.min(.48 * f / D, H * .16);
-      // 轮拱/挡泥板（与纵梁连接，避免像独立黑球）
-      const fender = Pr(sideX, z, .86);
-      ctx.fillStyle = '#1c2024'; ctx.beginPath(); ctx.ellipse(fender[0], c[1] - rr0 * .2, rr0 * 1.16, rr0 * 1.06, 0, Math.PI, TAU); ctx.lineTo(c[0] + rr0 * 1.16, c[1] + rr0 * .25); ctx.lineTo(c[0] - rr0 * 1.16, c[1] + rr0 * .25); ctx.closePath(); ctx.fill();
-      const tg = ctx.createLinearGradient(c[0] - rr0, 0, c[0] + rr0, 0);
+      // 从侧后方看轮胎是扁椭圆（不是球）：胎宽约为胎高的 0.62，带轮拱、胎纹、金属轮毂和中心轴
+      const rx0 = rr0 * 0.62;
+      const fender = Pr(sideX, z, .88);
+      ctx.fillStyle = '#1c2024'; ctx.beginPath(); ctx.ellipse(fender[0], c[1] - rr0 * .18, rx0 * 1.22, rr0 * 1.08, 0, Math.PI, TAU); ctx.lineTo(c[0] + rx0 * 1.22, c[1] + rr0 * .27); ctx.lineTo(c[0] - rx0 * 1.22, c[1] + rr0 * .27); ctx.closePath(); ctx.fill();
+      const tg = ctx.createLinearGradient(c[0] - rx0, 0, c[0] + rx0, 0);
       tg.addColorStop(0, '#0a0c0e'); tg.addColorStop(.4, '#2f3439'); tg.addColorStop(.62, '#1a1d20'); tg.addColorStop(1, '#060708');
-      ctx.fillStyle = tg; ctx.beginPath(); ctx.ellipse(c[0], c[1], rr0 * .98, rr0, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = tg; ctx.beginPath(); ctx.ellipse(c[0], c[1], rx0, rr0, 0, 0, TAU); ctx.fill();
+      // 胎肩高光与胎纹（纵向弧线，控制在胎宽内）
+      ctx.strokeStyle = 'rgba(176,186,194,.27)'; ctx.lineWidth = Math.max(1, rr0 * .045);
+      ctx.beginPath(); ctx.ellipse(c[0] - rx0 * .12, c[1], rx0 * .80, rr0 * .86, 0, Math.PI * .58, Math.PI * 1.42); ctx.stroke();
       if (detail) {
-        ctx.strokeStyle = 'rgba(170,180,188,.22)'; ctx.lineWidth = Math.max(1, rr0 * .05);
-        for (const k of [-.4, 0, .4]) { ctx.beginPath(); ctx.moveTo(c[0] + k * rr0, c[1] - rr0 * .8); ctx.lineTo(c[0] + k * rr0 * 1.08, c[1] + rr0 * .8); ctx.stroke(); }
-        const hg = ctx.createRadialGradient(c[0] - rr0 * .1, c[1] - rr0 * .15, 1, c[0], c[1], rr0 * .62);
+        ctx.strokeStyle = 'rgba(170,180,188,.20)'; ctx.lineWidth = Math.max(1, rr0 * .05);
+        for (const k of [-.36, 0, .36]) { ctx.beginPath(); ctx.moveTo(c[0] + k * rx0, c[1] - rr0 * .84); ctx.lineTo(c[0] + k * rx0, c[1] + rr0 * .84); ctx.stroke(); }
+        const hg = ctx.createRadialGradient(c[0] - rx0 * .10, c[1] - rr0 * .15, 1, c[0], c[1], rx0 * .86);
         hg.addColorStop(0, '#d2d9de'); hg.addColorStop(.42, '#767f86'); hg.addColorStop(.7, '#343a3f'); hg.addColorStop(1, '#121417');
-        ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(c[0], c[1], rr0 * .58, rr0 * .58, 0, 0, TAU); ctx.fill();
-        ctx.fillStyle = '#16191c'; ctx.beginPath(); ctx.ellipse(c[0], c[1], rr0 * .17, rr0 * .17, 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(c[0], c[1], rx0 * .62, rr0 * .66, 0, 0, TAU); ctx.fill();
+        // 轮毂螺栓一圈，明确读作轮胎/轮毂
+        ctx.strokeStyle = 'rgba(20,24,27,.62)'; ctx.lineWidth = Math.max(.7, rr0 * .04);
+        for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; ctx.beginPath(); ctx.moveTo(c[0] + Math.cos(a) * rx0 * .22, c[1] + Math.sin(a) * rr0 * .24); ctx.lineTo(c[0] + Math.cos(a) * rx0 * .52, c[1] + Math.sin(a) * rr0 * .54); ctx.stroke(); }
+        ctx.fillStyle = '#16191c'; ctx.beginPath(); ctx.ellipse(c[0], c[1], rx0 * .20, rr0 * .20, 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = 'rgba(200,208,214,.7)'; ctx.beginPath(); ctx.ellipse(c[0], c[1], rx0 * .09, rr0 * .09, 0, 0, TAU); ctx.fill();
       }
     }
   }
@@ -6026,6 +6191,7 @@ function drawVehicleTunnelBackdrop(car, d, alpha, mode) {
   let bh = w * .9;
   if (mode === 'moto') bh = 1.55 * s; else if (mode === 'flatbed') bh = 1.75 * s;
   else if (car.variant === 'truck') bh = w * 1.08; else if (car.variant === 'bus') bh = w * .94;
+  else if (car.variant === 'rv') bh = w * 1.02; else if (car.variant === 'limo') bh = w * .84;
   const same = Math.abs(car.x - view.camX) < car.colW + .35;
   const rx = Math.max(w * (same ? .70 : .58) * 1.25, 8), ry = Math.max(bh * .74, 5);
   const a = clamp((same ? .46 : .34) * k * alpha, 0, .48);
@@ -6076,7 +6242,7 @@ function drawVehicleTunnelLight(car, d, alpha, mode) {
   } else if (car.variant === 'bus') {
     bodyH = w * .98;
     for (const sd of [-1, 1]) lamps.push({ x: px + sd * w * .36, y: gy - bodyH * .28, w: Math.max(2.6, w * .07), col: '255,58,38' });
-  } else if (car.variant === 'van' || car.variant === 'pickup' || car.variant === 'minitruck') {
+  } else if (car.variant === 'van' || car.variant === 'pickup' || car.variant === 'minitruck' || car.variant === 'hatch' || car.variant === 'coupe' || car.variant === 'limo' || car.variant === 'rv') {
     bodyH = w * .86;
     for (const sd of [-1, 1]) lamps.push({ x: px + sd * w * .34, y: gy - bodyH * .30, w: Math.max(2.5, w * .065), col: '255,60,40' });
   } else {
