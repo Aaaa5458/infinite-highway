@@ -25,12 +25,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/bKruFWdMJ6'
+          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/z8eI2VOJld'
           curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/WT3ZCcu43H'
           touch _site/.nojekyll
           grep -q '高速骑行' _site/index.html
-          grep -q 'v36 · 2026-12-29' _site/index.html
-          grep -q 'v36 · 2026-12-29 更新 · 好友房同屏联机版' _site/index.html
+          grep -q 'v37 · 2026-12-30' _site/index.html
+          grep -q 'v37 · 2026-12-30 更新 · 好友房同屏联机版' _site/index.html
           grep -q 'https://101.200.168.203' _site/index.html
           grep -q 'sb_publishable_1pCOPT8ewZt6fDeb_GNauQ_6ajD0FJv' _site/index.html
           grep -q 'submit_leaderboard' _site/index.html
@@ -54,6 +54,8 @@ jobs:
           grep -q 'autoTuneQuality' _site/index.html
           grep -q 'mpRivalState' _site/index.html
           grep -q 'buildPostOverlay' _site/index.html
+          grep -q 'desynchronized: true' _site/index.html
+          grep -q '650000 / (W * H)' _site/index.html
           test "$(stat -c%s _site/index.html)" -gt 50000
           file _site/share-cover.jpg
           file _site/share-cover.jpg | grep -qi 'JPEG image data'
