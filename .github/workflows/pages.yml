@@ -25,12 +25,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/UZ2pyE0caS'
+          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/WSpVbqpaO6'
           curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/WT3ZCcu43H'
           touch _site/.nojekyll
           grep -q '高速骑行' _site/index.html
-          grep -q 'v38 · 2026-12-30' _site/index.html
-          grep -q 'v38 · 2026-12-30 更新 · 极限下山 × 双载具联机版' _site/index.html
+          grep -q 'v39 · 2026-12-30' _site/index.html
+          grep -q 'v39 · 2026-12-30 更新 · 极限下山 × 双载具联机版 · 画质重制' _site/index.html
           grep -q 'https://101.200.168.203' _site/index.html
           grep -q 'sb_publishable_1pCOPT8ewZt6fDeb_GNauQ_6ajD0FJv' _site/index.html
           grep -q 'submit_leaderboard' _site/index.html
