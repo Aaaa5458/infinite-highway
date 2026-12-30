@@ -779,6 +779,225 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
 }
 
 </style>
+<style id="dhStyle">
+/* ============================================================
+   极限下山 · UI 样式（深色玻璃 + 黄绿 #d6ff3f 主色 + 橙色 #ff7a2e 点缀）
+   所有选择器带 dh- 前缀，避免与主游戏冲突。
+   ============================================================ */
+
+:root{
+  --dh-lime:#d6ff3f; --dh-lime2:#b8f227; --dh-orange:#ff7a2e;
+  --dh-ink:#070b0a; --dh-panel:rgba(8,13,12,.78); --dh-line:rgba(255,255,255,.15);
+  --dh-muted:rgba(244,247,238,.62); --dh-paper:#f1ead9;
+}
+
+.dh-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 14px);
+  background:linear-gradient(180deg,rgba(4,8,7,.55) 0%,rgba(4,8,7,.28) 45%,rgba(4,8,7,.62) 100%);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.dh-overlay.show{display:flex;animation:dhFade .18s ease;}
+@keyframes dhFade{from{opacity:0}to{opacity:1}}
+
+.dh-panel{width:min(560px,100%);max-height:100%;overflow:auto;box-sizing:border-box;
+  background:var(--dh-panel);border:1px solid var(--dh-line);border-radius:22px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  padding:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+
+/* ---------- 大厅 ---------- */
+.dh-lobby-panel{display:flex;flex-direction:column;gap:16px;}
+.dh-lobby-head{text-align:center;}
+.dh-eyebrow{margin:0 0 6px;font-size:11px;letter-spacing:2.6px;font-weight:800;color:var(--dh-lime);opacity:.92;}
+.dh-title{margin:0;font-size:clamp(26px,3.4vw,36px);font-weight:900;font-style:italic;letter-spacing:.5px;line-height:1.1;color:#fff;}
+.dh-title em{color:var(--dh-lime);font-style:inherit;margin-left:4px;text-shadow:0 0 18px rgba(214,255,63,.35);}
+.dh-title-en{display:block;font-size:10px;letter-spacing:3px;font-weight:700;color:var(--dh-muted);font-style:normal;margin-top:3px;}
+.dh-sub{margin:8px 0 0;font-size:12px;color:var(--dh-muted);letter-spacing:.3px;}
+
+.dh-veh-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dh-veh-card{position:relative;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;
+  padding:14px 12px;border-radius:18px;cursor:pointer;color:#fff;box-sizing:border-box;
+  background:linear-gradient(160deg,rgba(22,38,27,.85),rgba(10,18,13,.9));border:1px solid var(--dh-line);
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;}
+.dh-veh-card:hover{transform:translateY(-2px);border-color:rgba(214,255,63,.55);}
+.dh-veh-card.on{border-color:var(--dh-lime);box-shadow:0 0 0 1px rgba(214,255,63,.5),0 10px 26px rgba(214,255,63,.14);
+  background:linear-gradient(160deg,rgba(34,58,30,.9),rgba(14,26,16,.94));}
+.dh-veh-icon{width:52px;height:36px;display:grid;place-items:center;}
+.dh-veh-icon svg{width:52px;height:36px;}
+.dh-veh-name{font-size:15px;font-weight:800;}
+.dh-veh-en{font-size:9px;letter-spacing:1.6px;color:var(--dh-muted);}
+.dh-veh-tag{font-size:10.5px;color:#c4d4c4;}
+.dh-veh-bars{display:flex;flex-direction:column;gap:7px;width:100%;margin-top:12px;}
+.dh-bar-row{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:8px;}
+.dh-bar-row i{font-style:normal;font-size:10px;color:var(--dh-muted);letter-spacing:.05em;}
+.dh-bar-row b{position:relative;display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;}
+.dh-bar-row b::before{content:'';display:block;height:100%;width:var(--w);border-radius:3px;background:linear-gradient(90deg,var(--dh-orange),var(--dh-lime));}
+
+.dh-best-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px dashed rgba(214,255,63,.3);}
+.dh-best-label{font-size:12px;color:var(--dh-muted);letter-spacing:.5px;}
+.dh-best-time{font-size:18px;font-weight:900;color:var(--dh-lime);font-variant-numeric:tabular-nums;}
+
+.dh-btn-col{display:flex;flex-direction:column;gap:10px;}
+.dh-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dh-btn{height:50px;border-radius:14px;border:1px solid var(--dh-line);cursor:pointer;font-family:inherit;
+  font-size:15px;font-weight:800;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:10px;
+  color:#fff;background:rgba(255,255,255,.08);transition:transform .12s ease,background .12s ease,box-shadow .12s ease;}
+.dh-btn:hover{transform:translateY(-1px);}
+.dh-btn:active{transform:scale(.985);}
+.dh-btn:disabled{opacity:.38;cursor:not-allowed;transform:none;}
+.dh-btn-primary{background:var(--dh-lime);color:#081006;border-color:transparent;box-shadow:0 12px 30px rgba(214,255,63,.2);}
+.dh-btn-primary:hover{background:var(--dh-lime2);}
+.dh-btn-ghost{background:rgba(255,122,46,.14);border-color:rgba(255,122,46,.4);color:#ffc79a;}
+.dh-btn-mp{background:rgba(62,207,142,.14);border-color:rgba(62,207,142,.4);color:#9ff0cd;}
+.dh-btn-back{background:transparent;color:var(--dh-muted);}
+.dh-btn-glyph{font-weight:900;font-size:18px;}
+
+.dh-keys-hint{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:10.5px;color:var(--dh-muted);}
+.dh-keys-hint b{display:inline-block;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;margin-right:2px;}
+
+/* ---------- 局内 HUD ---------- */
+.dh-hud{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;}
+.dh-hud.show{display:block;}
+.dh-hud-top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;align-items:center;gap:10px;}
+.dh-capsule{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;font-size:14px;font-weight:800;
+  color:#fff;background:var(--dh-panel);border:1px solid var(--dh-line);font-variant-numeric:tabular-nums;}
+.dh-cap-ico{font-size:13px;}
+.dh-dist-cap{color:var(--dh-lime);}
+.dh-sect-cap{margin-left:auto;display:flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:12px;
+  background:var(--dh-panel);border:1px solid var(--dh-line);font-size:12px;}
+.dh-sect-cap #dhSectName{font-weight:800;color:#fff;}
+.dh-sect-dist{font-size:10.5px;color:var(--dh-muted);}
+.dh-sect-dist b{color:var(--dh-lime);font-variant-numeric:tabular-nums;}
+.dh-pause-btn{pointer-events:auto;margin-left:8px;width:40px;height:40px;border-radius:12px;border:1px solid var(--dh-line);
+  background:var(--dh-panel);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;}
+.dh-pause-btn:hover{border-color:var(--dh-lime);}
+
+.dh-air-hint{position:absolute;top:22%;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:14px;
+  background:rgba(8,13,12,.7);border:1px solid rgba(214,255,63,.4);color:var(--dh-lime);font-weight:800;font-size:15px;}
+.dh-air-hint b{font-variant-numeric:tabular-nums;}
+.dh-toast{position:absolute;top:30%;left:50%;transform:translateX(-50%);padding:9px 18px;border-radius:14px;
+  background:rgba(8,13,12,.82);border:1px solid var(--dh-line);color:#fff;font-weight:800;font-size:15px;white-space:nowrap;}
+.dh-toast.perfect{border-color:var(--dh-lime);color:var(--dh-lime);}
+.dh-toast.hit{border-color:var(--dh-orange);color:#ffc79a;}
+.dh-toast.info{border-color:#58b6ff;color:#cfe9ff;}
+
+.dh-countdown{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;}
+.dh-cd-num{font-size:clamp(72px,14vw,120px);font-weight:900;font-style:italic;color:var(--dh-lime);
+  text-shadow:0 0 34px rgba(214,255,63,.45),0 4px 18px rgba(0,0,0,.6);font-variant-numeric:tabular-nums;}
+.dh-cd-sub{margin-top:6px;font-size:14px;letter-spacing:3px;color:#fff;font-weight:700;}
+
+/* 触摸按钮 */
+.dh-touch-cluster{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;gap:12px;pointer-events:auto;}
+.dh-touch-left{left:14px;}
+.dh-touch-right{right:14px;}
+.dh-tbtn{position:relative;width:64px;height:64px;border-radius:50%;border:1px solid var(--dh-line);cursor:pointer;
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;background:var(--dh-panel);
+  transition:transform .1s ease,background .1s ease;touch-action:none;user-select:none;-webkit-user-select:none;}
+.dh-tbtn.on{background:rgba(214,255,63,.22);border-color:var(--dh-lime);transform:scale(.95);}
+.dh-arrow{font-size:30px;line-height:1;}
+.dh-brake{border-color:rgba(255,122,46,.5);color:#ffc79a;}
+.dh-throttle{border-color:rgba(62,207,142,.5);color:#9ff0cd;}
+.dh-jump{width:76px;height:76px;background:linear-gradient(160deg,rgba(214,255,63,.9),rgba(184,242,39,.75));color:#081006;border-color:transparent;}
+.dh-jump span{position:relative;z-index:2;}
+.dh-jump-ring{position:absolute;inset:0;border-radius:50%;opacity:0;}
+.dh-jump.on .dh-jump-ring{opacity:1;}
+
+/* ---------- 模态（暂停 / 结算 / 联机） ---------- */
+.dh-modal{background:linear-gradient(180deg,rgba(4,8,7,.66),rgba(4,8,7,.5));}
+.dh-modal-panel{display:flex;flex-direction:column;gap:14px;align-items:center;}
+.dh-modal-title{margin:0;font-size:24px;font-weight:900;font-style:italic;color:#fff;}
+.dh-modal-title em{color:var(--dh-lime);font-style:inherit;}
+
+.dh-finish-time{font-size:clamp(34px,5vw,44px);font-weight:900;color:var(--dh-lime);font-variant-numeric:tabular-nums;letter-spacing:.5px;}
+.dh-newbest{padding:5px 16px;border-radius:12px;background:rgba(214,255,63,.18);border:1px solid var(--dh-lime);color:var(--dh-lime);font-weight:800;font-size:14px;}
+.dh-best-line{font-size:12.5px;color:var(--dh-muted);}
+.dh-stat-grid{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.dh-stat{display:flex;flex-direction:column;gap:4px;padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.06);align-items:center;}
+.dh-stat-wide{grid-column:span 4;}
+.dh-stat-label{font-size:10px;color:var(--dh-muted);letter-spacing:.5px;}
+.dh-stat-val{font-size:16px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;}
+.dh-ranks{width:100%;display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto;}
+.dh-rank-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;}
+.dh-rank-row.self{background:rgba(214,255,63,.14);}
+.dh-rank-rk{font-weight:900;color:var(--dh-lime);width:22px;}
+.dh-rank-name{flex:1;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dh-rank-val{color:var(--dh-muted);font-variant-numeric:tabular-nums;}
+
+/* ---------- 联机面板 ---------- */
+.dh-mp-panel{width:min(580px,100%);}
+.dh-mp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.dh-mp-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--dh-line);background:transparent;color:#fff;font-size:18px;cursor:pointer;}
+.dh-mp-namerow{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.dh-mp-label{font-size:11px;color:var(--dh-muted);letter-spacing:.4px;}
+.dh-mp-input,.dh-mp-select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--dh-line);
+  background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:14px;}
+.dh-mp-input:focus,.dh-mp-select:focus{outline:none;border-color:var(--dh-lime);}
+.dh-mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dh-mp-card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--dh-line);}
+.dh-mp-card h3{margin:0;font-size:14px;color:#fff;}
+.dh-mp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dh-mp-status{margin:10px 0 0;min-height:16px;font-size:12px;color:var(--dh-muted);}
+.dh-mp-status.err{color:#ff8a76;}
+.dh-mp-room-head{display:flex;justify-content:space-between;gap:10px;}
+.dh-mp-room-title{font-size:16px;font-weight:800;color:#fff;}
+.dh-mp-room-code{font-size:12.5px;color:var(--dh-muted);margin-top:4px;}
+.dh-mp-room-code b{color:var(--dh-lime);font-size:15px;letter-spacing:2px;margin-right:6px;}
+.dh-mp-copy{border:1px solid var(--dh-line);background:transparent;color:var(--dh-lime);border-radius:8px;padding:2px 10px;font-size:11px;cursor:pointer;}
+.dh-mp-players{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:200px;overflow:auto;}
+.dh-mp-player{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;}
+.dh-mp-player.self{background:rgba(214,255,63,.13);}
+.dh-mp-pr{font-weight:900;color:var(--dh-lime);width:20px;}
+.dh-mp-pn{flex:1;color:#fff;}
+.dh-mp-pn b{color:var(--dh-orange);font-size:10px;margin-left:6px;}
+.dh-mp-pn i{color:var(--dh-muted);font-style:normal;font-size:10px;margin-left:6px;}
+.dh-mp-pst{color:var(--dh-muted);font-size:11.5px;}
+
+/* ---------- 竖屏适配 ---------- */
+@media (orientation:portrait) and (max-width:560px){
+  .dh-panel{padding:16px;border-radius:18px;}
+  .dh-veh-row{gap:10px;}
+  .dh-veh-card{padding:12px 8px;}
+  .dh-stat-grid{grid-template-columns:repeat(2,1fr);}
+  .dh-stat-wide{grid-column:span 2;}
+  .dh-mp-grid{grid-template-columns:1fr;}
+  .dh-hud-top{flex-wrap:wrap;}
+  .dh-sect-cap{order:3;margin-left:0;width:100%;}
+  .dh-touch-cluster{gap:10px;}
+  .dh-tbtn{width:58px;height:58px;}
+  .dh-jump{width:70px;height:70px;}
+}
+/* 低矮横屏（手机横放）紧凑化 */
+@media (max-height:480px) and (orientation:landscape){
+  .dh-panel{padding:14px;}
+  .dh-lobby-panel{gap:10px;}
+  .dh-veh-row{grid-template-columns:repeat(2,1fr);}
+  .dh-keys-hint{display:none;}
+}
+
+/* 修复：内联 display(flex/grid) 会覆盖 hidden 属性，导致倒计时/腾空提示/新纪录徽标关不掉 */
+[class^="dh-"][hidden],[class*=" dh-"][hidden],[id^="dh"][hidden]{display:none!important;}
+
+/* 主菜单「极限下山」入口卡（由构建脚本注入 index.html） */
+.dh-open-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 12px;padding:13px 18px;border-radius:18px;cursor:pointer;text-align:left;color:#fff;border:1px solid rgba(214,255,63,.34);background:linear-gradient(115deg,rgba(24,52,31,.94) 0%,rgba(11,23,17,.96) 52%,rgba(46,34,14,.92) 100%);box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;font-family:inherit}
+.dh-open-btn:hover{transform:translateY(-1px);border-color:rgba(214,255,63,.85);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(214,255,63,.25) inset,0 0 26px rgba(214,255,63,.16)}
+.dh-open-btn:active{transform:translateY(0) scale(.995)}
+.dh-open-glow{position:absolute;inset:-40% -20%;background:radial-gradient(ellipse at 12% 50%,rgba(214,255,63,.16),transparent 55%),radial-gradient(ellipse at 92% 110%,rgba(255,122,46,.20),transparent 55%);pointer-events:none}
+.dh-open-icon{position:relative;flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:linear-gradient(150deg,rgba(214,255,63,.22),rgba(8,14,10,.5));border:1px solid rgba(214,255,63,.4);display:grid;place-items:center}
+.dh-open-icon svg{width:30px;height:30px;display:block}
+.dh-open-txt{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dh-open-eyebrow{font-size:9.5px;letter-spacing:2.4px;font-weight:800;color:#d6ff3f;opacity:.92}
+.dh-open-title{font-size:clamp(19px,2.05vw,27px);font-weight:900;font-style:italic;line-height:1.12;letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,.5);white-space:nowrap}
+.dh-open-title em{color:#d6ff3f;font-style:inherit;margin-left:4px;text-shadow:0 0 18px rgba(214,255,63,.35)}
+.dh-open-sub{font-size:11px;color:#b7c8b7;line-height:1.35;letter-spacing:.2px}
+.dh-open-arrow{position:relative;flex:0 0 auto;font-size:26px;font-weight:900;color:#d6ff3f;line-height:1;transition:transform .16s ease}
+.dh-open-btn:hover .dh-open-arrow{transform:translateX(4px)}
+@media (max-width:520px){
+  .dh-open-btn{gap:10px;padding:10px 12px;border-radius:15px;margin:8px 0 10px}
+  .dh-open-icon{width:38px;height:38px;border-radius:11px}.dh-open-icon svg{width:25px;height:25px}
+  .dh-open-title{font-size:17px}.dh-open-sub{font-size:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dh-open-arrow{font-size:20px}
+}
+
+</style>
 </head>
 <body>
 <!-- 微信抓图回退：真实 JPG，置于最底层且不可见/不可点击，不影响游戏界面 -->
@@ -786,6 +1005,203 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <img id="shareCoverFallback" itemprop="image" src="https://aaaa5458.github.io/infinite-highway/share-cover.jpg" width="1200" height="630" alt="高速骑行 · 网页 3D 高速摩托，最高时速 500 km/h">
 </div>
 <canvas id="game" aria-label="高速骑行 第一视角高速摩托游戏画面"></canvas>
+
+<!-- ===== 极限下山 · DOM ===== -->
+<!-- ===== 极限下山 · DOM 片段（注入 <body>；#dhOpenBtn 由集成方放入 startOverlay） ===== -->
+
+<!-- 大厅 -->
+<section class="dh-overlay" id="dhLobby" aria-label="极限下山大厅">
+  <div class="dh-panel dh-lobby-panel">
+    <header class="dh-lobby-head">
+      <p class="dh-eyebrow">DOWNHILL · 极限下山</p>
+      <h1 class="dh-title">森林<em>速降</em><span class="dh-title-en">FOREST DOWNHILL</span></h1>
+      <p class="dh-sub">1.08 km · 落差 183 m · 单人计时 / 幽灵挑战 / 好友联机</p>
+    </header>
+
+    <div class="dh-veh-row" id="dhVehRow">
+      <button class="dh-veh-card" type="button" data-dh-veh="bike" aria-pressed="true">
+        <span class="dh-veh-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 32" fill="none"><circle cx="11" cy="23" r="7" stroke="#d6ff3f" stroke-width="2.2"/><circle cx="37" cy="23" r="7" stroke="#d6ff3f" stroke-width="2.2"/><path d="M11 23l9-13h10l7 13M20 10l4 13M27 10h6" stroke="#ff7a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="dh-veh-name">山地自行车</span>
+        <span class="dh-veh-en">MOUNTAIN BIKE</span>
+        <span class="dh-veh-tag">轻快灵活 · 踩踏起跳</span>
+        <span class="dh-veh-bars">
+          <span class="dh-bar-row"><i>极速</i><b style="--w:58%"></b></span>
+          <span class="dh-bar-row"><i>加速</i><b style="--w:62%"></b></span>
+          <span class="dh-bar-row"><i>腾空</i><b style="--w:70%"></b></span>
+          <span class="dh-bar-row"><i>操控</i><b style="--w:88%"></b></span>
+        </span>
+      </button>
+      <button class="dh-veh-card" type="button" data-dh-veh="moto" aria-pressed="false">
+        <span class="dh-veh-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 32" fill="none"><circle cx="11" cy="23" r="7" stroke="#ff7a2e" stroke-width="2.2"/><circle cx="37" cy="23" r="7" stroke="#ff7a2e" stroke-width="2.2"/><path d="M13 23l6-11h12l6 11M19 12l-2-5h8M25 12l3 11" stroke="#d6ff3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="dh-veh-name">越野摩托</span>
+        <span class="dh-veh-en">DIRT MOTO</span>
+        <span class="dh-veh-tag">高速冲坡 · 大跳台压制</span>
+        <span class="dh-veh-bars">
+          <span class="dh-bar-row"><i>极速</i><b style="--w:92%"></b></span>
+          <span class="dh-bar-row"><i>加速</i><b style="--w:86%"></b></span>
+          <span class="dh-bar-row"><i>腾空</i><b style="--w:60%"></b></span>
+          <span class="dh-bar-row"><i>操控</i><b style="--w:66%"></b></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="dh-best-row" id="dhBestRow">
+      <span class="dh-best-label">个人最佳</span>
+      <span class="dh-best-time" id="dhBestTime">暂无纪录</span>
+    </div>
+
+    <div class="dh-btn-col">
+      <button class="dh-btn dh-btn-primary" id="dhStartBtn" type="button">
+        <span class="dh-btn-glyph">»</span> 开始速降
+      </button>
+      <div class="dh-btn-row">
+        <button class="dh-btn dh-btn-ghost" id="dhGhostBtn" type="button" disabled>幽灵挑战</button>
+        <button class="dh-btn dh-btn-mp" id="dhMpOpenBtn" type="button">🏔 好友联机</button>
+      </div>
+      <button class="dh-btn dh-btn-back" id="dhBackHwBtn" type="button">← 返回高速</button>
+    </div>
+
+    <footer class="dh-keys-hint" id="dhKeysHint">
+      <span><b>A</b>/<b>D</b> 转向</span><span><b>W</b> 蹬车 / 油门</span><span><b>S</b> 刹车</span><span><b>空格</b> 按住蓄力 · 松开跳</span><span><b>P</b> 暂停</span>
+    </footer>
+  </div>
+</section>
+
+<!-- 局内 HUD -->
+<section class="dh-hud" id="dhHud" aria-label="比赛 HUD">
+  <div class="dh-hud-top">
+    <div class="dh-capsule dh-timer-cap">
+      <span class="dh-cap-ico">⏱</span><span id="dhTimer">00:00.00</span>
+    </div>
+    <div class="dh-capsule dh-dist-cap">
+      <span id="dhDistNow">0</span> / <span id="dhDistTotal">1080</span> m
+    </div>
+    <div class="dh-sect-cap">
+      <span id="dhSectName">山脊林道</span>
+      <span class="dh-sect-dist">剩余 <b id="dhSectDist">1080</b> m</span>
+    </div>
+    <button class="dh-pause-btn" id="dhPauseBtn" type="button" aria-label="暂停">⏸</button>
+  </div>
+
+  <div class="dh-air-hint" id="dhAir" hidden>腾空 <b id="dhAirPeak">0.0</b> m</div>
+  <div class="dh-toast" id="dhToast" hidden></div>
+  <div class="dh-countdown" id="dhCountdown" hidden>
+    <div class="dh-cd-num" id="dhCdNum">3</div>
+    <div class="dh-cd-sub">准备出发</div>
+  </div>
+
+  <div class="dh-touch-cluster dh-touch-left">
+    <button class="dh-tbtn dh-arrow" type="button" data-dh="left" aria-label="左转">‹</button>
+    <button class="dh-tbtn dh-arrow" type="button" data-dh="right" aria-label="右转">›</button>
+  </div>
+  <div class="dh-touch-cluster dh-touch-right">
+    <button class="dh-tbtn dh-throttle" type="button" data-dh="throttle" aria-label="油门"><span id="dhThrottleLabel">蹬车</span></button>
+    <button class="dh-tbtn dh-brake" type="button" data-dh="brake" aria-label="刹车">刹车</button>
+    <button class="dh-tbtn dh-jump" type="button" data-dh="jump" aria-label="跳跃"><span id="dhJumpLabel">松开跳</span><i class="dh-jump-ring" id="dhJumpRing"></i></button>
+  </div>
+</section>
+
+<!-- 暂停层 -->
+<section class="dh-overlay dh-modal" id="dhPause" aria-label="暂停">
+  <div class="dh-panel dh-modal-panel">
+    <p class="dh-eyebrow">PAUSED</p>
+    <h2 class="dh-modal-title">已暂停</h2>
+    <div class="dh-btn-col">
+      <button class="dh-btn dh-btn-primary" id="dhResumeBtn" type="button">继续骑行</button>
+      <button class="dh-btn dh-btn-ghost" id="dhRestartBtn" type="button">重新开始</button>
+      <button class="dh-btn dh-btn-back" id="dhBackLobbyBtn" type="button">返回大厅</button>
+    </div>
+  </div>
+</section>
+
+<!-- 结算层 -->
+<section class="dh-overlay dh-modal" id="dhFinish" aria-label="结算">
+  <div class="dh-panel dh-modal-panel dh-finish-panel">
+    <p class="dh-eyebrow">FINISH</p>
+    <h2 class="dh-modal-title">冲线！</h2>
+    <div class="dh-finish-time" id="dhFinishTime">00:00.00</div>
+    <div class="dh-newbest" id="dhNewBest" hidden>新纪录！</div>
+    <div class="dh-best-line" id="dhBestLine">个人最佳 —</div>
+    <div class="dh-stat-grid" id="dhStatGrid">
+      <div class="dh-stat"><span class="dh-stat-label">最高时速</span><span class="dh-stat-val" id="dhStatTop">0 km/h</span></div>
+      <div class="dh-stat"><span class="dh-stat-label">最大腾空</span><span class="dh-stat-val" id="dhStatAir">0.0 m</span></div>
+      <div class="dh-stat"><span class="dh-stat-label">跳跃次数</span><span class="dh-stat-val" id="dhStatJumps">0</span></div>
+      <div class="dh-stat"><span class="dh-stat-label">完美起跳</span><span class="dh-stat-val" id="dhStatPerfect">0</span></div>
+      <div class="dh-stat dh-stat-wide"><span class="dh-stat-label">总分</span><span class="dh-stat-val" id="dhStatScore">0</span></div>
+    </div>
+    <div class="dh-ranks" id="dhFinishRanks" hidden></div>
+    <div class="dh-btn-col">
+      <button class="dh-btn dh-btn-primary" id="dhAgainBtn" type="button">再来一局</button>
+      <button class="dh-btn dh-btn-mp" id="dhFinishRoomBtn" type="button" hidden>返回房间</button>
+      <button class="dh-btn dh-btn-back" id="dhFinishLobbyBtn" type="button">返回大厅</button>
+    </div>
+  </div>
+</section>
+
+<!-- 好友联机面板 -->
+<section class="dh-overlay dh-modal" id="dhMpPanel" aria-label="好友联机">
+  <div class="dh-panel dh-modal-panel dh-mp-panel">
+    <div class="dh-mp-head">
+      <div>
+        <p class="dh-eyebrow">FRIEND ROOM · 好友房联机</p>
+        <h2 class="dh-modal-title">下山<em>联机</em></h2>
+      </div>
+      <button class="dh-mp-close" id="dhMpCloseBtn" type="button" aria-label="关闭">×</button>
+    </div>
+
+    <div id="dhMpEntry">
+      <div class="dh-mp-namerow">
+        <label class="dh-mp-label" for="dhMpName">我的昵称</label>
+        <input class="dh-mp-input" id="dhMpName" maxlength="12" placeholder="小言" autocomplete="off">
+      </div>
+      <div class="dh-mp-grid">
+        <div class="dh-mp-card">
+          <h3>创建好友房</h3>
+          <label class="dh-mp-label" for="dhMpRoomName">房间名</label>
+          <input class="dh-mp-input" id="dhMpRoomName" maxlength="18" placeholder="下山速降" autocomplete="off">
+          <div class="dh-mp-row">
+            <div><label class="dh-mp-label" for="dhMpMax">人数</label>
+              <select class="dh-mp-select" id="dhMpMax"><option value="2">2 人</option><option value="4" selected>4 人</option><option value="8">8 人</option></select></div>
+            <div><label class="dh-mp-label" for="dhMpCd">倒计时</label>
+              <select class="dh-mp-select" id="dhMpCd"><option value="3" selected>3 秒</option><option value="5">5 秒</option></select></div>
+          </div>
+          <button class="dh-btn dh-btn-primary" id="dhMpCreateBtn" type="button">创建房间</button>
+        </div>
+        <div class="dh-mp-card">
+          <h3>加入好友房</h3>
+          <label class="dh-mp-label" for="dhMpCode">房间号（4 位）</label>
+          <input class="dh-mp-input" id="dhMpCode" maxlength="4" placeholder="0000" autocomplete="off" inputmode="numeric">
+          <label class="dh-mp-label" for="dhMpPwd">密码（可选）</label>
+          <input class="dh-mp-input" id="dhMpPwd" maxlength="16" placeholder="无密码" autocomplete="off">
+          <button class="dh-btn dh-btn-mp" id="dhMpJoinBtn" type="button">加入房间</button>
+        </div>
+      </div>
+      <p class="dh-mp-status" id="dhMpStatus"></p>
+    </div>
+
+    <div id="dhMpRoom" hidden>
+      <div class="dh-mp-room-head">
+        <div>
+          <div class="dh-mp-room-title" id="dhMpRoomTitle">好友房</div>
+          <div class="dh-mp-room-code">房号 <b id="dhMpRoomCode">----</b>
+            <button class="dh-mp-copy" id="dhMpCopyBtn" type="button">复制</button>
+          </div>
+        </div>
+      </div>
+      <div class="dh-mp-players" id="dhMpPlayers"></div>
+      <p class="dh-mp-status" id="dhMpRoomStatus"></p>
+      <div class="dh-btn-col">
+        <button class="dh-btn dh-btn-primary" id="dhMpStartBtn" type="button" hidden>开始速降</button>
+        <button class="dh-btn dh-btn-back" id="dhMpLeaveBtn" type="button">离开房间</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="vignette"></div>
 <div class="scanline"></div>
 <div class="flash" id="flash"></div>
@@ -908,7 +1324,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v37 · 2026-12-30 · 画质 4 档 / 满画质满帧率 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v38 · 2026-12-30 · 画质 4 档 / 满画质满帧率 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -984,7 +1400,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
   <div class="panel">
     <p class="eyebrow">G500 · HIGHWAY RUNNER</p>
     <h1 class="title">高速<em>骑行</em><span class="thin">HIGHWAY 500</span></h1>
-    <div class="chips"><span class="chip hot">最高 500 km/h</span><span class="chip">四车道高速</span><span class="chip">平板车飞跃</span><span class="chip">定速巡航</span><span class="chip">全网排行榜</span><span class="chip">第一/第三人称</span><span class="chip hot">人车飞跃</span><span class="chip hot">金币 / 星币拾取</span><span class="chip">特技加分</span><span class="chip hot">车库商城</span></div>
+    <div class="chips"><span class="chip hot">极限下山 · 双载具</span><span class="chip hot">最高 500 km/h</span><span class="chip">四车道高速</span><span class="chip">平板车飞跃</span><span class="chip">定速巡航</span><span class="chip">全网排行榜</span><span class="chip">第一/第三人称</span><span class="chip hot">人车飞跃</span><span class="chip hot">金币 / 星币拾取</span><span class="chip">特技加分</span><span class="chip hot">车库商城</span></div>
     <button class="start-help-toggle" id="startGuideToggle" type="button" aria-expanded="false" aria-controls="startGuide">玩法说明 ▾</button>
     <div class="start-guide" id="startGuide" hidden>
     <p class="lead">高速 3D 摩托骑行，写实公路视效。最高时速 500 km/h——左右变道、贴身超车、冲上平板车飞跃、隧道疾驰，还能定速巡航。路上拾取金币与稀有星币，本局总分 = 基础分 + 拾取分 + 特技分；每局结束自动存入可用积分，可在车库商城解锁车型、涂装与骑手装备。第一/第三人称随时切换，按喇叭开路。</p>
@@ -996,10 +1412,22 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
       <div class="howto-item"><div class="keys"><span class="key">V</span><span class="key">空格</span></div><small>切换视角 · 按喇叭</small></div>
     </div>
     </div>
+    <button class="dh-open-btn" id="dhOpenBtn" type="button" aria-label="进入极限下山模式">
+  <span class="dh-open-glow" aria-hidden="true"></span>
+  <span class="dh-open-icon" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none"><path d="M4 39L19 13l9 15 5-8 11 19z" fill="#1f3b24" stroke="#d6ff3f" stroke-width="2" stroke-linejoin="round"/><path d="M19 13l4.5 7.6L17 27l-3-3.2z" fill="#d6ff3f" opacity=".9"/><circle cx="32" cy="24" r="5.2" fill="none" stroke="#ffb35c" stroke-width="2.2"/><circle cx="32" cy="24" r="1.4" fill="#ffb35c"/><path d="M27.5 25.5l-4.5-5.2M36.5 24h3.6l1.8-2.6" stroke="#ffb35c" stroke-width="2" stroke-linecap="round"/></svg>
+  </span>
+  <span class="dh-open-txt">
+    <span class="dh-open-eyebrow">NEW MODE · DOWNHILL 1.08 KM</span>
+    <span class="dh-open-title">极限下山<em>森林速降</em></span>
+    <span class="dh-open-sub">落差 183 m · 山地自行车 / 越野摩托 任选 · 个人计时 · 幽灵挑战 · 好友联机</span>
+  </span>
+  <span class="dh-open-arrow" aria-hidden="true">→</span>
+</button>
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v37 · 2026-12-30 更新 · 好友房同屏联机版</div>
+    <div class="app-ver" id="appVer">v38 · 2026-12-30 更新 · 极限下山 × 双载具联机版</div>
   </div>
 </section>
 
@@ -5380,6 +5808,7 @@ function spawnParticles(kind, n) {
   }
 }
 function update(dt, now) {
+  if (typeof DH !== 'undefined' && DH.active) { DH.update(dt, now); return; }
   shakeT = now;
   if (state.mode === 'menu') {
     state.menuScroll = Math.min(56, state.menuScroll + dt * 12); // 菜单预览固定在白天高速段
@@ -8650,6 +9079,7 @@ function drawParticles(now) {
 }
 
 function render(now) {
+  if (typeof DH !== 'undefined' && DH.active) { DH.render(now); return; }
   computeView(now);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.fillStyle = '#071013'; ctx.fillRect(0, 0, W, H);
@@ -8793,6 +9223,3546 @@ resize();
 lastFrame = performance.now();
 requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); });
 
+
+
+/* ============================================================
+   极限下山 · 模块（dh/ 目录构建注入）
+============================================================ */
+
+/* ---- dh_track.js ---- */
+/* ============================================================
+   极限下山 · 赛道数据（确定性生成，1080 m / 落差 183 m）
+   —— 模块：DH.Track
+   坐标约定：s = 沿赛道里程(m)，x = 横向偏移(m，正=右)，
+   world: X = 东，Z = 北(前进)，Y = 高度(向上为正，起点 0，终点 -183)
+   heading θ：前进方向 = (sinθ, cosθ)，右方向 = (cosθ, -sinθ)
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH = GH.DH || {};
+
+  const L = 1080;
+  const DROP = 183;
+
+  // 曲率关键帧 [s, κ(rad/m)]，正 = 右弯
+  const CURV_KEYS = [
+    [0, 0], [26, 0],
+    [52, 0.014], [70, 0.010],
+    [92, -0.010], [120, -0.018], [145, -0.008],
+    [165, 0.012], [188, 0.020], [212, 0.004],
+    [236, -0.018], [262, -0.022], [286, -0.004],
+    [308, 0.018], [335, 0.022], [360, 0.002],
+    [385, -0.020], [412, -0.024], [440, -0.004],
+    [462, 0.008], [485, 0.004], [495, 0.001],
+    [540, 0.001],
+    [565, -0.016], [592, -0.022], [615, -0.006],
+    [635, 0.014], [655, 0.012], [680, -0.004],
+    [710, -0.016], [740, -0.018], [765, 0.004],
+    [788, 0.018], [815, 0.022], [842, 0.004],
+    [868, -0.012], [890, -0.020], [912, -0.004],
+    [925, 0.010], [936, 0.060], [962, 0.060], [978, 0.060], [990, 0.006],
+    [1000, 0.004], [1025, 0.012], [1050, 0.008], [1068, 0], [1080, 0],
+  ];
+
+  // 坡度关键帧 [s, grade]（正 = 下坡，-dY/ds）；总和会归一化到恰好 183 m 落差
+  const SLOPE_KEYS = [
+    [0, 0.10], [20, 0.16], [60, 0.20], [100, 0.17], [150, 0.22], [200, 0.15],
+    [250, 0.19], [300, 0.23], [350, 0.16], [400, 0.20], [450, 0.17],
+    [493, 0.135], [540, 0.15], [600, 0.21], [638, 0.16], [660, 0.13],
+    [700, 0.20], [760, 0.24], [820, 0.18], [880, 0.14], [919, 0.07],
+    [970, 0.09], [1020, 0.16], [1080, 0.12],
+  ];
+
+  // 赛道半宽关键帧 [s, halfW(m)] —— 单车道土路，木桥/回头弯/伐木场加宽
+  const WIDTH_KEYS = [
+    [0, 2.9], [16, 2.6], [60, 1.95], [94, 1.8], [200, 1.75], [300, 1.85],
+    [400, 1.7], [460, 1.85], [490, 2.15], [493, 2.2], [540, 2.2],
+    [562, 1.95], [638, 1.9], [646, 2.5], [690, 2.5], [720, 1.95],
+    [850, 1.8], [910, 2.0], [925, 2.45], [985, 2.4], [1010, 2.15], [1080, 2.7],
+  ];
+
+  // 跳台（土坡 kicker）：start s, 长度, 台高, 半宽, 横向中心
+  const RAMPS = [
+    { s: 168, len: 4.0, h: 0.85, halfW: 1.25, cx: 0 },
+    { s: 300, len: 4.5, h: 0.95, halfW: 1.25, cx: 0 },
+    { s: 448, len: 3.5, h: 0.75, halfW: 1.20, cx: 0 },
+    { s: 656, len: 6.5, h: 1.70, halfW: 1.65, cx: 0 },
+    { s: 762, len: 4.5, h: 1.00, halfW: 1.25, cx: 0 },
+    { s: 856, len: 4.5, h: 1.05, halfW: 1.25, cx: 0 },
+  ];
+
+  // 分段（HUD 显示「当前路段名 + 剩余米数」，与参考视频一致）
+  const SECTIONS = [
+    { s: 0, name: '山脊林道', en: 'RIDGE TRAIL' },
+    { s: 493, name: '溪谷木桥', en: 'CREEK BRIDGE' },
+    { s: 638, name: '伐木场', en: 'LOGGING CAMP' },
+    { s: 919, name: '回头弯', en: 'HAIRPIN' },
+    { s: 1080, name: '终点', en: 'FINISH' },
+  ];
+
+  // 特殊区间（渲染/玩法共用）
+  const BRIDGE = { a: 493, b: 540, width: 2.2, drop: 5.5 }; // 木桥：下方溪谷深 5.5m
+  const HAIRPIN = { a: 925, b: 990 };
+  const CAMP = { a: 638, b: 720 };
+
+  function interpKeys(keys, s) {
+    if (s <= keys[0][0]) return keys[0][1];
+    const last = keys.length - 1;
+    if (s >= keys[last][0]) return keys[last][1];
+    let lo = 0, hi = last;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (keys[mid][0] <= s) lo = mid; else hi = mid;
+    }
+    const a = keys[lo], b = keys[hi];
+    const t = (s - a[0]) / (b[0] - a[0]);
+    const u = 0.5 - 0.5 * Math.cos(Math.PI * t); // 余弦平滑，避免曲率突变
+    return a[1] + (b[1] - a[1]) * u;
+  }
+
+  // ---- 构建 ----
+  const N = L + 1;
+  const x = new Float64Array(N), z = new Float64Array(N);
+  const y = new Float64Array(N), heading = new Float64Array(N);
+  const hx = new Float64Array(N), hz = new Float64Array(N);
+  const curv = new Float64Array(N), slope = new Float64Array(N), halfW = new Float64Array(N);
+
+  let rawSum = 0;
+  const rawG = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    curv[i] = interpKeys(CURV_KEYS, i);
+    rawG[i] = interpKeys(SLOPE_KEYS, i);
+    halfW[i] = interpKeys(WIDTH_KEYS, i);
+  }
+  for (let i = 0; i < L; i++) rawSum += rawG[i];
+  const gScale = DROP / rawSum;
+
+  // 积分 heading / 位置 / 高程
+  let hd = 0;
+  heading[0] = 0; hx[0] = 0; hz[0] = 1; x[0] = 0; z[0] = 0; y[0] = 0;
+  slope[0] = rawG[0] * gScale;
+  for (let i = 0; i < L; i++) {
+    // 中点法更稳
+    const kMid = (curv[i] + curv[i + 1]) * 0.5;
+    hd += kMid;
+    heading[i + 1] = hd;
+    hx[i + 1] = Math.sin(hd); hz[i + 1] = Math.cos(hd);
+    const th = (heading[i] + heading[i + 1]) * 0.5;
+    x[i + 1] = x[i] + Math.sin(th);
+    z[i + 1] = z[i] + Math.cos(th);
+    slope[i + 1] = rawG[i + 1] * gScale;
+    y[i + 1] = y[i] - rawG[i] * gScale;
+  }
+  // 精确校正终点高程（消除浮点误差）
+  const yErr = y[L] - (-DROP);
+  for (let i = 0; i < N; i++) y[i] -= yErr * (i / L);
+
+  // 跳台抬升（土坡：u^2 曲面，末端直接断开）
+  function liftAt(s, lat) {
+    if (s < 0) return 0;
+    for (let i = 0; i < RAMPS.length; i++) {
+      const r = RAMPS[i];
+      if (s >= r.s && s < r.s + r.len && Math.abs(lat - r.cx) <= r.halfW) {
+        const u = (s - r.s) / r.len;
+        return r.h * (u * u);
+      }
+    }
+    return 0;
+  }
+  function groundAt(s, lat) {
+    if (s < 0) return elev(s);
+    s = Math.min(L, s);
+    return elev(s) + liftAt(s, lat);
+  }
+  function elev(s) {
+    if (s <= 0) return y[0] + (s * slope[0] * -1);
+    if (s >= L) return y[L];
+    const i = Math.floor(s), t = s - i;
+    return y[i] + (y[i + 1] - y[i]) * t;
+  }
+  function sample(s) {
+    // s<0：按起点切线线性外推（相机在大厅/起点会退到 0 之前，不能钳到 0 否则相机钻进骑手身体）
+    if (s < 0) {
+      const k = -s;
+      return {
+        s, x: x[0] - hx[0] * k, z: z[0] - hz[0] * k, y: y[0] + slope[0] * k,
+        heading: heading[0], hx: hx[0], hz: hz[0], curv: curv[0], slope: slope[0], halfW: halfW[0],
+      };
+    }
+    s = Math.min(L, s);
+    const i = Math.min(L - 1, Math.floor(s)), t = s - i;
+    const lerp = (a, b) => a + (b - a) * t;
+    return {
+      s, x: lerp(x[i], x[i + 1]), z: lerp(z[i], z[i + 1]), y: lerp(y[i], y[i + 1]),
+      heading: lerp(heading[i], heading[i + 1]),
+      hx: lerp(hx[i], hx[i + 1]), hz: lerp(hz[i], hz[i + 1]),
+      curv: lerp(curv[i], curv[i + 1]), slope: lerp(slope[i], slope[i + 1]),
+      halfW: lerp(halfW[i], halfW[i + 1]),
+    };
+  }
+  function halfWidthAt(s) {
+    s = Math.max(0, Math.min(L, s));
+    const i = Math.min(L - 1, Math.floor(s)), t = s - i;
+    return halfW[i] + (halfW[i + 1] - halfW[i]) * t;
+  }
+  // 世界坐标：沿赛道 s、横向 lat（+右）、离地 up
+  function worldPoint(s, lat, up, out) {
+    const sm = sample(s);
+    const rx = sm.hz, rz = -sm.hx; // 右向量 = (cosθ, -sinθ)
+    const o = out || {};
+    o.x = sm.x + rx * lat;
+    o.z = sm.z + rz * lat;
+    o.y = sm.y + (up || 0);
+    return o;
+  }
+  function sectionAt(s) {
+    let cur = SECTIONS[0];
+    for (let i = 0; i < SECTIONS.length; i++) if (s >= SECTIONS[i].s) cur = SECTIONS[i];
+    return cur;
+  }
+  function inBridge(s) { return s >= BRIDGE.a && s <= BRIDGE.b; }
+  function inCamp(s) { return s >= CAMP.a && s <= CAMP.b; }
+  function inHairpin(s) { return s >= HAIRPIN.a && s <= HAIRPIN.b; }
+  // 小地图折线：横轴 = 进度 u(0..1)，纵轴 v(0..1) = 归一化横向位移 x(s)
+  const mapPts = [];
+  (function () {
+    let mn = 1e9, mx = -1e9;
+    for (let i = 0; i <= L; i += 6) { mn = Math.min(mn, x[i]); mx = Math.max(mx, x[i]); }
+    const span = Math.max(1, mx - mn);
+    for (let i = 0; i <= L; i += 4) {
+      mapPts.push({ s: i, u: i / L, v: (x[i] - mn) / span });
+    }
+    // 平滑（三次滑动平均），让轮廓更像参考视频的蜿蜒线
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 1; i < mapPts.length - 1; i++) {
+        mapPts[i].v = (mapPts[i - 1].v + mapPts[i].v * 2 + mapPts[i + 1].v) * 0.25;
+      }
+    }
+  })();
+
+  DH.Track = {
+    L, DROP, N, SEED: 20261230,
+    x, z, y, heading, hx, hz, curv, slope, halfW,
+    ramps: RAMPS, sections: SECTIONS,
+    BRIDGE, HAIRPIN, CAMP,
+    sample, elev, liftAt, groundAt, halfWidthAt, worldPoint, sectionAt,
+    inBridge, inCamp, inHairpin, mapPts,
+    // 供测试/调试
+    bounds: (function () {
+      let mnx = 1e9, mxx = -1e9, mnz = 1e9, mxz = -1e9;
+      for (let i = 0; i < N; i++) { mnx = Math.min(mnx, x[i]); mxx = Math.max(mxx, x[i]); mnz = Math.min(mnz, z[i]); mxz = Math.max(mxz, z[i]); }
+      return { mnx, mxx, mnz, mxz, endHeading: heading[L] };
+    })(),
+  };
+})();
+
+
+/* ---- dh_core.js ---- */
+/* ============================================================
+   极限下山 · 核心骨架（DH 命名空间 / 状态契约 / 输入 / 相机投影 / 生命周期）
+   —— 模块：DH（核心）
+   约定：本文件被注入到主 IIFE 内，与游戏共享 W/H/DPR/ctx/keys/down/$ 等闭包变量；
+   独立调试页 dh_dev.html 会提供同名全局变量。
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH = GH.DH || {};
+  const T = DH.Track;
+  if (!T) { console.error('[DH] Track 未加载，顺序应为 dh_track → dh_core → …'); return; }
+
+  const $id = (id) => (typeof document !== 'undefined' ? document.getElementById(id) : null);
+
+  // ---------- 主题色 ----------
+  DH.C = {
+    lime: '#d6ff3f', lime2: '#b8f227', ink: '#070b0a', panel: 'rgba(8,13,12,.78)',
+    fog: '#c9ddd0', sun: '#fff0c2', dirt: '#8a6c4b', dirtDark: '#5b4832',
+    green: '#2f5a31', greenDeep: '#16281b', red: '#e04a33', white: '#f1ead9',
+  };
+
+  // ---------- 全局状态（冻结契约：字段名不得改名；允许新增字段） ----------
+  const S = DH.state = {
+    // 局内进度
+    s: 0, x: 0,                // 沿赛道里程(m) / 横向偏移(m, +右)
+    v: 0,                      // 速度 km/h
+    topSpeed: 0,
+    y: 0, vy: 0,               // 离地高度(m) / 竖直速度(m/s)
+    air: false, airT: 0, airPeak: 0, airCount: 0, maxAir: 0,
+    time: 0,                   // 计时(s)
+    countdown: 0,              // 倒计时剩余秒（>0 时不发车、不计时）
+    veh: 'bike',               // 'bike' | 'moto'
+    steerInput: 0, lean: 0, yaw: 0,
+    wheelRot: 0, pedal: 0,
+    crouch: 0, brake: 0, throttle: 0, bounce: 0, shake: 0,
+    score: 0, jumps: 0, perfects: 0,
+    finished: false, finishTime: 0, newBest: false, bestBefore: 0,
+    wreck: 0,
+    dust: [],                  // 粒子 [{ws,wl,wu,vx,vy,vz,life,max,size,kind}]（ws=沿赛道 s, wl=横向, wu=离地高度）
+    toast: { text: '', sub: '', kind: '', t0: 0, dur: 0 },
+    fir: 0,                    // 泄漏/尘雾总强度 0..1（视觉）
+    // 相机（由 Game.updateCamera 写入；World/Vehicles 只读）
+    cam: { s: 0, x: 0, wx: 0, wy: 0, wz: 0, hx: 0, hz: 1, rx: 1, rz: 0, yaw: 0, pitch: 0.1, fov: 1 },
+    // 其他车手（联机玩家 / 幽灵）：[{name,s,x,veh,color,alpha,isGhost,finished}]
+    rivals: [],
+    ghost: null,               // {samples:[{t,s,x}], time, veh} 个人最佳幽灵
+    rec: null,                 // 本局录制中的幽灵采样
+    // 元信息
+    mp: false, roomCode: '', playerName: '',
+  };
+
+  // ---------- 模块注册表 ----------
+  DH.mode = 'off';             // 'off' | 'lobby' | 'run' | 'paused' | 'finish'
+  DH.phase = 'idle';           // 'idle' | 'run' | 'finished'（倒计时由 state.countdown 表示）
+  Object.defineProperty(DH, 'active', { get() { return DH.mode !== 'off'; } });
+
+  // ---------- 视图尺寸 / 相机投影（World、Vehicles、UI 共用） ----------
+  DH.dim = function () {
+    const w = (typeof W !== 'undefined' ? W : (typeof innerWidth !== 'undefined' ? innerWidth : 1280));
+    const h = (typeof H !== 'undefined' ? H : (typeof innerHeight !== 'undefined' ? innerHeight : 720));
+    return { W: w, H: h };
+  };
+  DH.focal = function () {
+    const d = DH.dim();
+    return 0.82 * Math.min(d.W, d.H * 1.6);
+  };
+  // 世界坐标 → 屏幕。返回 {sx, sy, z, sc} 或 null（在相机后方/太近）
+  // sc = 焦距/深度 = 该深度处 1 米对应的像素数
+  DH.project = function (wx, wy, wz, cam, out) {
+    cam = cam || S.cam;
+    const dx = wx - cam.wx, dz = wz - cam.wz, dy = wy - cam.wy;
+    const fx = dx * cam.rx + dz * cam.rz;      // 右
+    const fz = dx * cam.hx + dz * cam.hz;      // 前（水平）
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const zc = fz * cp - dy * sp;
+    if (zc < 0.12) return null;
+    const yc = dy * cp + fz * sp;
+    const sc = DH.focal() / zc;
+    const d = DH.dim();
+    out = out || {};
+    out.sx = d.W * 0.5 + fx * sc;
+    out.sy = d.H * 0.5 - yc * sc;
+    out.z = zc; out.sc = sc; out.fx = fx;
+    return out;
+  };
+
+  // ---------- 输入抽象 ----------
+  // 方向/油门/刹车直接复用主游戏 keys/down()；跳跃与触摸按钮由 DH 自己维护
+  DH.touch = { left: false, right: false, brake: false, throttle: false, jump: false };
+  DH.edge = { jumpDown: false, jumpUp: false };  // 本帧沿（由 core 在 key/pointer 事件里置位，Game 消费一帧后清）
+  DH.keyHeld = { jump: false };
+
+  function heldKey(action) {
+    try { if (typeof down === 'function') return !!down(action); } catch (e) { }
+    try { if (typeof keys !== 'undefined') return !!keys[action]; } catch (e) { }
+    return false;
+  }
+  // Game 每帧调用：返回 {left,right,throttle,brake,jump, jumpDown, jumpUp}
+  DH.readInput = function () {
+    const left = DH.touch.left || heldKey('left') || heldKey('a');
+    const right = DH.touch.right || heldKey('right') || heldKey('d');
+    const throttle = DH.touch.throttle || heldKey('throttle') || heldKey('w');
+    const brake = DH.touch.brake || heldKey('brake') || heldKey('s');
+    const inp = {
+      left, right, throttle, brake,
+      jump: DH.touch.jump || DH.keyHeld.jump,
+      jumpDown: DH.edge.jumpDown, jumpUp: DH.edge.jumpUp,
+    };
+    DH.edge.jumpDown = false; DH.edge.jumpUp = false;
+    return inp;
+  };
+
+  // 键盘（只在 DH 激活时生效；Space=蓄力/松开跳，P/Esc=暂停，R=重开，Enter=开始）
+  function onKeyDown(e) {
+    if (!DH.active) return;
+    const code = e.code || '';
+    if (code === 'Space') {
+      if (DH.mode === 'run' && DH.phase === 'run') {
+        if (!DH.keyHeld.jump) { DH.keyHeld.jump = true; DH.edge.jumpDown = true; }
+        if (e.preventDefault) e.preventDefault();
+      }
+    } else if (code === 'KeyP' || code === 'Escape') {
+      if (DH.mode === 'run' && DH.phase === 'run') { DH.pause(); e.preventDefault && e.preventDefault(); }
+    } else if (code === 'KeyR') {
+      if (DH.mode === 'run' || DH.mode === 'paused' || DH.mode === 'finish') { DH.restart(); e.preventDefault && e.preventDefault(); }
+    } else if (code === 'Enter' || code === 'NumpadEnter') {
+      if (DH.mode === 'finish') { DH.restart(); }
+    }
+  }
+  function onKeyUp(e) {
+    if (!DH.active) return;
+    if ((e.code || '') === 'Space') {
+      if (DH.keyHeld.jump) { DH.keyHeld.jump = false; DH.edge.jumpUp = true; }
+    }
+  }
+  // 触摸按钮：data-dh="left|right|brake|throttle|jump"
+  function bindTouch(root) {
+    root = root || document;
+    const els = root.querySelectorAll('[data-dh]');
+    els.forEach((el) => {
+      const act = el.getAttribute('data-dh');
+      const set = (v) => {
+        if (act === 'jump') {
+          if (v) { if (!DH.touch.jump) { DH.touch.jump = true; DH.edge.jumpDown = true; } }
+          else { if (DH.touch.jump) { DH.touch.jump = false; DH.edge.jumpUp = true; } }
+        } else DH.touch[act] = v;
+        el.classList.toggle('on', v);
+      };
+      const dn = (e) => { e.preventDefault && e.preventDefault(); try { el.setPointerCapture && el.setPointerCapture(e.pointerId); } catch (x) { } set(true); };
+      const up = (e) => { e.preventDefault && e.preventDefault(); set(false); };
+      el.addEventListener('pointerdown', dn);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+      el.addEventListener('pointerleave', up);
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+  }
+
+  // ---------- 生命周期 ----------
+  // 进入大厅（主菜单「极限下山」按钮调用）
+  DH.openLobby = function () {
+    if (DH.active) return;
+    DH._from = { mode: (typeof state !== 'undefined' ? state.mode : 'menu') };
+    DH.resetToIdle();
+    if (typeof state !== 'undefined') state.mode = 'dhLobby';
+    DH.mode = 'lobby'; DH.phase = 'idle';
+    document.body.classList.remove('running');
+    const so = $id('startOverlay'); if (so) so.classList.remove('show');
+    const hw = $id('hud'); if (hw) hw.classList.add('is-menu');
+    if (DH.UI && DH.UI.showLobby) DH.UI.showLobby();
+    if (DH.MP && DH.MP.onEnterLobby) DH.MP.onEnterLobby();
+  };
+  // 返回高速主菜单
+  DH.backToHighway = function () {
+    if (DH.MP && DH.MP.leaveIfNeeded) { try { DH.MP.leaveIfNeeded(); } catch (e) { } }
+    DH.hideAllOverlays();
+    DH.mode = 'off'; DH.phase = 'idle';
+    if (typeof state !== 'undefined' && typeof toMenu === 'function') toMenu();
+    else if (typeof state !== 'undefined') state.mode = 'menu';
+  };
+
+  DH.resetToIdle = function () {
+    const st = DH.state;
+    st.s = 0; st.x = 0; st.v = 0; st.topSpeed = 0; st.y = 0; st.vy = 0;
+    st.air = false; st.airT = 0; st.airPeak = 0; st.airCount = 0; st.maxAir = 0;
+    st.time = 0; st.countdown = 0; st.score = 0; st.jumps = 0; st.perfects = 0;
+    st.finished = false; st.finishTime = 0; st.newBest = false; st.bestBefore = 0;
+    st.steerInput = 0; st.lean = 0; st.yaw = 0; st.crouch = 0; st.brake = 0; st.throttle = 0;
+    st.bounce = 0; st.shake = 0; st.wreck = 0; st.wheelRot = 0; st.pedal = 0;
+    st.dust.length = 0; st.fir = 0;
+    st.toast.text = ''; st.toast.t0 = 0; st.toast.dur = 0;
+    st.rivals = []; st.rec = null;
+    st.mp = false; st.finished = false;
+  };
+
+  // 开局（单人 or 联机 or 幽灵）。opts: {veh, mp, ghost, name}
+  DH.startRun = function (opts) {
+    opts = opts || {};
+    DH.resetToIdle();
+    DH.state.veh = opts.veh || DH.state.veh || 'bike';
+    DH.state.mp = !!opts.mp;
+    if (opts.ghost) DH.state.ghost = opts.ghost; else DH.state.ghost = null;
+    if (!opts.mp && !opts.ghost) DH.state.ghost = null;
+    DH._from = { mode: 'dhLobby' };
+    if (typeof state !== 'undefined') state.mode = 'dhRun';
+    DH.mode = 'run';
+    if (DH.UI && DH.UI.hideLobby) DH.UI.hideLobby();
+    if (DH.UI && DH.UI.hideFinish) DH.UI.hideFinish();
+    if (DH.UI && DH.UI.hidePause) DH.UI.hidePause();
+    if (DH.UI && DH.UI.showHud) DH.UI.showHud();
+    if (typeof document !== 'undefined') document.body.classList.remove('running');
+    if (DH.Game && DH.Game.startRun) DH.Game.startRun(opts);
+  };
+  DH.pause = function () {
+    if (DH.mode !== 'run') return;
+    DH.mode = 'paused';
+    if (DH.UI && DH.UI.showPause) DH.UI.showPause();
+  };
+  DH.resume = function () {
+    if (DH.mode !== 'paused') return;
+    DH.mode = 'run';
+    if (DH.UI && DH.UI.hidePause) DH.UI.hidePause();
+  };
+  DH.restart = function () {
+    if (!DH.active) return;
+    const veh = DH.state.veh, mp = DH.state.mp, hadGhost = !!DH.state.ghost;
+    if (DH.UI && DH.UI.hidePause) DH.UI.hidePause();
+    DH.startRun({ veh, mp, ghost: hadGhost ? DH.state.ghost : null });
+  };
+  // 回大厅（保留载具选择）
+  DH.backToLobby = function () {
+    if (DH.UI && DH.UI.hideFinish) DH.UI.hideFinish();
+    if (DH.UI && DH.UI.hidePause) DH.UI.hidePause();
+    if (DH.UI && DH.UI.hideHud) DH.UI.hideHud();
+    DH.resetToIdle();
+    if (typeof state !== 'undefined') state.mode = 'dhLobby';
+    DH.mode = 'lobby'; DH.phase = 'idle';
+    if (DH.UI && DH.UI.showLobby) DH.UI.showLobby();
+  };
+  // Game 在冲线时调用
+  DH.onFinished = function () {
+    DH.mode = 'finish'; DH.phase = 'finished';
+    if (DH.UI && DH.UI.showFinish) DH.UI.showFinish();
+  };
+  DH.hideAllOverlays = function () {
+    if (typeof document === 'undefined') return;
+    ['dhLobby', 'dhHud', 'dhFinish', 'dhPause', 'dhCountdown'].forEach((id) => {
+      const el = $id(id); if (el) el.classList.remove('show');
+    });
+  };
+  DH.showToast = function (text, sub, kind, dur) {
+    const t = DH.state.toast;
+    t.text = text; t.sub = sub || ''; t.kind = kind || ''; t.t0 = DH._now || 0; t.dur = dur || 1.4;
+  };
+
+  // ---------- 每帧更新 / 渲染 ----------
+  DH.update = function (dt, now) {
+    DH._now = now;
+    const S_ = DH.state;
+    if (DH.mode === 'paused') return;
+    if (DH.mode === 'lobby' || DH.mode === 'finish') {
+      if (DH.Game && DH.Game.updateIdle) DH.Game.updateIdle(dt, now);
+      else DH.fallbackCam();
+    } else if (DH.mode === 'run') {
+      if (DH.Game && DH.Game.update) DH.Game.update(dt, now);
+      else DH.fallbackCam();
+    }
+    if (DH.MP && DH.MP.onUpdate) DH.MP.onUpdate(dt, now);
+    if (DH.UI && DH.UI.update) DH.UI.update(dt, now);
+    // 安全网：保险兜底相机
+    if (!S_.cam || !isFinite(S_.cam.wx) || (S_.cam.wx === 0 && S_.cam.wz === 0)) DH.fallbackCam();
+  };
+  DH.fallbackCam = function () {
+    const S_ = DH.state, sm = T.sample(Math.max(0, S_.s - 4));
+    const c = S_.cam;
+    c.s = sm.s; c.x = S_.x * 0.7; c.yaw = sm.heading; c.pitch = 0.12;
+    c.hx = sm.hx; c.hz = sm.hz; c.rx = sm.hz; c.rz = -sm.hx;
+    c.wx = sm.x + c.rx * c.x; c.wz = sm.z + c.rz * c.x; c.wy = sm.y + 1.85;
+  };
+  DH.render = function (now) {
+    const c = ctx;
+    c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    if (DH.World && DH.World.render) DH.World.render(c, now);
+    else { c.fillStyle = '#16241a'; c.fillRect(0, 0, W, H); }
+    c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (DH.UI && DH.UI.drawHud) DH.UI.drawHud(c, now);
+  };
+
+  // ---------- 初始化（主游戏末尾调用一次） ----------
+  DH.init = function () {
+    if (DH._inited) return;
+    DH._inited = true;
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+      if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+        if (typeof document !== 'undefined' && document.hidden && DH.mode === 'run' && DH.phase === 'run') DH.pause();
+      });
+    }
+    const openBtn = $id('dhOpenBtn');
+    if (openBtn) openBtn.addEventListener('click', (e) => { e.preventDefault && e.preventDefault(); DH.openLobby(); });
+    bindTouch(typeof document !== 'undefined' ? document : null);
+    if (DH.UI && DH.UI.init) DH.UI.init();
+    if (DH.Game && DH.Game.init) DH.Game.init();
+    if (DH.World && DH.World.init) DH.World.init();
+    if (DH.MP && DH.MP.install) { try { DH.MP.install(); } catch (e) { console.warn('[DH] MP install failed', e); } }
+    DH._inited = true;
+  };
+
+  GH.__dhDebug = DH; // 便于自动化测试
+})();
+
+
+/* ---- dh_game.js ---- */
+/* ============================================================
+   极限下山 · 玩法物理（子任务 A）
+   —— 模块：DH.VEH（载具参数）、DH.Game（物理 / 相机 / 最佳 / 幽灵 / 音效）
+   只写本文件；不改动 dh_core.js / dh_track.js / index.html / dh_dev.html
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH;
+  if (!DH) return;
+  const T = DH.Track;
+  const S = DH.state;
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const TAU = Math.PI * 2;
+
+  // ------------------------------------------------------------
+  // DH.VEH：两套载具参数（键名固定，数值可在物理调优时微调）
+  // ------------------------------------------------------------
+  DH.VEH = {
+    bike: {
+      name: '山地自行车', en: 'MOUNTAIN BIKE',
+      maxKmh: 66, accel: 2.2, brake: 5.4,
+      drag: 0.0056, roll: 0.011, latMax: 2.9,
+      hop: [2.4, 4.3], camBack: 3.9, camH: 1.72,
+      wheelR: 0.34,
+    },
+    moto: {
+      name: '越野摩托', en: 'DIRT MOTO',
+      maxKmh: 108, accel: 4.6, brake: 6.2,
+      drag: 0.0036, roll: 0.012, latMax: 3.5,
+      hop: [1.8, 3.6], camBack: 4.8, camH: 1.84,
+      wheelR: 0.38,
+    },
+  };
+
+  // ------------------------------------------------------------
+  // 本地最佳 / 幽灵持久化（localStorage，失败静默）
+  // 结构：{ bike:{time,score,topSpeed,maxAir,samples:[{t,s,x}]}, moto:{...} }
+  // ------------------------------------------------------------
+  const BEST_KEY = 'ih_dh_best_v1';
+  function readStore() {
+    try {
+      const raw = GH.localStorage && GH.localStorage.getItem(BEST_KEY);
+      if (!raw) return {};
+      const o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function writeStore(store) {
+    try { if (GH.localStorage) GH.localStorage.setItem(BEST_KEY, JSON.stringify(store)); } catch (e) { }
+  }
+
+  // ------------------------------------------------------------
+  // 合成音效（WebAudio 懒创建，失败静默；不依赖主游戏全局 Sound）
+  // ------------------------------------------------------------
+  const Audio = {
+    ac: null, master: null, ready: false, muted: false,
+    wind: null, windFilter: null, eng: null, engFilter: null, engGain: null,
+    rumble: null, rumbleGain: null, noiseBuf: null, pedalPhase: 0,
+    ensure() {
+      if (this.ready) return;
+      try {
+        const AC = GH.AudioContext || GH.webkitAudioContext;
+        if (!AC) return;
+        const c = this.ac = new AC();
+        const m = this.master = c.createGain();
+        m.gain.value = 0; m.connect(c.destination);
+        // 噪声缓冲
+        const len = Math.floor(c.sampleRate * 2.0);
+        this.noiseBuf = c.createBuffer(1, len, c.sampleRate);
+        const d = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        // 风噪
+        this.windFilter = c.createBiquadFilter(); this.windFilter.type = 'bandpass'; this.windFilter.frequency.value = 500; this.windFilter.Q.value = 0.6;
+        this.wind = c.createGain(); this.wind.gain.value = 0;
+        const ws = c.createBufferSource(); ws.buffer = this.noiseBuf; ws.loop = true;
+        ws.connect(this.windFilter); this.windFilter.connect(this.wind); this.wind.connect(m); ws.start();
+        // 动力声源：摩托引擎 / 自行车链条（同一振荡器，按载具调音色）
+        this.engFilter = c.createBiquadFilter(); this.engFilter.type = 'lowpass'; this.engFilter.frequency.value = 300;
+        this.engGain = c.createGain(); this.engGain.gain.value = 0;
+        this.eng = c.createOscillator(); this.eng.type = 'sawtooth'; this.eng.frequency.value = 70;
+        const eg = c.createGain(); eg.gain.value = 0.5;
+        this.eng.connect(eg); eg.connect(this.engFilter); this.engFilter.connect(this.engGain); this.engGain.connect(m); this.eng.start();
+        // 轮胎 / 路面低频轰鸣
+        this.rumbleGain = c.createGain(); this.rumbleGain.gain.value = 0;
+        const rs = c.createBufferSource(); rs.buffer = this.noiseBuf; rs.loop = true; rs.playbackRate.value = 0.5;
+        const rf = c.createBiquadFilter(); rf.type = 'lowpass'; rf.frequency.value = 140;
+        rs.connect(rf); rf.connect(this.rumbleGain); this.rumbleGain.connect(m); rs.start();
+        this.ready = true;
+        if (c.state === 'suspended') { c.resume().catch(function () {}); }
+      } catch (e) { this.ready = false; }
+    },
+    setMaster(v) {
+      if (!this.ready) return;
+      try { this.master.gain.setTargetAtTime(this.muted ? 0 : v, this.ac.currentTime, 0.08); } catch (e) { }
+    },
+    update(dt, P, idle, vms, veh, throttle, air) {
+      this.ensure();
+      if (!this.ready) return;
+      try {
+        const t = this.ac.currentTime;
+        this.setMaster(idle ? 0.05 : 0.42);
+        const sp = clamp(vms / 26, 0, 1);
+        // 风噪
+        this.windFilter.frequency.setTargetAtTime(380 + sp * 1500 + (air ? 900 : 0), t, 0.1);
+        this.wind.gain.setTargetAtTime(0.015 + sp * 0.16 + (air ? 0.06 : 0), t, 0.1);
+        // 动力声源
+        if (veh === 'moto') {
+          const base = 46 + sp * 120 + throttle * 24;
+          this.eng.frequency.setTargetAtTime(base, t, 0.06);
+          this.engFilter.frequency.setTargetAtTime(240 + sp * 700, t, 0.08);
+          this.engGain.gain.setTargetAtTime(0.03 + sp * 0.035 + throttle * 0.03, t, 0.08);
+        } else {
+          const base = 60 + sp * 70;
+          this.eng.frequency.setTargetAtTime(base, t, 0.06);
+          this.engFilter.frequency.setTargetAtTime(200 + sp * 320, t, 0.08);
+          this.engGain.gain.setTargetAtTime(0.012 + sp * 0.018 + throttle * 0.014, t, 0.08);
+        }
+        this.rumbleGain.gain.setTargetAtTime(0.02 + sp * 0.07, t, 0.1);
+      } catch (e) { }
+    },
+    _blip(freq, dur, type, vol, sweepTo) {
+      if (!this.ready || this.muted) return;
+      try {
+        const c = this.ac, t = c.currentTime;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(freq, t);
+        if (sweepTo) o.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(this.master);
+        o.start(t); o.stop(t + dur + 0.05);
+      } catch (e) { }
+    },
+    _noise(dur, freq, vol, sweepTo) {
+      if (!this.ready || this.muted) return;
+      try {
+        const c = this.ac, t = c.currentTime;
+        const src = c.createBufferSource(); src.buffer = this.noiseBuf;
+        const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2;
+        f.frequency.setValueAtTime(freq, t);
+        if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(f); f.connect(g); g.connect(this.master);
+        src.start(t); src.stop(t + dur + 0.05);
+      } catch (e) { }
+    },
+    jump() { this._noise(0.32, 700, 0.16, 220); },
+    land() { this._blip(90, 0.22, 'triangle', 0.22, 55); this._noise(0.18, 300, 0.12, 120); },
+    hit() { this._blip(140, 0.18, 'square', 0.18, 80); this._noise(0.16, 500, 0.14, 180); },
+    perfect() { this._blip(660, 0.16, 'sine', 0.18); this._blip(990, 0.24, 'sine', 0.16); },
+    finish() { this._blip(523, 0.18, 'sine', 0.2); this._blip(659, 0.18, 'sine', 0.2); this._blip(784, 0.34, 'sine', 0.22); },
+    countTick() { this._blip(440, 0.1, 'sine', 0.14); },
+  };
+
+  // ------------------------------------------------------------
+  // 内部可变状态（不写入契约字段之外的 S 字段）
+  // ------------------------------------------------------------
+  let hitCd = 0;          // 撞护栏冷却（防 toast / 音效刷屏）
+  let recTimer = 0;       // 幽灵采样计时（0.1s）
+  let finishGlide = 0;    // 冲线后滑行秒数
+  let notified = false;   // 是否已通知 onFinished / MP
+  let idleT = 0;
+
+  function veh() { return DH.VEH[S.veh] || DH.VEH.bike; }
+
+  // ---------------- 粒子（state.dust） ----------------
+  function addDust(p) {
+    const d = S.dust;
+    if (d.length > 160) d.shift();
+    // 别名：兼容 core 注释字段名（ws/wl/wu/vx/vy/vz）与契约字段名（s/l/u/vs/vl/vu）
+    p.ws = p.s; p.wl = p.l; p.wu = p.u;
+    p.vx = p.vs; p.vy = p.vl; p.vz = p.vu;
+    d.push(p);
+  }
+  function spawnWheelDust(dt, vms) {
+    if (Math.random() > dt * vms * 0.55) return;
+    addDust({
+      s: S.s - 0.3, l: S.x + (Math.random() - 0.5) * 0.5, u: 0.08,
+      vs: -vms * 0.18, vl: (Math.random() - 0.5) * 0.8, vu: 0.8 + Math.random() * 1.4,
+      life: 0, max: 0.55 + Math.random() * 0.5, size: 0.45 + Math.random() * 0.55, kind: 'wheel',
+    });
+  }
+  function spawnLandDust(landingVy) {
+    const n = Math.round(4 + clamp(-landingVy, 0, 8) * 0.7);
+    for (let i = 0; i < n; i++) {
+      addDust({
+        s: S.s + (Math.random() - 0.5) * 0.6, l: S.x + (Math.random() - 0.5) * 0.9, u: 0.06,
+        vs: (Math.random() - 0.5) * 1.2, vl: (Math.random() - 0.5) * 1.6, vu: 1.2 + Math.random() * 1.8,
+        life: 0, max: 0.6 + Math.random() * 0.5, size: 0.5 + Math.random() * 0.6, kind: 'land',
+      });
+    }
+  }
+  function spawnHitDust() {
+    for (let i = 0; i < 6; i++) {
+      addDust({
+        s: S.s + (Math.random() - 0.5) * 0.4, l: S.x, u: 0.2 + Math.random() * 0.5,
+        vs: (Math.random() - 0.5) * 1.5, vl: Math.sign(S.x) * (0.8 + Math.random()), vu: 1 + Math.random() * 1.2,
+        life: 0, max: 0.5 + Math.random() * 0.4, size: 0.5 + Math.random() * 0.5, kind: 'hit',
+      });
+    }
+  }
+  function updateDust(dt) {
+    const d = S.dust;
+    for (let i = d.length - 1; i >= 0; i--) {
+      const p = d[i];
+      p.life += dt;
+      if (p.life >= p.max) { d.splice(i, 1); continue; }
+      p.s += p.vs * dt; p.l += p.vl * dt; p.u += p.vu * dt;
+      p.ws = p.s; p.wl = p.l; p.wu = p.u;
+      p.vx = p.vs; p.vy = p.vl; p.vz = p.vu;
+      p.vu *= (1 - dt * 1.6); p.vl *= (1 - dt * 1.2);
+      if (p.u < 0) p.u = 0;
+    }
+  }
+
+  // ---------------- 幽灵对手回放 ----------------
+  function updateGhostRival() {
+    const g = S.ghost;
+    S.rivals = S.rivals.filter(function (r) { return !r.isGhost; });
+    if (!g || !g.samples || g.samples.length < 2) return;
+    const smp = g.samples;
+    let t = clamp(S.time, 0, smp[smp.length - 1].t);
+    let i = 0;
+    while (i < smp.length - 2 && smp[i + 1].t < t) i++;
+    const a = smp[i], b = smp[i + 1];
+    const tt = b.t > a.t ? clamp((t - a.t) / (b.t - a.t), 0, 1) : 0;
+    S.rivals.push({
+      name: '幽灵', s: lerp(a.s, b.s, tt), x: lerp(a.x, b.x, tt),
+      veh: g.veh, color: '#9fb3a5', alpha: 0.35, isGhost: true,
+      finished: S.time >= b.t,
+    });
+  }
+
+  // ---------------- 冲线结算 ----------------
+  function onFinish() {
+    S.finished = true;
+    S.finishTime = S.time;
+    const base = 600 + S.maxAir * 130 + S.perfects * 120 + S.jumps * 60
+      + S.topSpeed * 3 - Math.max(0, S.time - 40) * 6;
+    S.score = Math.round(base * (S.veh === 'bike' ? 1.15 : 1));
+
+    const store = readStore();
+    const prev = store[S.veh];
+    S.bestBefore = prev ? prev.time : 0;
+    if (!prev || S.time < prev.time) {
+      S.newBest = true;
+      store[S.veh] = {
+        time: S.time, score: S.score, topSpeed: S.topSpeed, maxAir: S.maxAir,
+        samples: S.rec ? S.rec.samples.slice() : [],
+      };
+      writeStore(store);
+    } else {
+      S.newBest = false;
+    }
+    if (DH.MP && DH.MP.onLocalFinish) { try { DH.MP.onLocalFinish(S); } catch (e) { } }
+    Audio.finish();
+  }
+
+  // ---------------- 相机 ----------------
+  function updateCamera(dt) {
+    const P = veh();
+    const c = S.cam;
+    const camS = clamp(S.s - P.camBack, -4, T.L);
+    const sm = T.sample(camS);
+    const lat = c.x; // 已平滑的横向跟随
+    const wp = T.worldPoint(camS, lat, 0);
+    const groundH = T.groundAt(camS, lat);
+    const airLift = S.air ? 0.28 : 0;
+
+    const tgt = {
+      wx: wp.x, wz: wp.z, wy: groundH + P.camH + airLift,
+    };
+    const gap = Math.abs(tgt.wx - c.wx) + Math.abs(tgt.wz - c.wz);
+    if (!isFinite(gap) || gap > 25) { // 传送/重开：直接吸附，避免相机拖尾几十米
+      c.wx = tgt.wx; c.wz = tgt.wz; c.wy = tgt.wy;
+    } else {
+      const k = 1 - Math.exp(-dt * 6.5);
+      c.wx += (tgt.wx - c.wx) * k;
+      c.wz += (tgt.wz - c.wz) * k;
+      c.wy += (tgt.wy - c.wy) * k;
+    }
+
+    c.s = camS;
+    c.hx = sm.hx; c.hz = sm.hz;
+    c.rx = sm.hz; c.rz = -sm.hx;
+    c.yaw = sm.heading;
+    const pitchBase = Math.atan(sm.slope) + 0.06;
+    c.pitch += ((pitchBase + (S.air ? 0.03 : 0)) - c.pitch) * Math.min(1, dt * 5);
+
+    const vms = S.v / 3.6;
+    c.fov = 1 + clamp((vms - 8) / 30, 0, 0.18);
+
+    // 碰撞 / 落地抖动
+    if (S.shake > 0.001) {
+      const sh = S.shake;
+      c.wx += (Math.random() - 0.5) * 0.18 * sh;
+      c.wy += (Math.random() - 0.5) * 0.14 * sh;
+      c.wz += (Math.random() - 0.5) * 0.18 * sh;
+      S.shake *= Math.exp(-dt * 6);
+    }
+    // 横向跟随平滑
+    const latTarget = S.x * 0.72;
+    c.x += (latTarget - c.x) * Math.min(1, dt * 6);
+  }
+
+  // ============================================================
+  // DH.Game
+  // ============================================================
+  DH.Game = {
+    mpCountdown: 3,
+
+    init() {
+      Audio.ensure();
+      // 恢复上次选择的载具（纯读取，不覆盖 core 初始化）
+      try {
+        const v = GH.localStorage && GH.localStorage.getItem('ih_dh_veh');
+        if (v === 'bike' || v === 'moto') S.veh = v;
+      } catch (e) { }
+    },
+
+    startRun(opts) {
+      opts = opts || {};
+      // resetToIdle 已由 core 调用；这里补齐 Game 内部状态
+      hitCd = 0; recTimer = 0; finishGlide = 0; notified = false;
+      S.rec = { samples: [], time: 0, veh: S.veh };
+      S.countdown = opts.mp ? (this.mpCountdown || 3) : 3.0;
+      Audio.ensure();
+      updateCamera(1 / 60);
+    },
+
+    // 大厅 / 结算背景展示镜头：骑手静止在起点，相机缓慢横移
+    updateIdle(dt, now) {
+      S.s = 0; S.x = 0; S.v = 0; S.topSpeed = Math.max(0, S.topSpeed);
+      idleT = (now || 0) / 1000;
+      const P = veh();
+      const c = S.cam;
+      const camS = -3;
+      const sm = T.sample(0);
+      const lat = Math.sin(idleT * 0.25) * 0.7;
+      const wp = T.worldPoint(camS, lat, 0);
+      const groundH = T.groundAt(Math.max(0, camS), lat);
+      const k = 1 - Math.exp(-dt * 3);
+      c.wx += (wp.x - c.wx) * k;
+      c.wz += (wp.z - c.wz) * k;
+      c.wy += ((groundH + P.camH + 0.15) - c.wy) * k;
+      c.s = camS;
+      c.hx = sm.hx; c.hz = sm.hz; c.rx = sm.hz; c.rz = -sm.hx;
+      c.yaw = sm.heading;
+      c.pitch += ((Math.atan(sm.slope) + 0.08) - c.pitch) * Math.min(1, dt * 4);
+      c.fov = 1;
+      c.x += (lat - c.x) * k;
+      S.shake *= Math.exp(-dt * 6);
+      updateDust(dt);
+      Audio.update(dt, P, true, 0, S.veh, false, false);
+    },
+
+    update(dt, now) {
+      const P = veh();
+      const inp = DH.readInput();
+      S.throttle = inp.throttle ? 1 : 0;
+      S.brake = inp.brake ? 1 : 0;
+
+      // ---------- 倒计时：不动车、不计时，可蓄力 ----------
+      if (S.countdown > 0) {
+        const prev = S.countdown;
+        S.countdown -= dt;
+        if (S.countdown <= 0) {
+          S.countdown = 0;
+          DH.showToast('出发！', '', 'info', 0.8);
+          Audio._blip(660, 0.18, 'sine', 0.18);
+        } else if (Math.ceil(prev) !== Math.ceil(S.countdown)) {
+          Audio.countTick();
+        }
+        if (inp.jump) S.crouch = Math.min(1, S.crouch + dt * 3);
+        else S.crouch = Math.max(0, S.crouch - dt * 3);
+        this._steerVisual(inp, dt);
+        updateCamera(dt);
+        updateDust(dt);
+        Audio.update(dt, P, false, 0, S.veh, false, false);
+        return;
+      }
+
+      // ---------- 计时 ----------
+      if (!S.finished) S.time += dt;
+
+      // ---------- 转向 ----------
+      const steerTarget = (inp.left ? -1 : 0) + (inp.right ? 1 : 0);
+      S.steerInput += (steerTarget - S.steerInput) * Math.min(1, dt * 10);
+      let vms = S.v / 3.6;
+      const latFactor = clamp(1 - vms / 28, 0.6, 1);
+      S.x += S.steerInput * P.latMax * latFactor * dt;
+
+      // ---------- 撞护栏 / 边缘 ----------
+      const hw = T.halfWidthAt(S.s) - 0.32;
+      if (Math.abs(S.x) > hw) {
+        const side = Math.sign(S.x) || 1;
+        S.x = side * hw;
+        S.x *= -0.35; // 回弹
+        S.v = Math.max(0, S.v * 0.62);
+        if (hitCd <= 0) {
+          S.shake = 1;
+          spawnHitDust();
+          DH.showToast('撞上护栏', '减速！', 'hit', 1.0);
+          Audio.hit();
+          hitCd = 0.8;
+        }
+      }
+      hitCd -= dt;
+
+      this._steerVisual(inp, dt);
+
+      // ---------- 纵向速度 ----------
+      const sm = T.sample(S.s);
+      const grade = sm.slope;
+      let a = 9.8 * grade - P.roll * 9.8 - P.drag * vms * vms;
+      if (!S.air) {
+        a += S.throttle * P.accel - S.brake * P.brake;
+      } else {
+        a -= P.drag * 0.5 * vms * vms; // 空中仅微阻力，不驱动
+      }
+      vms += a * dt;
+      if (vms < 0) vms = 0;
+      const vmax = P.maxKmh / 3.6;
+      if (vms > vmax) vms = vmax;
+      S.v = vms * 3.6;
+      if (S.v > S.topSpeed) S.topSpeed = S.v;
+
+      const Gprev = T.groundAt(S.s, S.x);
+
+      // ---------- 前进 ----------
+      S.s += vms * dt;
+
+      // ---------- 手动跳（按住蓄力，松开起跳，仅着地时） ----------
+      if (inp.jumpUp && !S.air) {
+        S.vy = P.hop[0] + S.crouch * P.hop[1];
+        S.air = true; S.airT = 0; S.airPeak = Math.max(0, S.y);
+        S.jumps++; S.crouch = 0;
+        Audio.jump();
+      }
+      if (inp.jump && !S.air) S.crouch = Math.min(1, S.crouch + dt * 3);
+      else if (!inp.jump) S.crouch = Math.max(0, S.crouch - dt * 3);
+      // 空中按住保持收身姿态（视觉）
+
+      // ---------- 竖直物理 ----------
+      const Gnew = T.groundAt(S.s, S.x);
+      if (!S.air) {
+        // 抛物预测：骑手从上次接触点飞出；地面掉得比抛物快 → 自然离地
+        const riderYw = Gprev + S.vy * dt - 0.5 * 9.8 * dt * dt;
+        if (riderYw > Gnew + 0.03) {
+          S.air = true; S.airT = 0;
+          S.y = Math.max(0, riderYw - Gnew);
+          S.airPeak = Math.max(0, S.y);
+        } else {
+          S.y = 0;
+          S.vy = clamp((Gnew - Gprev) / dt, -2, 9); // 跟随地面竖直速度
+        }
+      } else {
+        S.vy -= 9.8 * dt;
+        S.y += S.vy * dt;
+        S.airT += dt;
+        if (S.y > S.airPeak) S.airPeak = S.y;
+        if (S.y <= 0) {
+          const landingVy = S.vy;
+          S.y = 0; S.vy = 0; S.air = false;
+          S.airCount++;
+          if (S.airPeak > S.maxAir) S.maxAir = S.airPeak;
+          S.bounce = clamp(0.45 + (-landingVy) * 0.09, 0, 1);
+          S.shake = Math.min(1, S.shake + Math.max(0, -landingVy) * 0.06);
+          spawnLandDust(landingVy);
+          Audio.land();
+          if (S.airPeak >= 1.5 && landingVy > -7.5) {
+            S.perfects++;
+            DH.showToast('完美起跳', '+120', 'perfect', 1.4);
+            Audio.perfect();
+          }
+          S.airPeak = 0; S.airT = 0;
+        }
+      }
+
+      // ---------- 视觉姿态 ----------
+      S.wheelRot += vms * dt / P.wheelR;
+      if (S.veh === 'bike') S.pedal += (S.throttle ? vms * 2.2 : vms * 1.1) * dt;
+      else S.pedal += vms * dt;
+      S.bounce *= Math.exp(-dt * 5);
+
+      // ---------- 后轮扬尘 ----------
+      if (!S.air && vms > 6) spawnWheelDust(dt, vms);
+
+      // ---------- 幽灵录制（0.1s 采样） ----------
+      recTimer += dt;
+      if (recTimer >= 0.1 && S.rec) {
+        recTimer = 0;
+        S.rec.samples.push({ t: S.time, s: +S.s.toFixed(2), x: +S.x.toFixed(2) });
+      }
+      updateGhostRival();
+
+      // ---------- 冲线 ----------
+      if (S.s >= T.L) {
+        S.s = T.L;
+        if (!S.finished) { onFinish(); finishGlide = 0.8; }
+      }
+      if (S.finished) {
+        finishGlide -= dt;
+        if (finishGlide <= 0 && !notified) {
+          notified = true;
+          DH.onFinished();
+        }
+      }
+
+      updateDust(dt);
+      updateCamera(dt);
+      Audio.update(dt, P, false, vms, S.veh, !!S.throttle, !!S.air);
+    },
+
+    _steerVisual(inp, dt) {
+      const target = S.steerInput * 0.8;
+      S.lean += (target - S.lean) * Math.min(1, dt * 8);
+      // 轻微偏航随转向（视觉，供车辆建模使用）
+      S.yaw += (S.steerInput * 0.12 - S.yaw) * Math.min(1, dt * 6);
+    },
+
+    updateCamera,
+
+    // 调试 / 演示传送：重置到指定里程与速度，并同步相机
+    teleport(s, vKmh) {
+      S.s = clamp(+s || 0, 0, T.L);
+      S.x = 0;
+      S.v = vKmh != null ? Math.max(0, +vKmh) : 25;
+      S.y = 0; S.vy = 0; S.air = false; S.airT = 0; S.airPeak = 0;
+      S.bounce = 0; S.shake = 0;
+      updateCamera(1 / 60);
+    },
+
+    // 个人最佳：{time,score,topSpeed,maxAir} | null
+    getBest(vehKind) {
+      const store = readStore();
+      const r = store[vehKind || S.veh];
+      if (!r || r.time == null) return null;
+      return { time: r.time, score: r.score, topSpeed: r.topSpeed, maxAir: r.maxAir };
+    },
+
+    // 个人最佳幽灵：{samples, veh, time} | null
+    getGhost(vehKind) {
+      const store = readStore();
+      const r = store[vehKind || S.veh];
+      if (!r || !r.samples || r.samples.length < 2) return null;
+      return { samples: r.samples, veh: vehKind || S.veh, time: r.time };
+    },
+
+    setMuted(m) { Audio.muted = !!m; },
+  };
+})();
+
+
+/* ---- dh_assets.js ---- */
+/* ============================================================
+   极限下山 · 程序化贴图 / Sprite 预渲染缓存（子任务 B · Assets）
+   —— 模块：DH.Assets
+   所有精灵用离屏 canvas 确定性生成（种子 = DH.Track.SEED），
+   缓存在 DH.Assets.sprites；纹理 pattern / 渐变在 init 内建好。
+   只被 dh_world.js 使用；不依赖 dh_game / dh_vehicles / dh_ui。
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH = GH.DH || {};
+  const T = DH.Track;
+  if (!T) { console.error('[DH.Assets] Track 未加载'); return; }
+
+  const TAU = Math.PI * 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      const t = Math.imul(a ^ a >>> 15, 1 | a);
+      const u = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((u ^ u >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function mkCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+    return c;
+  }
+
+  const Assets = DH.Assets = {
+    ready: false,
+    sprites: {},   // name -> {img, w, h}  w/h = 世界尺寸(米)
+    patterns: {},  // name -> CanvasPattern
+    grads: {},     // name -> 渐变（按屏幕尺寸重建）
+    init: function () {
+      if (this.ready) return;
+      const R = mulberry32(T.SEED);
+      const S = this.sprites;
+
+      /* ---------- 巨型红杉：根扩树干 + 明暗分层树冠 ---------- */
+      (function redwood() {
+        const w = 180, h = 560, c = mkCanvas(w, h), g = c.getContext('2d');
+        const trunkW = 28, tx = w / 2;
+        // 树干（左暗右亮）+ 根部外扩
+        const tg = g.createLinearGradient(tx - trunkW, 0, tx + trunkW, 0);
+        tg.addColorStop(0, '#332218'); tg.addColorStop(0.55, '#6b4a34'); tg.addColorStop(1, '#8a6644');
+        g.fillStyle = tg;
+        g.beginPath();
+        g.moveTo(tx - trunkW / 2, h * 0.2); g.lineTo(tx + trunkW / 2, h * 0.2);
+        g.lineTo(tx + trunkW / 2 + 15, h); g.lineTo(tx - trunkW / 2 - 15, h);
+        g.closePath(); g.fill();
+        // 树皮竖纹（暗沟 + 亮脊）
+        g.lineWidth = 2;
+        for (let i = 0; i < 10; i++) {
+          const x = tx - trunkW / 2 + R() * trunkW;
+          g.strokeStyle = 'rgba(28,17,11,.55)';
+          g.beginPath(); g.moveTo(x, h * 0.22); g.lineTo(x + (R() - 0.5) * 8, h); g.stroke();
+          g.strokeStyle = 'rgba(190,150,105,.22)';
+          g.beginPath(); g.moveTo(x + 3, h * 0.22); g.lineTo(x + 3 + (R() - 0.5) * 8, h); g.stroke();
+        }
+        // 分层树冠：先暗影层，再主叶团，再受光高光
+        const layers = 7, top = h * 0.03, bot = h * 0.6;
+        for (let i = 0; i < layers; i++) {
+          const t = i / (layers - 1);
+          const ly = lerp(top, bot, t), lw = lerp(26, 84, Math.sin(t * Math.PI * 0.85));
+          const lh = 56 - t * 12;
+          const lx = tx + (R() - 0.5) * 10;
+          // 暗部（叶团下缘/背光，含两侧暗叶团）
+          g.fillStyle = '#1f4227';
+          g.beginPath(); g.ellipse(lx, ly + lh * 0.34, lw, lh * 0.6, 0, 0, TAU); g.fill();
+          g.beginPath(); g.ellipse(lx - lw * 0.62, ly + lh * 0.3, lw * 0.34, lh * 0.44, 0, 0, TAU); g.fill();
+          g.beginPath(); g.ellipse(lx + lw * 0.62, ly + lh * 0.3, lw * 0.34, lh * 0.44, 0, 0, TAU); g.fill();
+          // 主叶团（中团 + 左右外伸小团，锯齿轮廓）
+          g.fillStyle = i % 2 === 0 ? '#33703a' : '#3f7d40';
+          g.beginPath(); g.ellipse(lx, ly + lh * 0.2, lw * 0.72, lh * 0.56, 0, 0, TAU); g.fill();
+          g.beginPath(); g.ellipse(lx - lw * 0.55, ly + lh * 0.18, lw * 0.3, lh * 0.4, 0, 0, TAU); g.fill();
+          g.beginPath(); g.ellipse(lx + lw * 0.55, ly + lh * 0.18, lw * 0.3, lh * 0.4, 0, 0, TAU); g.fill();
+          // 受光高光（左上）
+          g.fillStyle = 'rgba(126,190,104,.42)';
+          g.beginPath(); g.ellipse(lx - lw * 0.16, ly + lh * 0.08, lw * 0.4, lh * 0.26, 0, 0, TAU); g.fill();
+          // 针叶不规则边缘：两侧随机小三角
+          for (let n = 0; n < 8; n++) {
+            const side = n % 2 ? -1 : 1;
+            const nx = lx + side * lw * (0.55 + R() * 0.4);
+            const ny = ly + lh * (0.1 + R() * 0.5);
+            const ns = 5 + R() * 7;
+            g.fillStyle = side < 0 ? '#1f4a2c' : '#4c8a48';
+            g.beginPath();
+            g.moveTo(nx, ny - ns); g.lineTo(nx - ns * 0.5, ny + ns * 0.6); g.lineTo(nx + ns * 0.5, ny + ns * 0.6);
+            g.closePath(); g.fill();
+          }
+        }
+        S.redwood = { img: c, w: 3.2, h: 10.0 };
+      })();
+
+      /* ---------- 松树：锯齿枝层 + 明暗双侧 ---------- */
+      (function pine() {
+        const w = 160, h = 520, c = mkCanvas(w, h), g = c.getContext('2d');
+        const tx = w / 2;
+        const tg = g.createLinearGradient(tx - 9, 0, tx + 9, 0);
+        tg.addColorStop(0, '#33241a'); tg.addColorStop(1, '#6b4c34');
+        g.fillStyle = tg; g.fillRect(tx - 8, h * 0.66, 16, h * 0.34);
+        const tiers = 6;
+        for (let i = 0; i < tiers; i++) {
+          const t = i / tiers, ty = lerp(h * 0.05, h * 0.64, t);
+          const tw = lerp(18, 60, t), th = 52;
+          // 暗底层枝
+          g.fillStyle = '#1f4a2c';
+          g.beginPath();
+          g.moveTo(tx, ty); g.lineTo(tx - tw, ty + th); g.lineTo(tx + tw, ty + th); g.closePath(); g.fill();
+          // 受光侧枝（右前）
+          g.fillStyle = '#3c7a42';
+          g.beginPath();
+          g.moveTo(tx, ty); g.lineTo(tx + tw, ty + th); g.lineTo(tx + tw * 0.15, ty + th); g.closePath(); g.fill();
+          // 高光小枝尖
+          g.fillStyle = 'rgba(140,200,112,.35)';
+          g.beginPath();
+          g.moveTo(tx, ty + 6); g.lineTo(tx + tw * 0.55, ty + th * 0.7); g.lineTo(tx + tw * 0.1, ty + th * 0.7); g.closePath(); g.fill();
+          // 针叶边缘小三角
+          for (let n = 0; n < 6; n++) {
+            const side = n % 2 ? -1 : 1;
+            const nx = tx + side * tw * (0.5 + R() * 0.5);
+            const ny = ty + th * (0.5 + R() * 0.4);
+            const ns = 5 + R() * 6;
+            g.fillStyle = side < 0 ? '#225330' : '#56965c';
+            g.beginPath();
+            g.moveTo(nx, ny - ns); g.lineTo(nx - ns * 0.5, ny + ns * 0.6); g.lineTo(nx + ns * 0.5, ny + ns * 0.6);
+            g.closePath(); g.fill();
+          }
+        }
+        S.pine = { img: c, w: 2.6, h: 8.5 };
+      })();
+
+      /* ---------- 阔叶树：前后双层簇团 + 高光 ---------- */
+      (function broad() {
+        const w = 200, h = 380, c = mkCanvas(w, h), g = c.getContext('2d');
+        const tx = w / 2;
+        const tg = g.createLinearGradient(tx - 12, 0, tx + 12, 0);
+        tg.addColorStop(0, '#3c2c20'); tg.addColorStop(1, '#6b5038');
+        g.fillStyle = tg;
+        g.beginPath();
+        g.moveTo(tx - 11, h * 0.42); g.lineTo(tx + 11, h * 0.42);
+        g.lineTo(tx + 18, h); g.lineTo(tx - 18, h); g.closePath(); g.fill();
+        // 后排暗绿团
+        for (let i = 0; i < 7; i++) {
+          const bx = tx + (R() - 0.5) * 120, by = h * 0.28 + (R() - 0.5) * 70, br = 28 + R() * 22;
+          g.fillStyle = '#2d5531';
+          g.beginPath(); g.ellipse(bx, by, br, br * 0.85, 0, 0, TAU); g.fill();
+        }
+        // 前排亮团
+        for (let i = 0; i < 8; i++) {
+          const bx = tx + (R() - 0.5) * 108, by = h * 0.3 + (R() - 0.5) * 64, br = 26 + R() * 20;
+          g.fillStyle = i % 2 ? '#3f7d40' : '#4c8a48';
+          g.beginPath(); g.ellipse(bx, by, br, br * 0.85, 0, 0, TAU); g.fill();
+          g.fillStyle = 'rgba(150,205,115,.34)';
+          g.beginPath(); g.ellipse(bx - br * 0.2, by - br * 0.25, br * 0.5, br * 0.34, 0, 0, TAU); g.fill();
+        }
+        S.broad = { img: c, w: 3.6, h: 7.5 };
+      })();
+
+      /* ---------- 枯树（裸干 + 枝杈） ---------- */
+      (function dead() {
+        const w = 90, h = 520, c = mkCanvas(w, h), g = c.getContext('2d');
+        const tx = w / 2;
+        g.strokeStyle = '#5a4636'; g.lineCap = 'round';
+        g.lineWidth = 12;
+        g.beginPath(); g.moveTo(tx, h); g.lineTo(tx + 4, h * 0.15); g.stroke();
+        g.lineWidth = 6;
+        for (let i = 0; i < 6; i++) {
+          const by = h * (0.25 + i * 0.11);
+          const dir = i % 2 ? 1 : -1;
+          g.beginPath(); g.moveTo(tx, by);
+          g.lineTo(tx + dir * (18 + R() * 18), by - 26 - R() * 22); g.stroke();
+        }
+        S.dead = { img: c, w: 1.4, h: 9.0 };
+      })();
+
+      /* ---------- 灌木：分块叶团 + 叶形小点 ---------- */
+      (function bush() {
+        const w = 120, h = 90, c = mkCanvas(w, h), g = c.getContext('2d');
+        // 根部阴影
+        g.fillStyle = 'rgba(10,24,13,.35)';
+        g.beginPath(); g.ellipse(60, h - 12, 44, 10, 0, 0, TAU); g.fill();
+        // 暗底土丘
+        g.fillStyle = '#27572d';
+        g.beginPath(); g.ellipse(60, 58, 42, 20, 0, 0, TAU); g.fill();
+        // 不规则叶团（高低错落，避免圆球感）
+        for (let i = 0; i < 5; i++) {
+          const bx = 26 + R() * 68, by = 34 + R() * 22, br = 13 + R() * 11;
+          g.fillStyle = i % 2 ? '#35703a' : '#438043';
+          g.beginPath(); g.ellipse(bx, by, br, br * (0.62 + R() * 0.2), 0, 0, TAU); g.fill();
+          if (i === 2) {
+            g.fillStyle = 'rgba(150,205,115,.28)';
+            g.beginPath(); g.ellipse(bx - br * 0.18, by - br * 0.22, br * 0.46, br * 0.28, 0, 0, TAU); g.fill();
+          }
+        }
+        S.bush = { img: c, w: 1.8, h: 1.3 };
+      })();
+
+      /* ---------- 蕨类：带小叶的羽状蕨叶 ---------- */
+      (function fern() {
+        const w = 110, h = 130, c = mkCanvas(w, h), g = c.getContext('2d');
+        const bx = w / 2;
+        g.strokeStyle = '#2c5a2e'; g.lineWidth = 3;
+        for (let i = 0; i < 8; i++) {
+          const a = -Math.PI * 0.85 + i * Math.PI * 0.24;
+          const ex = bx + Math.cos(a) * 38, ey = h - 60 - R() * 20;
+          g.beginPath(); g.moveTo(bx, h - 6);
+          g.quadraticCurveTo(bx + Math.cos(a) * 22, h - 40, ex, ey); g.stroke();
+          // 羽片小叶
+          g.fillStyle = '#35703a';
+          for (let k = 1; k <= 4; k++) {
+            const t = k / 5;
+            const lx = lerp(bx, ex, t), ly = lerp(h - 6, ey, t);
+            g.beginPath(); g.ellipse(lx + 5, ly, 6, 2.6, a, 0, TAU); g.fill();
+            g.beginPath(); g.ellipse(lx - 5, ly, 6, 2.6, a, 0, TAU); g.fill();
+          }
+        }
+        g.fillStyle = '#2f6334';
+        g.beginPath(); g.ellipse(bx, h - 14, 22, 12, 0, 0, TAU); g.fill();
+        S.fern = { img: c, w: 1.5, h: 1.8 };
+      })();
+
+      /* ---------- 岩石：明暗石面 + 苔斑 ---------- */
+      (function rock() {
+        const w = 120, h = 80, c = mkCanvas(w, h), g = c.getContext('2d');
+        g.fillStyle = '#6f746b';
+        g.beginPath();
+        g.moveTo(18, h - 12); g.lineTo(34, 22); g.lineTo(66, 14); g.lineTo(100, 30); g.lineTo(104, h - 12);
+        g.closePath(); g.fill();
+        g.fillStyle = '#9aa094';
+        g.beginPath(); g.moveTo(34, 22); g.lineTo(66, 14); g.lineTo(74, 34); g.lineTo(40, 40); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(40,45,40,.35)';
+        g.beginPath(); g.moveTo(18, h - 12); g.lineTo(104, h - 12); g.lineTo(96, h - 26); g.lineTo(26, h - 24); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(72,112,58,.45)';
+        g.beginPath(); g.ellipse(34, 46, 14, 8, 0, 0, TAU); g.fill();
+        S.rock = { img: c, w: 1.6, h: 1.0 };
+      })();
+
+      /* ---------- 树桩 ---------- */
+      (function stump() {
+        const w = 90, h = 90, c = mkCanvas(w, h), g = c.getContext('2d');
+        g.fillStyle = '#5e4028'; g.fillRect(28, 26, 34, 56);
+        g.fillStyle = '#8a6544';
+        g.beginPath(); g.ellipse(45, 26, 17, 8, 0, 0, TAU); g.fill();
+        g.strokeStyle = 'rgba(60,38,22,.6)'; g.lineWidth = 1.5;
+        for (let i = 1; i <= 3; i++) {
+          g.beginPath(); g.ellipse(45, 26, 17 - i * 4, (17 - i * 4) * 0.45, 0, 0, TAU); g.stroke();
+        }
+        S.stump = { img: c, w: 0.9, h: 0.9 };
+      })();
+
+      /* ---------- 原木堆 ---------- */
+      (function logpile() {
+        const w = 200, h = 100, c = mkCanvas(w, h), g = c.getContext('2d');
+        const rows = 3;
+        for (let r = 0; r < rows; r++) {
+          const n = r === 2 ? 3 : 4;
+          const y = h - 14 - r * 24;
+          for (let i = 0; i < n; i++) {
+            const x = 18 + i * 44 + (r % 2) * 14;
+            g.fillStyle = '#6b4a30'; g.fillRect(x, y - 16, 38, 18);
+            g.fillStyle = '#a9825a';
+            g.beginPath(); g.ellipse(x, y - 7, 7, 9, 0, 0, TAU); g.fill();
+            g.strokeStyle = 'rgba(50,30,16,.5)'; g.lineWidth = 1;
+            g.beginPath(); g.ellipse(x, y - 7, 3.5, 5, 0, 0, TAU); g.stroke();
+          }
+        }
+        S.logpile = { img: c, w: 2.6, h: 1.3 };
+      })();
+
+      /* ---------- 红白条纹护栏桩 ---------- */
+      (function bollard() {
+        const w = 40, h = 110, c = mkCanvas(w, h), g = c.getContext('2d');
+        const px = w / 2;
+        g.fillStyle = '#e8e2d4'; g.fillRect(px - 8, 8, 16, h - 16);
+        g.fillStyle = '#d8442f';
+        g.fillRect(px - 8, 22, 16, 20); g.fillRect(px - 8, 58, 16, 20);
+        g.fillStyle = '#3a3a36'; g.fillRect(px - 9, h - 14, 18, 10);
+        g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(px - 8, 8, 5, h - 16);
+        S.bollard = { img: c, w: 0.32, h: 1.35 };
+      })();
+
+      /* ---------- 绿色箭头弯道牌 ---------- */
+      (function sign() {
+        const w = 120, h = 120, c = mkCanvas(w, h), g = c.getContext('2d');
+        g.fillStyle = '#6b6f68'; g.fillRect(w / 2 - 5, 46, 10, 70);
+        g.fillStyle = '#1f5a33';
+        g.fillRect(12, 10, w - 24, 38);
+        g.strokeStyle = '#d6ff3f'; g.lineWidth = 3; g.strokeRect(12, 10, w - 24, 38);
+        g.fillStyle = '#f1ead9';
+        for (let i = 0; i < 3; i++) {
+          const x = 26 + i * 28;
+          g.beginPath();
+          g.moveTo(x, 18); g.lineTo(x + 14, 29); g.lineTo(x, 40); g.lineTo(x + 6, 29); g.closePath(); g.fill();
+        }
+        S.sign = { img: c, w: 1.5, h: 1.5 };
+      })();
+
+      /* ---------- 起点拱门：矮方柱 + 条纹旗面 + 顶横幅 ---------- */
+      (function startArch() {
+        const w = 280, h = 150, c = mkCanvas(w, h), g = c.getContext('2d');
+        const pw = 38, ph = 84;
+        for (let side = 0; side < 2; side++) {
+          const x = side === 0 ? 16 : w - 16 - pw;
+          // 橙色柱体（正面 + 侧面暗面）
+          g.fillStyle = '#e26730'; g.fillRect(x, h - ph - 8, pw, ph);
+          g.fillStyle = '#a84420'; g.fillRect(x + pw - 10, h - ph - 8, 10, ph);
+          g.fillStyle = '#33281f'; g.fillRect(x, h - 16, pw, 8);
+          // 顶部小旗杆 + 条纹旗
+          g.fillStyle = '#2c2c26'; g.fillRect(x + pw / 2 - 1.5, h - ph - 30, 3, 24);
+          g.fillStyle = '#22241f'; g.fillRect(x + pw / 2 + 2, h - ph - 30, 26, 8);
+          g.fillStyle = '#d6ff3f'; g.fillRect(x + pw / 2 + 2, h - ph - 22, 26, 8);
+          g.fillStyle = '#22241f'; g.fillRect(x + pw / 2 + 2, h - ph - 14, 26, 8);
+        }
+        // 顶横幅
+        g.fillStyle = '#1d3a24'; g.fillRect(16, 10, w - 32, 32);
+        g.strokeStyle = '#d6ff3f'; g.lineWidth = 3; g.strokeRect(16, 10, w - 32, 32);
+        g.fillStyle = '#d6ff3f'; g.font = 'bold 20px Arial, sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('START', w / 2, 26);
+        S.startArch = { img: c, w: 2.8, h: 4.6 };
+      })();
+
+      /* ---------- 终点拱门（格子旗 + FINISH） ---------- */
+      (function finishArch() {
+        const w = 280, h = 150, c = mkCanvas(w, h), g = c.getContext('2d');
+        const pw = 38, ph = 84;
+        for (let side = 0; side < 2; side++) {
+          const x = side === 0 ? 16 : w - 16 - pw;
+          g.fillStyle = '#22241f'; g.fillRect(x, h - ph - 8, pw, ph);
+          g.fillStyle = '#f1ead9';
+          for (let r = 0; r < 6; r++) for (let cc = 0; cc < 2; cc++) {
+            if ((r + cc) % 2 === 0) g.fillRect(x + cc * pw / 2, h - ph - 8 + r * ph / 6, pw / 2, ph / 6);
+          }
+        }
+        g.fillStyle = '#22241f'; g.fillRect(16, 10, w - 32, 32);
+        for (let i = 0; i < 14; i++) {
+          g.fillStyle = i % 2 ? '#f1ead9' : '#22241f';
+          g.fillRect(16 + i * ((w - 32) / 14), 10, (w - 32) / 14, 10);
+        }
+        g.fillStyle = '#f1ead9'; g.font = 'bold 20px Arial, sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('FINISH', w / 2, 26);
+        S.finishArch = { img: c, w: 2.8, h: 4.6 };
+      })();
+
+      /* ---------- 伐木场木屋 ---------- */
+      (function cabin() {
+        const w = 220, h = 150, c = mkCanvas(w, h), g = c.getContext('2d');
+        g.fillStyle = '#6e5136'; g.fillRect(34, 58, 152, 74);
+        g.fillStyle = '#4a3828';
+        g.beginPath(); g.moveTo(22, 60); g.lineTo(110, 18); g.lineTo(198, 60); g.closePath(); g.fill();
+        g.fillStyle = '#3a2c20'; g.fillRect(100, 84, 22, 48);
+        g.fillStyle = '#c9d8c2'; g.fillRect(52, 74, 26, 22); g.fillRect(142, 74, 26, 22);
+        g.strokeStyle = 'rgba(40,28,18,.5)'; g.lineWidth = 2;
+        for (let y = 66; y < 130; y += 12) { g.beginPath(); g.moveTo(34, y); g.lineTo(186, y); g.stroke(); }
+        S.cabin = { img: c, w: 4.0, h: 2.6 };
+      })();
+
+      /* ---------- 太阳光晕 ---------- */
+      (function sun() {
+        const s = 128, c = mkCanvas(s, s), g = c.getContext('2d');
+        const rg = g.createRadialGradient(s / 2, s / 2, 4, s / 2, s / 2, s / 2);
+        rg.addColorStop(0, 'rgba(255,244,208,.95)');
+        rg.addColorStop(0.35, 'rgba(255,226,150,.45)');
+        rg.addColorStop(1, 'rgba(255,226,150,0)');
+        g.fillStyle = rg; g.fillRect(0, 0, s, s);
+        S.sun = { img: c, w: 5.0, h: 5.0 };
+      })();
+
+      /* ---------- 扬尘粒子 ---------- */
+      (function dust() {
+        const s = 64, c = mkCanvas(s, s), g = c.getContext('2d');
+        const rg = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2);
+        rg.addColorStop(0, 'rgba(235,222,196,.9)');
+        rg.addColorStop(0.5, 'rgba(214,196,162,.45)');
+        rg.addColorStop(1, 'rgba(214,196,162,0)');
+        g.fillStyle = rg; g.fillRect(0, 0, s, s);
+        S.dust = { img: c, w: 1.0, h: 1.0 };
+      })();
+
+      /* ---------- 近景虚化叶框 ---------- */
+      (function leafFrame() {
+        const s = 512, c = mkCanvas(s, s), g = c.getContext('2d');
+        const R2 = mulberry32(T.SEED + 7);
+        g.filter = 'blur(6px)';
+        for (let i = 0; i < 52; i++) {
+          const edge = i % 4;
+          let x, y;
+          if (edge === 0) { x = R2() * s; y = R2() * 70; }
+          else if (edge === 1) { x = R2() * s; y = s - R2() * 70; }
+          else if (edge === 2) { x = R2() * 70; y = R2() * s; }
+          else { x = s - R2() * 70; y = R2() * s; }
+          const br = 26 + R2() * 34;
+          g.fillStyle = R2() < 0.5 ? 'rgba(22,58,26,.62)' : 'rgba(42,102,44,.55)';
+          g.beginPath(); g.ellipse(x, y, br, br * 0.75, R2() * Math.PI, 0, TAU); g.fill();
+        }
+        g.filter = 'none';
+        S.leafFrame = { img: c, w: 1, h: 1 };
+      })();
+
+      /* ---------- 纹理 pattern ---------- */
+      // 土路噪声（湿土深棕）
+      (function dirtTex() {
+        const s = 256, c = mkCanvas(s, s), g = c.getContext('2d');
+        g.fillStyle = '#6b5134'; g.fillRect(0, 0, s, s);
+        const R3 = mulberry32(T.SEED + 11);
+        for (let i = 0; i < 1500; i++) {
+          const x = R3() * s, y = R3() * s;
+          const v = R3();
+          g.fillStyle = v < 0.5 ? 'rgba(52,37,22,.45)' : 'rgba(158,124,82,.30)';
+          g.fillRect(x, y, 1.5 + R3() * 2, 1.5 + R3() * 2);
+        }
+        for (let i = 0; i < 60; i++) {
+          g.fillStyle = 'rgba(112,88,58,.55)';
+          g.beginPath(); g.arc(R3() * s, R3() * s, 2 + R3() * 3, 0, TAU); g.fill();
+        }
+        Assets.patterns.dirt = g.createPattern(c, 'repeat');
+      })();
+      // 林下植被地面（深绿）
+      (function groundTex() {
+        const s = 256, c = mkCanvas(s, s), g = c.getContext('2d');
+        g.fillStyle = '#1d3a22'; g.fillRect(0, 0, s, s);
+        const R3 = mulberry32(T.SEED + 13);
+        for (let i = 0; i < 1200; i++) {
+          g.fillStyle = R3() < 0.5 ? 'rgba(14,38,18,.45)' : 'rgba(66,104,52,.26)';
+          g.fillRect(R3() * s, R3() * s, 2, 2);
+        }
+        Assets.patterns.ground = g.createPattern(c, 'repeat');
+      })();
+      // 溪水水面
+      (function waterTex() {
+        const s = 128, c = mkCanvas(s, s), g = c.getContext('2d');
+        g.fillStyle = '#35706a'; g.fillRect(0, 0, s, s);
+        const R3 = mulberry32(T.SEED + 17);
+        g.strokeStyle = 'rgba(180,220,210,.35)'; g.lineWidth = 2;
+        for (let y = 10; y < s; y += 18) {
+          g.beginPath();
+          for (let x = 0; x <= s; x += 16) g.lineTo(x, y + Math.sin(x * 0.15 + R3() * 3) * 4);
+          g.stroke();
+        }
+        Assets.patterns.water = g.createPattern(c, 'repeat');
+      })();
+
+      this.ready = true;
+    },
+    // 按屏幕尺寸重建依赖尺寸的渐变（World 在 resize 时调用）
+    rebuildGradients: function (W, H, lobby) {
+      const mk = () => { const c = document.createElement('canvas'); return { c, g: c.getContext('2d') }; };
+      const sky = this.grads.sky || (this.grads.sky = mk());
+      sky.c.width = W; sky.c.height = H;
+      const lg = sky.g.createLinearGradient(0, 0, 0, H);
+      if (lobby) {
+        lg.addColorStop(0, '#2c5240'); lg.addColorStop(0.45, '#6d9a80'); lg.addColorStop(0.75, '#8a8f6a'); lg.addColorStop(1, '#56623f');
+      } else {
+        lg.addColorStop(0, '#1e3529'); lg.addColorStop(0.4, '#3f6350'); lg.addColorStop(0.72, '#55705a'); lg.addColorStop(1, '#3a4a34');
+      }
+      sky.g.fillStyle = lg; sky.g.fillRect(0, 0, W, H);
+      this.grads.skyImg = sky.c;
+      // 顶部树冠压暗
+      const top = this.grads.topCanopy || (this.grads.topCanopy = mk());
+      top.c.width = W; top.c.height = H;
+      const tlg = top.g.createLinearGradient(0, 0, 0, H * 0.42);
+      tlg.addColorStop(0, 'rgba(8,20,12,.62)'); tlg.addColorStop(1, 'rgba(8,20,12,0)');
+      top.g.fillStyle = tlg; top.g.fillRect(0, 0, W, H * 0.42);
+      this.grads.topImg = top.c;
+      // 暗角
+      const vig = this.grads.vignette || (this.grads.vignette = mk());
+      vig.c.width = W; vig.c.height = H;
+      const vrad = vig.g.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.32, W / 2, H * 0.55, Math.min(W, H) * 0.78);
+      vrad.addColorStop(0, 'rgba(0,0,0,0)'); vrad.addColorStop(1, 'rgba(6,14,10,.5)');
+      vig.g.fillStyle = vrad; vig.g.fillRect(0, 0, W, H);
+      this.grads.vigImg = vig.c;
+      // 远景雾幕：只压地平线一带，近景保持清晰
+      const mist = this.grads.mist || (this.grads.mist = mk());
+      mist.c.width = W; mist.c.height = H;
+      const mlg = mist.g.createLinearGradient(0, H * 0.05, 0, H * 0.8);
+      mlg.addColorStop(0, 'rgba(196,184,168,0)');
+      mlg.addColorStop(0.45, 'rgba(196,184,168,.22)');
+      mlg.addColorStop(1, 'rgba(196,184,168,0)');
+      mist.g.fillStyle = mlg; mist.g.fillRect(0, 0, W, H);
+      this.grads.mistImg = mist.c;
+    }
+  };
+})();
+
+
+/* ---- dh_world.js ---- */
+/* ============================================================
+   极限下山 · 世界渲染（子任务 B · World）
+   —— 模块：DH.World
+   真 3D 透视（DH.project / Track Frenet 系）绘制：
+   天空 → 远山雾林 → 林下地面 → 土路/车辙 → 溪谷木桥 →
+   道具（树/灌木/岩石/桩/牌/拱门/木屋/跳台）→ 骑手 →
+   扬尘粒子 → 雾幕/光柱/速度线 → 近景叶框/树冠压暗/暗角。
+   只依赖 dh_track.js / dh_core.js / dh_assets.js；
+   DH.Vehicles / DH.Game 缺失时自动降级跳过。
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH = GH.DH || {};
+  const T = DH.Track;
+  if (!T) { console.error('[DH.World] Track 未加载'); return; }
+
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      const t = Math.imul(a ^ a >>> 15, 1 | a);
+      const u = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((u ^ u >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // 复用投影输出 / 世界点对象，避免每帧分配
+  const P = {};
+  const WA = {}, WB = {}, WC = {}, WD = {}, WE = {}, WF = {}, WG = {}, WH = {};
+  const VIS = [], ARCHV = [];
+
+  function wp(s, lat, out) {
+    const sm = T.sample(s);
+    out.x = sm.x + sm.hz * lat;
+    out.z = sm.z - sm.hx * lat;
+    return out;
+  }
+  function proj(wx, wy, wz, cam) { return DH.project(wx, wy, wz, cam, P); }
+  function copyPr(p) { return p ? { sx: p.sx, sy: p.sy, z: p.z, sc: p.sc, fx: p.fx } : null; }
+
+  const World = DH.World = {
+    _W: 0, _H: 0,
+    stats: { drawn: 0 },
+    props: [], camp: [], bollards: [], signs: [], arches: [], debris: [],
+
+    init: function () {
+      if (DH.Assets && DH.Assets.init) DH.Assets.init();
+      this.buildInstances();
+    },
+
+    /* ---------- 确定性静态实例摆放 ---------- */
+    buildInstances: function () {
+      const R = mulberry32((T.SEED ^ 0x9e37) >>> 0);
+      const props = this.props = [];
+
+      const place = (rec) => {
+        const sm = T.sample(rec.s);
+        rec.wx = sm.x + sm.hz * rec.lat;
+        rec.wz = sm.z - sm.hx * rec.lat;
+        rec.wy = T.groundAt(rec.s, rec.lat);
+        return rec;
+      };
+      const archS = [2.5, T.L - 3];
+      for (let s = 8; s < T.L - 8; s += 4.4) {
+        if (T.inBridge(s)) continue;
+        if (archS.some((a) => Math.abs(s - a) < 8)) continue;
+        const hw = T.halfWidthAt(s);
+        const side = R() < 0.5 ? -1 : 1;
+        const lat = side * (hw + 0.7 + R() * 1.8);
+        const r = R();
+        let kind;
+        if (r < 0.30) kind = 'redwood';
+        else if (r < 0.50) kind = 'pine';
+        else if (r < 0.63) kind = 'broad';
+        else if (r < 0.70) kind = 'dead';
+        else if (r < 0.82) kind = 'fern';
+        else if (r < 0.93) kind = 'bush';
+        else kind = 'rock';
+        props.push(place({ kind, s, lat, scale: 0.9 + R() * 0.5, seed: R(), flip: false }));
+        // 对侧补充灌木 / 蕨类 / 岩石，形成两侧夹道
+        props.push(place({
+          kind: R() < 0.5 ? 'bush' : (R() < 0.5 ? 'fern' : 'rock'), s: s + (R() - 0.5) * 2,
+          lat: -side * (hw + 0.6 + R() * 1.4), scale: 0.7 + R() * 0.45, seed: R(), flip: false,
+        }));
+      }
+
+      // 溪谷桥两侧溪岩
+      for (let s = T.BRIDGE.a + 3; s < T.BRIDGE.b - 2; s += 6) {
+        const hw = T.halfWidthAt(s);
+        props.push(place({ kind: 'rock', s, lat: hw + 1.2, scale: 0.7 + R() * 0.3, seed: R(), flip: false }));
+        props.push(place({ kind: 'rock', s, lat: -(hw + 1.2), scale: 0.7 + R() * 0.3, seed: R(), flip: false }));
+      }
+
+      // 伐木场：原木堆 / 树桩 / 木屋
+      const camp = this.camp = [];
+      for (let s = T.CAMP.a + 6; s < T.CAMP.b - 4; s += 9) {
+        const hw = T.halfWidthAt(s);
+        const side = R() < 0.5 ? -1 : 1;
+        camp.push(place({
+          kind: R() < 0.5 ? 'logpile' : 'stump', s, lat: side * (hw + 1.0 + R() * 1.8),
+          scale: 0.9 + R() * 0.3, seed: R(), flip: false,
+        }));
+      }
+      camp.push(place({
+        kind: 'cabin', s: T.CAMP.a + 22, lat: (T.halfWidthAt(T.CAMP.a + 22) + 1.0),
+        scale: 1, seed: 0.5, flip: false,
+      }));
+
+      // 护栏桩（桥面上不用桩，改用木栏杆）
+      const bollards = this.bollards = [];
+      for (let s = 16; s < T.L - 12; s += 17) {
+        if (T.inBridge(s)) continue;
+        const hw = T.halfWidthAt(s);
+        bollards.push(place({ kind: 'bollard', s, lat: -(hw + 0.12), scale: 1, seed: R(), flip: false }));
+        bollards.push(place({ kind: 'bollard', s, lat: (hw + 0.12), scale: 1, seed: R(), flip: false }));
+      }
+
+      // 弯道箭头牌（曲率大段，置于弯道外侧）
+      const signs = this.signs = [];
+      for (let s = 40; s < T.L - 30; s += 26) {
+        const sm = T.sample(s);
+        if (Math.abs(sm.curv) > 0.012 && !T.inBridge(s)) {
+          const side = sm.curv > 0 ? -1 : 1;
+          signs.push(place({
+            kind: 'sign', s: s - 6, lat: side * (sm.halfW + 1.1),
+            scale: 1, seed: R(), flip: sm.curv < 0,
+          }));
+        }
+      }
+
+      this.arches = [
+        place({ kind: 'startArch', s: 2.5, lat: 0, scale: 1, seed: 0, flip: false }),
+        place({ kind: 'finishArch', s: T.L - 3, lat: 0, scale: 1, seed: 1, flip: false }),
+      ];
+
+      // 近处路面碎石 / 落叶 / 水洼小精灵（贴地扁平投影）
+      const debris = this.debris = [];
+      const dk = ['pebble', 'leaf', 'puddle'];
+      for (let s = 10; s < T.L - 10; s += 7) {
+        const hw = T.halfWidthAt(s);
+        const lat = (R() < 0.5 ? -1 : 1) * (0.2 + R() * Math.min(1.3, Math.max(0.3, hw - 0.4)));
+        debris.push(place({ kind: dk[Math.floor(R() * 3)], s, lat, scale: 0.5 + R() * 0.5, seed: R(), flip: false }));
+      }
+    },
+
+    /* ---------- 主渲染 ---------- */
+    render: function (ctx, now) {
+      const S = DH.state;
+      if (!S) return;
+      if (!S.cam || !isFinite(S.cam.wx) || (S.cam.wx === 0 && S.cam.wz === 0)) {
+        if (DH.fallbackCam) DH.fallbackCam();
+      }
+      const cam = S.cam;
+      const d = DH.dim(), W = d.W, H = d.H;
+      if (W !== this._W || H !== this._H) {
+        this._W = W; this._H = H;
+        if (DH.Assets && DH.Assets.rebuildGradients) {
+          DH.Assets.rebuildGradients(W, H, DH.mode === 'lobby');
+        }
+      }
+      const A = DH.Assets;
+      if (!A || !A.ready) { ctx.fillStyle = '#16281b'; ctx.fillRect(0, 0, W, H); return; }
+      const lobby = DH.mode === 'lobby' || DH.mode === 'finish';
+      const mobile = W < 620;
+      const far = mobile ? 110 : 190;
+      const camS = clamp(cam.s, 0, T.L);
+
+      /* 1. 天空 */
+      ctx.drawImage(A.grads.skyImg, 0, 0, W, H);
+      // 太阳光晕（右上）
+      const sun = A.sprites.sun;
+      ctx.globalAlpha = lobby ? 0.85 : 0.6;
+      const sunSz = Math.min(W, H) * 0.55;
+      ctx.drawImage(sun.img, W * 0.66 - sunSz / 2, H * 0.06 - sunSz / 2, sunSz, sunSz);
+      ctx.globalAlpha = 1;
+
+      /* 2. 远山 / 远林轮廓（冷灰绿，压低对比） */
+      ctx.fillStyle = 'rgba(48,78,72,.22)';
+      ctx.beginPath(); ctx.ellipse(W * 0.25, H * 0.44, W * 0.26, H * 0.07, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(W * 0.75, H * 0.46, W * 0.24, H * 0.06, 0, 0, TAU); ctx.fill();
+
+      /* 3. 地面 + 土路分段投影 */
+      const step = mobile ? 6 : 4;
+      const sMax = Math.min(T.L, camS + far);
+      for (let s0 = Math.max(0, camS - 8); s0 < sMax; s0 += step) {
+        const s1 = Math.min(sMax, s0 + step);
+        const hw0 = T.halfWidthAt(s0), hw1 = T.halfWidthAt(s1);
+        const br0 = T.inBridge(s0), br1 = T.inBridge(s1);
+        const bridge = br0 || br1;
+
+        // 世界点：左缘 / 右缘 / 左外 / 右外
+        wp(s0, -hw0, WA); WA.y = T.groundAt(s0, -hw0);
+        wp(s0, hw0, WB); WB.y = T.groundAt(s0, hw0);
+        wp(s0, -(hw0 + 3.6), WC); WC.y = T.groundAt(s0, -(hw0 + 3.6));
+        wp(s0, hw0 + 3.6, WD); WD.y = T.groundAt(s0, hw0 + 3.6);
+        wp(s1, -hw1, WE); WE.y = T.groundAt(s1, -hw1);
+        wp(s1, hw1, WF); WF.y = T.groundAt(s1, hw1);
+        wp(s1, -(hw1 + 3.6), WG); WG.y = T.groundAt(s1, -(hw1 + 3.6));
+        wp(s1, hw1 + 3.6, WH); WH.y = T.groundAt(s1, hw1 + 3.6);
+
+        let qL0 = copyPr(proj(WA.x, WA.y, WA.z, cam));
+        let qR0 = copyPr(proj(WB.x, WB.y, WB.z, cam));
+        let qOL0 = copyPr(proj(WC.x, WC.y, WC.z, cam));
+        let qOR0 = copyPr(proj(WD.x, WD.y, WD.z, cam));
+        const qL1 = copyPr(proj(WE.x, WE.y, WE.z, cam));
+        const qR1 = copyPr(proj(WF.x, WF.y, WF.z, cam));
+        const qOL1 = copyPr(proj(WG.x, WG.y, WG.z, cam));
+        const qOR1 = copyPr(proj(WH.x, WH.y, WH.z, cam));
+        // 远缘必须可见；近缘落在相机后方时用远缘兜底，避免整段被跳过、近景路面缺失
+        if (!qL1 || !qR1 || !qOL1 || !qOR1) continue;
+        if (!qL0) qL0 = qL1;
+        if (!qR0) qR0 = qR1;
+        if (!qOL0) qOL0 = qOL1;
+        if (!qOR0) qOR0 = qOR1;
+        const zAvg = (qL0.z + qR0.z + qL1.z + qR1.z) * 0.25;
+        const fogA = clamp(1 - zAvg / far * 0.85, 0.18, 1);
+
+        // 林下地面（桥下方先画溪谷）
+        if (bridge) {
+          // 溪谷谷底（下沉 BRIDGE.drop）
+          const v0y = T.elev(s0) - T.BRIDGE.drop, v1y = T.elev(s1) - T.BRIDGE.drop;
+          const vL0 = copyPr(proj(WA.x, v0y, WA.z, cam)), vR0 = copyPr(proj(WB.x, v0y, WB.z, cam));
+          const vL1 = copyPr(proj(WE.x, v1y, WE.z, cam)), vR1 = copyPr(proj(WF.x, v1y, WF.z, cam));
+          if (vL0 && vR0 && vL1 && vR1) {
+            ctx.globalAlpha = fogA * 0.9;
+            ctx.fillStyle = '#1c3322';
+            ctx.beginPath();
+            ctx.moveTo(vL0.sx, vL0.sy); ctx.lineTo(vR0.sx, vR0.sy);
+            ctx.lineTo(vR1.sx, vR1.sy); ctx.lineTo(vL1.sx, vL1.sy); ctx.closePath(); ctx.fill();
+            // 溪水
+            const wL0 = copyPr(proj(WA.x, v0y + 0.35, WA.z, cam)), wR0 = copyPr(proj(WB.x, v0y + 0.35, WB.z, cam));
+            const wL1 = copyPr(proj(WE.x, v1y + 0.35, WE.z, cam)), wR1 = copyPr(proj(WF.x, v1y + 0.35, WF.z, cam));
+            if (wL0 && wR0 && wL1 && wR1) {
+              ctx.globalAlpha = fogA * 0.8;
+              ctx.fillStyle = A.patterns.water;
+              ctx.beginPath();
+              ctx.moveTo(wL0.sx, wL0.sy); ctx.lineTo(wR0.sx, wR0.sy);
+              ctx.lineTo(wR1.sx, wR1.sy); ctx.lineTo(wL1.sx, wL1.sy); ctx.closePath(); ctx.fill();
+            }
+          }
+        } else {
+          ctx.globalAlpha = fogA;
+          ctx.fillStyle = '#14291a';
+          ctx.beginPath();
+          ctx.moveTo(qOL0.sx, qOL0.sy); ctx.lineTo(qOR0.sx, qOR0.sy);
+          ctx.lineTo(qOR1.sx, qOR1.sy); ctx.lineTo(qOL1.sx, qOL1.sy); ctx.closePath(); ctx.fill();
+          if (!mobile) {
+            ctx.globalAlpha = fogA * 0.6;
+            ctx.fillStyle = A.patterns.ground;
+            ctx.beginPath();
+            ctx.moveTo(qOL0.sx, qOL0.sy); ctx.lineTo(qOR0.sx, qOR0.sy);
+            ctx.lineTo(qOR1.sx, qOR1.sy); ctx.lineTo(qOL1.sx, qOL1.sy); ctx.closePath(); ctx.fill();
+          }
+        }
+
+        // 路肩：仅外侧一条深色土坎草边
+        ctx.globalAlpha = fogA * 0.9;
+        ctx.fillStyle = '#1f2e19';
+        ctx.beginPath();
+        ctx.moveTo(qOL0.sx, qOL0.sy); ctx.lineTo(qL0.sx, qL0.sy);
+        ctx.lineTo(qL1.sx, qL1.sy); ctx.lineTo(qOL1.sx, qOL1.sy); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(qOR0.sx, qOR0.sy); ctx.lineTo(qR0.sx, qR0.sy);
+        ctx.lineTo(qR1.sx, qR1.sy); ctx.lineTo(qOR1.sx, qOR1.sy); ctx.closePath(); ctx.fill();
+
+        // 土路路面：单次实心暖棕（明度随 s 噪声轻微变化），不再叠第二层覆盖
+        const rh = Math.sin(s0 * 12.9898) * 43758.5453;
+        const rhf = rh - Math.floor(rh);
+        ctx.globalAlpha = fogA;
+        ctx.fillStyle = rhf < 0.5 ? '#a9743c' : '#b07a40';
+        ctx.beginPath();
+        ctx.moveTo(qL0.sx, qL0.sy); ctx.lineTo(qR0.sx, qR0.sy);
+        ctx.lineTo(qR1.sx, qR1.sy); ctx.lineTo(qL1.sx, qL1.sy); ctx.closePath(); ctx.fill();
+
+        // 车辙：左右两条细暗带（半宽 0.18*hw，alpha ≤ 0.35），中央不铺碎石
+        function rutPoint(edgeA, edgeB, t, out) {
+          out.x = lerp(edgeA.x, edgeB.x, t); out.z = lerp(edgeA.z, edgeB.z, t);
+          out.y = lerp(edgeA.y, edgeB.y, t); return out;
+        }
+        const tL0 = rutPoint(WA, WB, 0.32, WC), tR0 = rutPoint(WA, WB, 0.50, WD);
+        const tL1 = rutPoint(WE, WF, 0.32, WC), tR1 = rutPoint(WE, WF, 0.50, WD);
+        const uL0 = copyPr(proj(tL0.x, tL0.y, tL0.z, cam)), uR0 = copyPr(proj(tR0.x, tR0.y, tR0.z, cam));
+        const uL1 = copyPr(proj(tL1.x, tL1.y, tL1.z, cam)), uR1 = copyPr(proj(tR1.x, tR1.y, tR1.z, cam));
+        if (uL0 && uR0 && uL1 && uR1) {
+          ctx.globalAlpha = fogA * 0.35;
+          ctx.fillStyle = '#3a2a1a';
+          ctx.beginPath();
+          ctx.moveTo(uL0.sx, uL0.sy); ctx.lineTo(uR0.sx, uR0.sy);
+          ctx.lineTo(uR1.sx, uR1.sy); ctx.lineTo(uL1.sx, uL1.sy); ctx.closePath(); ctx.fill();
+        }
+        const vL0 = rutPoint(WA, WB, 0.50, WC), vR0 = rutPoint(WA, WB, 0.68, WD);
+        const vL1 = rutPoint(WE, WF, 0.50, WC), vR1 = rutPoint(WE, WF, 0.68, WD);
+        const wL0 = copyPr(proj(vL0.x, vL0.y, vL0.z, cam)), wR0 = copyPr(proj(vR0.x, vR0.y, vR0.z, cam));
+        const wL1 = copyPr(proj(vL1.x, vL1.y, vL1.z, cam)), wR1 = copyPr(proj(vR1.x, vR1.y, vR1.z, cam));
+        if (wL0 && wR0 && wL1 && wR1) {
+          ctx.globalAlpha = fogA * 0.35;
+          ctx.fillStyle = '#3a2a1a';
+          ctx.beginPath();
+          ctx.moveTo(wL0.sx, wL0.sy); ctx.lineTo(wR0.sx, wR0.sy);
+          ctx.lineTo(wR1.sx, wR1.sy); ctx.lineTo(wL1.sx, wL1.sy); ctx.closePath(); ctx.fill();
+        }
+
+        // 木桥桥面 + 栏杆
+        if (bridge) {
+          const d0y = T.elev(s0), d1y = T.elev(s1);
+          const dL0 = copyPr(proj(WA.x, d0y, WA.z, cam)), dR0 = copyPr(proj(WB.x, d0y, WB.z, cam));
+          const dL1 = copyPr(proj(WE.x, d1y, WE.z, cam)), dR1 = copyPr(proj(WF.x, d1y, WF.z, cam));
+          if (dL0 && dR0 && dL1 && dR1) {
+            ctx.globalAlpha = fogA;
+            ctx.fillStyle = '#c08a55';
+            ctx.beginPath();
+            ctx.moveTo(dL0.sx, dL0.sy); ctx.lineTo(dR0.sx, dR0.sy);
+            ctx.lineTo(dR1.sx, dR1.sy); ctx.lineTo(dL1.sx, dL1.sy); ctx.closePath(); ctx.fill();
+            // 连续护栏上扶手（粗描边暖色，保证一眼可辨）
+            const tL0 = copyPr(proj(WA.x, d0y + 1.02, WA.z, cam)), tR0 = copyPr(proj(WB.x, d0y + 1.02, WB.z, cam));
+            const tL1 = copyPr(proj(WE.x, d1y + 1.02, WE.z, cam)), tR1 = copyPr(proj(WF.x, d1y + 1.02, WF.z, cam));
+            if (tL0 && tL1 && tR0 && tR1) {
+              ctx.globalAlpha = fogA;
+              ctx.strokeStyle = '#f0c890'; ctx.lineWidth = 6;
+              ctx.beginPath(); ctx.moveTo(tL0.sx, tL0.sy); ctx.lineTo(tL1.sx, tL1.sy); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(tR0.sx, tR0.sy); ctx.lineTo(tR1.sx, tR1.sy); ctx.stroke();
+            }
+            // 木板横缝（近处）
+            if (zAvg < 30) {
+              ctx.strokeStyle = 'rgba(60,42,26,.55)'; ctx.lineWidth = 1.2;
+              for (let ps = s0; ps < s1; ps += 0.55) {
+                const sm = T.sample(ps);
+                wp(ps, -sm.halfW, WC); WC.y = T.elev(ps);
+                wp(ps, sm.halfW, WD); WD.y = T.elev(ps);
+                const a = copyPr(proj(WC.x, WC.y, WC.z, cam)), b = copyPr(proj(WD.x, WD.y, WD.z, cam));
+                if (a && b) { ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
+              }
+            }
+            // 两侧栏杆（立柱 + 双横梁）
+            this._bridgeRails(ctx, cam, s0, s1, fogA, A);
+          }
+        }
+
+        // 跳台土坡（kicker）
+        for (let i = 0; i < T.ramps.length; i++) {
+          const r = T.ramps[i];
+          if (s1 < r.s || s0 > r.s + r.len) continue;
+          this._drawRamp(ctx, cam, r, fogA, A);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* 4. 道具收集（远→近排序） */
+      VIS.length = 0;
+      this._gather(this.props, cam, far, VIS, W, H);
+      this._gather(this.camp, cam, far, VIS, W, H);
+      this._gather(this.bollards, cam, far, VIS, W, H);
+      this._gather(this.signs, cam, far, VIS, W, H);
+      this._gather(this.debris, cam, far, VIS, W, H);
+      VIS.sort((a, b) => b._z - a._z);
+      this.stats.drawn = 0;
+      for (let i = 0; i < VIS.length; i++) { this._drawSprite(ctx, A, VIS[i], cam, far); this.stats.drawn++; }
+      // 拱门单独后置绘制，避免被近树遮挡
+      ARCHV.length = 0;
+      this._gather(this.arches, cam, far, ARCHV, W, H);
+      ARCHV.sort((a, b) => b._z - a._z);
+      for (let i = 0; i < ARCHV.length; i++) this._drawSprite(ctx, A, ARCHV[i], cam, far);
+      ctx.globalAlpha = 1;
+
+      /* 5. 骑手（Vehicles 模块缺失则跳过） */
+      if (DH.Vehicles && DH.Vehicles.drawRiders) {
+        try { DH.Vehicles.drawRiders(ctx, now); } catch (e) { console.warn('[DH.World] riders err', e); }
+      }
+
+      /* 6. 扬尘粒子 */
+      const dust = S.dust;
+      if (dust && dust.length) {
+        for (let i = 0; i < dust.length; i++) {
+          const p = dust[i];
+          wp(p.s, p.l, WA); WA.y = T.groundAt(p.s, p.l) + (p.u || 0);
+          const pr = proj(WA.x, WA.y, WA.z, cam);
+          if (!pr || pr.z > far) continue;
+          const life01 = clamp((p.max > 0 ? p.life / p.max : 0), 0, 1);
+          const sz = Math.max(5, (p.size || 1) * pr.sc);
+          ctx.globalAlpha = life01 * 0.75;
+          ctx.drawImage(A.sprites.dust.img, pr.sx - sz / 2, pr.sy - sz / 2, sz, sz);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* 7. 远景雾幕 + 暖色光柱 + 地面光斑 + 速度线 */
+      ctx.globalAlpha = 0.10;
+      ctx.drawImage(A.grads.mistImg, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+      // 林间暖色光斑（落在路面/地面，固定位置确定性分布）
+      ctx.fillStyle = 'rgba(255,214,150,.10)';
+      const patches = [[0.30, 0.66, 0.16], [0.62, 0.58, 0.13], [0.48, 0.78, 0.18], [0.80, 0.70, 0.11]];
+      for (let k = 0; k < patches.length; k++) {
+        const pt = patches[k];
+        ctx.beginPath();
+        ctx.ellipse(W * pt[0], H * pt[1], W * pt[2], H * 0.045, 0, 0, TAU); ctx.fill();
+      }
+      const t = now * 0.00012;
+      ctx.globalAlpha = lobby ? 0.08 : 0.14;
+      ctx.fillStyle = '#ffe0a0';
+      for (let k = 0; k < 3; k++) {
+        const x = W * (0.22 + k * 0.26) + Math.sin(t + k * 1.7) * W * 0.04;
+        const bw = W * 0.05;
+        ctx.beginPath();
+        ctx.moveTo(x - bw, 0); ctx.lineTo(x + bw, 0);
+        ctx.lineTo(x + bw * 1.8, H * 0.6); ctx.lineTo(x - bw * 0.4, H * 0.6);
+        ctx.closePath(); ctx.fill();
+        // 光柱落点光斑
+        ctx.globalAlpha = (lobby ? 0.08 : 0.14) * 0.7;
+        ctx.beginPath();
+        ctx.ellipse(x, H * 0.62, bw * 2.2, H * 0.03, 0, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // 速度线
+      const spd = clamp((S.v - 38) / 70, 0, 1);
+      if (spd > 0.02) {
+        ctx.strokeStyle = 'rgba(232,242,216,.8)';
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = spd * 0.22;
+        const cx = W / 2, cy = H * 0.55;
+        for (let k = 0; k < 7; k++) {
+          const a = (k / 7) * TAU + 0.4;
+          const r0 = Math.min(W, H) * 0.28, r1 = Math.min(W, H) * (0.36 + spd * 0.12);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+          ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* 8. 近景叶框（仅四角）+ 顶部树冠压暗 + 暗角 */
+      ctx.globalAlpha = 0.22;
+      ctx.drawImage(A.sprites.leafFrame.img, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+      ctx.drawImage(A.grads.topImg, 0, 0, W, H);
+      ctx.globalAlpha = 0.55;
+      ctx.drawImage(A.grads.vigImg, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+    },
+
+    /* ---------- 内部：实例收集 ---------- */
+    _gather: function (list, cam, far, out, W, H) {
+      const camS = clamp(cam.s, 0, T.L);
+      for (let i = 0; i < list.length; i++) {
+        const r = list[i];
+        if (r.s < camS - 8 || r.s > camS + far) continue;
+        const pr = proj(r.wx, r.wy, r.wz, cam);
+        if (!pr || pr.z > far) continue;
+        // 屏幕外侧裁剪（留余量）
+        if (pr.sx < -100 || pr.sx > W + 100 || pr.sy < -140 || pr.sy > H + 140) continue;
+        // 注意：proj 复用同一输出对象，必须拷贝基本字段，避免被下一帧/下一实例覆盖
+        r._z = pr.z; r._sx = pr.sx; r._sy = pr.sy; r._sc = pr.sc;
+        out.push(r);
+      }
+    },
+
+    _drawSprite: function (ctx, A, rec, cam, far) {
+      const sx = rec._sx, sy = rec._sy, sc = rec._sc;
+      const fogA = clamp(1 - rec._z / far * 0.7, 0.25, 1);
+      // 贴地小精灵：碎石 / 落叶 / 水洼
+      if (rec.kind === 'pebble' || rec.kind === 'leaf' || rec.kind === 'puddle') {
+        const ew = (0.16 + rec.scale * 0.16) * sc;
+        ctx.globalAlpha = fogA * (rec.kind === 'puddle' ? 0.55 : 0.8);
+        ctx.fillStyle = rec.kind === 'pebble' ? '#8d8578' : (rec.kind === 'leaf' ? '#33552c' : '#7fb6b0');
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, ew, Math.max(1, ew * 0.32), 0, 0, TAU);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        return;
+      }
+      const sp = A.sprites[rec.kind];
+      if (!sp) return;
+      const pxW = sp.w * rec.scale * sc;
+      const pxH = sp.h * rec.scale * sc;
+      // 拱门：近距（<7m）线性淡出，穿门后不再遮挡画面中央
+      const isArch = rec.kind === 'startArch' || rec.kind === 'finishArch';
+      let archA = 1;
+      if (isArch) {
+        const d = Math.abs(cam.s - rec.s);
+        archA = d < 7 ? clamp(d / 7, 0, 1) : 1;
+      }
+      if (!isArch) {
+        ctx.globalAlpha = fogA * 0.32;
+        ctx.fillStyle = '#0c1a10';
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, Math.max(2, pxW * 0.30), Math.max(1.5, pxW * 0.08), 0, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = fogA * archA;
+      if (rec.flip) {
+        ctx.save();
+        ctx.translate(sx, sy - pxH / 2);
+        ctx.scale(-1, 1);
+        ctx.drawImage(sp.img, -pxW / 2, -pxH / 2, pxW, pxH);
+        ctx.restore();
+      } else {
+        ctx.drawImage(sp.img, sx - pxW / 2, sy - pxH, pxW, pxH);
+      }
+    },
+
+    /* ---------- 木桥栏杆 ---------- */
+    _bridgeRails: function (ctx, cam, s0, s1, fogA, A) {
+      const postGap = 3;
+      // 收集本段立柱顶部 / 下部世界点（双横梁）
+      const postsL = [], postsR = [], postsL2 = [], postsR2 = [];
+      for (let s = Math.ceil(s0 / postGap) * postGap; s <= s1; s += postGap) {
+        const sm = T.sample(s);
+        const hw = sm.halfW;
+        const yTop = T.elev(s) + 1.02, yLow = T.elev(s) + 0.45;
+        wp(s, -hw, WA); WA.y = yTop;
+        wp(s, hw, WB); WB.y = yTop;
+        const l = copyPr(proj(WA.x, WA.y, WA.z, cam)), r = copyPr(proj(WB.x, WB.y, WB.z, cam));
+        if (l) postsL.push(l);
+        if (r) postsR.push(r);
+        wp(s, -hw, WA); WA.y = yLow;
+        wp(s, hw, WB); WB.y = yLow;
+        const l2 = copyPr(proj(WA.x, WA.y, WA.z, cam)), r2 = copyPr(proj(WB.x, WB.y, WB.z, cam));
+        if (l2) postsL2.push(l2);
+        if (r2) postsR2.push(r2);
+      }
+      ctx.strokeStyle = '#dcae76';
+      ctx.lineWidth = 4;
+      const beam = (posts) => {
+        if (posts.length < 2) return;
+        for (let i = 0; i < posts.length - 1; i++) {
+          const a = posts[i], b = posts[i + 1];
+          ctx.globalAlpha = fogA;
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+      };
+      beam(postsL); beam(postsR);
+      ctx.lineWidth = 2;
+      beam(postsL2); beam(postsR2);
+      // 立柱
+      ctx.fillStyle = '#5e4028';
+      for (let i = 0; i < postsL.length; i++) {
+        const p = postsL[i];
+        ctx.globalAlpha = fogA;
+        ctx.fillRect(p.sx - 2, p.sy - 14, 4, 14);
+      }
+      for (let i = 0; i < postsR.length; i++) {
+        const p = postsR[i];
+        ctx.globalAlpha = fogA;
+        ctx.fillRect(p.sx - 2, p.sy - 14, 4, 14);
+      }
+    },
+
+    /* ---------- 跳台土坡 ---------- */
+    _drawRamp: function (ctx, cam, r, fogA, A) {
+      const sA = r.s, sB = r.s + r.len;
+      const hw = r.halfW, cx = r.cx || 0;
+      const lift = r.h || 0;
+      wp(sA, cx - hw, WA); WA.y = T.groundAt(sA, cx - hw);
+      wp(sA, cx + hw, WB); WB.y = T.groundAt(sA, cx + hw);
+      wp(sB, cx - hw, WC); WC.y = T.groundAt(sB, cx - hw) + lift;
+      wp(sB, cx + hw, WD); WD.y = T.groundAt(sB, cx + hw) + lift;
+      const a = copyPr(proj(WA.x, WA.y, WA.z, cam)), b = copyPr(proj(WB.x, WB.y, WB.z, cam));
+      const c = copyPr(proj(WC.x, WC.y, WC.z, cam)), e = copyPr(proj(WD.x, WD.y, WD.z, cam));
+      if (!a || !b || !c || !e) return;
+      // 隆起土坡顶面
+      ctx.globalAlpha = fogA * 0.9;
+      ctx.fillStyle = '#6b4f33';
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.lineTo(e.sx, e.sy); ctx.lineTo(c.sx, c.sy);
+      ctx.closePath(); ctx.fill();
+      // 背光阴影面（坡体后半侧）
+      ctx.globalAlpha = fogA * 0.35;
+      ctx.fillStyle = '#3f2e1d';
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy); ctx.lineTo(c.sx, c.sy); ctx.lineTo(e.sx, e.sy); ctx.lineTo(b.sx, b.sy);
+      ctx.closePath(); ctx.fill();
+      // 起跳唇口亮边
+      ctx.globalAlpha = fogA;
+      ctx.strokeStyle = 'rgba(232,200,143,.75)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(e.sx, e.sy); ctx.stroke();
+      ctx.globalAlpha = 1;
+    },
+  };
+
+})();
+
+
+/* ---- dh_vehicles.js ---- */
+/* ============================================================
+   极限下山 · 载具建模（DH.Vehicles · 子任务 C）
+   —— 写实背面模型：山地自行车（橙黑「07」骑行服骑手）/ 越野摩托
+   契约：SPEC_DH.md 第 4 节 C。只允许修改本文件。
+   暴露：DH.Vehicles = { init(), drawRiders(ctx, now), drawRider(ctx, sx, sy, scale, veh, pose) }
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH = GH.DH || {};
+
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const V = DH.Vehicles = { ready: false, cache: {} };
+
+  /* ---------------- 离屏预渲染 ---------------- */
+
+  function mkCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+
+  // 越野轮胎（胎齿 + 胎体径向渐变），圆心在画布中心；outerRpx/innerRpx 单位 px
+  function makeTire(outerR, innerR, tread, wide) {
+    const S = 240, c = mkCanvas(S, S), g = c.getContext('2d');
+    const cx = S / 2, cy = S / 2;
+    g.save(); g.translate(cx, cy);
+    // 胎齿块
+    for (let i = 0; i < tread; i++) {
+      const a = (i / tread) * TAU;
+      g.save(); g.rotate(a);
+      g.fillStyle = '#0e1012';
+      const bw = wide ? 15 : 11, bh = 17;
+      g.fillRect(-bw / 2, -outerR, bw, bh);
+      // 胎齿侧刃高光
+      g.fillStyle = 'rgba(255,255,255,.07)';
+      g.fillRect(-bw / 2, -outerR, bw, 3);
+      g.restore();
+    }
+    // 胎体
+    const tg = g.createRadialGradient(0, 0, innerR, 0, 0, outerR);
+    tg.addColorStop(0, '#2c3136');
+    tg.addColorStop(0.55, '#1b1f22');
+    tg.addColorStop(1, '#0b0d0f');
+    g.beginPath(); g.arc(0, 0, outerR, 0, TAU);
+    g.fillStyle = tg; g.fill();
+    // 侧壁细环高光
+    g.beginPath(); g.arc(0, 0, outerR - 7, 0, TAU);
+    g.strokeStyle = 'rgba(255,255,255,.09)'; g.lineWidth = 2; g.stroke();
+    g.beginPath(); g.arc(0, 0, innerR, 0, TAU);
+    g.fillStyle = '#08090a'; g.fill();
+    g.restore();
+    return c;
+  }
+
+  V.init = function () {
+    if (this.ready) return;
+    const cache = this.cache;
+    cache.bikeTire = makeTire(100, 66, 20, false);   // 山地车胎
+    cache.motoTire = makeTire(100, 60, 18, true);    // 越野摩托宽胎
+    this.ready = true;
+  };
+
+  /* ---------------- 小工具 ---------------- */
+
+  function normPose(p) {
+    p = p || {};
+    return {
+      lean: clamp(p.lean || 0, -1, 1),
+      steer: clamp(p.steerInput != null ? p.steerInput : (p.steer || 0), -1, 1),
+      crouch: clamp(p.crouch || 0, 0, 1),
+      pedal: p.pedal || 0,
+      wheelRot: p.wheelRot || 0,
+      bounce: clamp(p.bounce || 0, 0, 1),
+      brake: p.brake || 0,
+      throttle: clamp(p.throttle || 0, 0, 1),
+      air: !!p.air,
+      idle: !!p.idle,
+      vy: p.vy || 0,
+      now: p.now || 0,
+    };
+  }
+
+  function rrPath(g, x, y, w, h, r) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+
+  /* ============================================================
+     自行车（背面）
+     局部坐标：原点 = 后轮接地点；x 向右；y 向上（画布内取 -y）
+     单位：米
+     ============================================================ */
+  function drawBike(g, p) {
+    const cache = V.cache;
+    const R = 0.31;                      // 后轮半径
+    const bounceDrop = p.bounce * 0.035;
+    const hipY = lerp(0.76, 0.64, p.crouch) - bounceDrop;
+    const shoulderY = hipY + lerp(0.48, 0.38, p.crouch);
+    const shx = p.lean * 0.07;           // 压弯肩位侧移
+    const airTuck = p.air ? 0.05 : 0;
+
+    /* ---- 后轮 ---- */
+    g.save();
+    g.drawImage(cache.bikeTire, -R, -2 * R, R * 2, R * 2);
+    // 轮圈
+    g.beginPath(); g.arc(0, -R, 0.215, 0, TAU);
+    const rimG = g.createLinearGradient(-0.2, -R - 0.2, 0.2, -R + 0.2);
+    rimG.addColorStop(0, '#565d63'); rimG.addColorStop(1, '#2c3135');
+    g.fillStyle = rimG; g.fill();
+    g.beginPath(); g.arc(0, -R, 0.158, 0, TAU); g.fillStyle = '#15181a'; g.fill();
+    // 交叉辐条（随 wheelRot 转动）
+    g.strokeStyle = '#7d858c'; g.lineWidth = 0.012;
+    for (let i = 0; i < 12; i++) {
+      const a = p.wheelRot + (i / 12) * TAU;
+      const off = (i % 2 === 0 ? 1 : -1) * 0.12;
+      const hx = Math.cos(a + off) * 0.03, hy = -R + Math.sin(a + off) * 0.03;
+      g.beginPath(); g.moveTo(hx, hy);
+      g.lineTo(Math.cos(a) * 0.215, -R + Math.sin(a) * 0.215); g.stroke();
+    }
+    // 花鼓 + 碟刹盘
+    g.beginPath(); g.arc(0, -R, 0.045, 0, TAU); g.fillStyle = '#d86420'; g.fill();
+    g.beginPath(); g.arc(0, -R, 0.03, 0, TAU); g.fillStyle = '#17191b'; g.fill();
+    g.beginPath(); g.arc(0.05, -R, 0.115, 0, TAU);
+    g.fillStyle = '#c9ced2'; g.fill();
+    g.beginPath(); g.arc(0.05, -R, 0.115, 0, TAU); g.strokeStyle = '#7c8288'; g.lineWidth = 0.008; g.stroke();
+    for (let i = 0; i < 6; i++) {
+      const a = p.wheelRot + (i / 6) * TAU;
+      g.beginPath(); g.arc(0.05 + Math.cos(a) * 0.08, -R + Math.sin(a) * 0.08, 0.011, 0, TAU);
+      g.fillStyle = '#565c61'; g.fill();
+    }
+    g.restore();
+
+    /* ---- 车架（后三角 / 避震 / 座垫） ---- */
+    const BB = { x: 0, y: 0.42 };
+    const seatCluster = { x: 0, y: 0.83 };
+    g.save();
+    g.lineCap = 'round';
+    // 座撑 / 链撑（深色细管）
+    g.strokeStyle = '#222629'; g.lineWidth = 0.026;
+    g.beginPath(); g.moveTo(0, -R); g.lineTo(seatCluster.x, -seatCluster.y); g.stroke();
+    g.beginPath(); g.moveTo(0, -R); g.lineTo(BB.x, -BB.y); g.stroke();
+    // 主车架（橙黑涂装，背面可见的上管/座管）
+    const frameG = g.createLinearGradient(-0.06, -seatCluster.y, 0.06, -BB.y);
+    frameG.addColorStop(0, '#ff8a3a'); frameG.addColorStop(0.55, '#e25d1a'); frameG.addColorStop(1, '#8f3a10');
+    g.strokeStyle = frameG; g.lineWidth = 0.038;
+    g.beginPath(); g.moveTo(seatCluster.x, -seatCluster.y); g.lineTo(BB.x, -BB.y); g.stroke();
+    // 后避震（螺旋弹簧）
+    g.strokeStyle = '#3a3f43'; g.lineWidth = 0.02;
+    const sh0 = { x: -0.03, y: 0.72 }, sh1 = { x: 0.03, y: 0.50 };
+    g.beginPath(); g.moveTo(sh0.x, -sh0.y); g.lineTo(sh1.x, -sh1.y); g.stroke();
+    g.strokeStyle = '#e86a22'; g.lineWidth = 0.014;
+    for (let i = 0; i < 4; i++) {
+      const t = (i + 0.5) / 4;
+      const sx = lerp(sh0.x, sh1.x, t), sy = lerp(sh0.y, sh1.y, t);
+      g.beginPath(); g.moveTo(sx - 0.022, -sy - 0.012); g.lineTo(sx + 0.022, -sy + 0.012); g.stroke();
+    }
+    // 座垫
+    g.fillStyle = '#17191b';
+    rrPath(g, -0.105, -(0.95), 0.21, 0.045, 0.02); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.10)';
+    rrPath(g, -0.09, -(0.95), 0.18, 0.014, 0.007); g.fill();
+    g.restore();
+
+    /* ---- 双腿（曲柄踏频） ---- */
+    const crank = 0.155;
+    const pa = { x: Math.cos(p.pedal) * crank, y: BB.y + Math.sin(p.pedal) * crank };
+    const pb = { x: -Math.cos(p.pedal) * crank, y: BB.y - Math.sin(p.pedal) * crank };
+    const hip = { x: 0, y: hipY };
+
+    function leg(side, pedal, shade) {
+      const knee = {
+        x: side * 0.105,
+        y: lerp(hip.y, pedal.y, 0.55) + 0.035 + airTuck,
+      };
+      // 大腿
+      g.strokeStyle = shade; g.lineWidth = 0.085; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(hip.x + side * 0.03, -hip.y); g.lineTo(knee.x, -knee.y); g.stroke();
+      // 小腿（骑行裤深色 + 护膝）
+      g.strokeStyle = '#24282b'; g.lineWidth = 0.068;
+      g.beginPath(); g.moveTo(knee.x, -knee.y); g.lineTo(pedal.x, -pedal.y); g.stroke();
+      // 护膝
+      g.fillStyle = '#141719';
+      g.beginPath(); g.ellipse(knee.x, -knee.y, 0.05, 0.055, 0, 0, TAU); g.fill();
+      g.fillStyle = '#e86a22';
+      g.beginPath(); g.ellipse(knee.x, -knee.y - 0.012, 0.03, 0.018, 0, 0, TAU); g.fill();
+      // 锁鞋
+      g.fillStyle = '#1a1d20';
+      rrPath(g, pedal.x - 0.055, -(pedal.y - 0.02), 0.11, 0.05, 0.018); g.fill();
+      g.fillStyle = '#e86a22';
+      rrPath(g, pedal.x - 0.055, -(pedal.y - 0.005), 0.11, 0.018, 0.008); g.fill();
+    }
+    leg(-1, pb, '#33383c');   // 远侧腿（暗）
+    leg(1, pa, '#262b2e');    // 近侧腿
+
+    /* ---- 躯干（橙黑骑行服 + 07 号码背板） ---- */
+    g.save();
+    // AO：躯干在车座/大腿上的投影
+    g.fillStyle = 'rgba(0,0,0,.28)';
+    g.beginPath(); g.ellipse(0, -hipY + 0.03, 0.15, 0.05, 0, 0, TAU); g.fill();
+
+    const torsoGrad = g.createLinearGradient(0, -shoulderY, 0, -hipY);
+    torsoGrad.addColorStop(0, '#ff9246');
+    torsoGrad.addColorStop(0.55, '#f27126');
+    torsoGrad.addColorStop(1, '#b84a14');
+    const shL = -0.205 + shx, shR = 0.205 + shx;
+    g.beginPath();
+    g.moveTo(-0.155, -hipY); g.lineTo(0.155, -hipY);
+    g.quadraticCurveTo(0.205 + shx, -hipY + 0.06, shR, -shoulderY + 0.03);
+    g.lineTo(shL, -shoulderY + 0.03);
+    g.quadraticCurveTo(-0.205 + shx, -hipY + 0.06, -0.155, -hipY);
+    g.closePath();
+    g.fillStyle = torsoGrad; g.fill();
+    // 背部脊柱暗部 + 左侧受光
+    g.fillStyle = 'rgba(0,0,0,.18)';
+    g.beginPath(); g.moveTo(shL, -shoulderY + 0.03); g.lineTo(-0.02, -hipY); g.lineTo(-0.02, -shoulderY); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.12)';
+    g.beginPath(); g.moveTo(-0.18 + shx, -shoulderY + 0.05); g.lineTo(-0.13 + shx, -hipY); g.lineTo(-0.18 + shx, -hipY); g.closePath(); g.fill();
+    // 两侧黑色袖子块
+    g.fillStyle = '#1c2023';
+    g.beginPath(); g.moveTo(shL, -shoulderY); g.lineTo(-0.155, -hipY); g.lineTo(-0.115, -hipY); g.lineTo(-0.165, -shoulderY); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(shR, -shoulderY); g.lineTo(0.155, -hipY); g.lineTo(0.115, -hipY); g.lineTo(0.165, -shoulderY); g.closePath(); g.fill();
+    // 肩部白色条纹
+    g.fillStyle = '#f2eee6';
+    rrPath(g, shL + 0.01, -(shoulderY - 0.015), 0.08, 0.022, 0.008); g.fill();
+    rrPath(g, shR - 0.09, -(shoulderY - 0.015), 0.08, 0.022, 0.008); g.fill();
+    // 黑色背板 + 号码 07
+    g.fillStyle = '#17191b';
+    rrPath(g, -0.085, -(shoulderY - 0.02), 0.17, 0.235, 0.02); g.fill();
+    g.fillStyle = 'rgba(255,122,46,.25)';
+    rrPath(g, -0.085, -(shoulderY - 0.02), 0.17, 0.03, 0.012); g.fill();
+    g.fillStyle = '#f2eee6';
+    g.font = '800 0.095px system-ui, -apple-system, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('07', 0, -(shoulderY - 0.135));
+    // 腰带
+    g.fillStyle = '#141719';
+    rrPath(g, -0.15, -(hipY - 0.015), 0.30, 0.035, 0.012); g.fill();
+    // 暖轮廓光（左上）
+    g.strokeStyle = 'rgba(255,214,148,.30)'; g.lineWidth = 0.012;
+    g.beginPath(); g.moveTo(-0.185, -shoulderY + 0.02); g.lineTo(-0.145, -hipY - 0.02); g.stroke();
+    g.restore();
+
+    /* ---- 手臂 + 车把 ---- */
+    const handY = shoulderY - 0.21;
+    g.save();
+    g.lineCap = 'round';
+    for (let s = -1; s <= 1; s += 2) {
+      g.strokeStyle = '#202427'; g.lineWidth = 0.062;
+      g.beginPath(); g.moveTo(s * 0.185 + shx, -shoulderY + 0.03); g.lineTo(s * 0.24, -handY); g.stroke();
+      // 手套
+      g.fillStyle = '#111416';
+      g.beginPath(); g.arc(s * 0.24, -handY, 0.038, 0, TAU); g.fill();
+      g.fillStyle = '#e86a22';
+      g.beginPath(); g.arc(s * 0.24, -handY + 0.012, 0.014, 0, TAU); g.fill();
+    }
+    // 车把（横把 + 把套）
+    g.strokeStyle = '#2b3034'; g.lineWidth = 0.022;
+    g.beginPath(); g.moveTo(-0.27, -handY); g.lineTo(0.27, -handY); g.stroke();
+    g.fillStyle = '#151719';
+    rrPath(g, -0.275, -(handY - 0.02), 0.055, 0.04, 0.012); g.fill();
+    rrPath(g, 0.22, -(handY - 0.02), 0.055, 0.04, 0.012); g.fill();
+    g.restore();
+
+    /* ---- 全盔 + 护目镜 ---- */
+    const helmY = shoulderY + 0.18;
+    g.save();
+    // 颈部暗部 + 头盔投影
+    g.fillStyle = '#141719';
+    rrPath(g, -0.07, -(shoulderY + 0.035), 0.14, 0.055, 0.02); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.25)';
+    g.beginPath(); g.ellipse(0 + shx, -shoulderY - 0.01, 0.12, 0.035, 0, 0, TAU); g.fill();
+    // 头盔壳渐变
+    const hg = g.createLinearGradient(-0.12, -helmY - 0.12, 0.12, -helmY + 0.12);
+    hg.addColorStop(0, '#3a4045'); hg.addColorStop(0.5, '#262b30'); hg.addColorStop(1, '#141719');
+    g.beginPath(); g.arc(0, -helmY, 0.135, 0, TAU); g.fillStyle = hg; g.fill();
+    // 白色后脑面板
+    g.fillStyle = '#eef1f2';
+    g.beginPath(); g.ellipse(0, -helmY + 0.015, 0.085, 0.095, 0, 0, TAU); g.fill();
+    // 黑色下半盔体 / 下巴
+    g.fillStyle = '#17191b';
+    g.beginPath(); g.arc(0, -helmY, 0.135, 0.15 * Math.PI, 0.85 * Math.PI); g.closePath(); g.fill();
+    // 橙色侧条
+    g.fillStyle = '#e86a22';
+    g.beginPath(); g.arc(0, -helmY, 0.135, 0.32 * Math.PI, 0.46 * Math.PI); g.closePath(); g.fill();
+    g.beginPath(); g.arc(0, -helmY, 0.135, 0.54 * Math.PI, 0.68 * Math.PI); g.closePath(); g.fill();
+    // 通风口
+    g.fillStyle = '#101315';
+    for (let i = -1; i <= 1; i++) {
+      rrPath(g, i * 0.045 - 0.012, -(helmY + 0.085), 0.024, 0.03, 0.008); g.fill();
+    }
+    // 护目镜头带（背面反光）
+    g.fillStyle = '#262a2e';
+    rrPath(g, -0.11, -(helmY - 0.02), 0.22, 0.045, 0.018); g.fill();
+    const gg = g.createLinearGradient(-0.08, 0, 0.08, 0);
+    gg.addColorStop(0, 'rgba(255,120,60,.0)'); gg.addColorStop(0.5, 'rgba(255,180,120,.7)'); gg.addColorStop(1, 'rgba(255,120,60,.0)');
+    g.fillStyle = gg;
+    rrPath(g, -0.08, -(helmY - 0.012), 0.16, 0.018, 0.008); g.fill();
+    // 高光弧
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 0.014;
+    g.beginPath(); g.arc(-0.02, -helmY - 0.01, 0.105, Math.PI * 1.05, Math.PI * 1.55); g.stroke();
+    g.restore();
+  }
+
+  /* ============================================================
+     越野摩托（背面）
+     ============================================================ */
+  function drawMoto(g, p) {
+    const cache = V.cache;
+    const R = 0.33;
+    const bounceDrop = p.bounce * 0.03 + p.throttle * 0.02; // 油门车尾下沉
+    const hipY = lerp(0.84, 0.72, p.crouch) - bounceDrop;
+    const shoulderY = hipY + lerp(0.44, 0.35, p.crouch);
+    const shx = p.lean * 0.07;
+
+    /* ---- 后轮（宽越野胎） ---- */
+    g.save();
+    g.drawImage(cache.motoTire, -R, -2 * R, R * 2, R * 2);
+    g.beginPath(); g.arc(0, -R, 0.195, 0, TAU);
+    const rimG = g.createLinearGradient(-0.18, -R - 0.18, 0.18, -R + 0.18);
+    rimG.addColorStop(0, '#5d646a'); rimG.addColorStop(1, '#2b3033');
+    g.fillStyle = rimG; g.fill();
+    g.beginPath(); g.arc(0, -R, 0.14, 0, TAU); g.fillStyle = '#141719'; g.fill();
+    g.strokeStyle = '#7d858c'; g.lineWidth = 0.013;
+    for (let i = 0; i < 10; i++) {
+      const a = p.wheelRot + (i / 10) * TAU;
+      g.beginPath(); g.moveTo(0, -R); g.lineTo(Math.cos(a) * 0.195, -R + Math.sin(a) * 0.195); g.stroke();
+    }
+    g.beginPath(); g.arc(0, -R, 0.05, 0, TAU); g.fillStyle = '#c93c2a'; g.fill();
+    g.beginPath(); g.arc(0, -R, 0.03, 0, TAU); g.fillStyle = '#17191b'; g.fill();
+    g.restore();
+
+    /* ---- 后摇臂 / 车身塑料件 / 排气 / 尾灯 ---- */
+    g.save();
+    g.lineCap = 'round';
+    // 后摇臂
+    g.strokeStyle = '#23272a'; g.lineWidth = 0.05;
+    g.beginPath(); g.moveTo(0, -R); g.lineTo(0, -0.52); g.stroke();
+    // 后避震弹簧
+    g.strokeStyle = '#3a3f43'; g.lineWidth = 0.022;
+    g.beginPath(); g.moveTo(-0.04, -0.68); g.lineTo(0.04, -0.42); g.stroke();
+    g.strokeStyle = '#e04a33'; g.lineWidth = 0.014;
+    for (let i = 0; i < 4; i++) {
+      const t = (i + 0.5) / 4;
+      g.beginPath();
+      g.moveTo(lerp(-0.04, 0.04, t) - 0.02, -lerp(0.68, 0.42, t) - 0.012);
+      g.lineTo(lerp(-0.04, 0.04, t) + 0.02, -lerp(0.68, 0.42, t) + 0.012); g.stroke();
+    }
+    // 后挡泥板（红色高挡泥板，覆盖后轮上方）
+    const fendG = g.createLinearGradient(0, -0.86, 0, -0.64);
+    fendG.addColorStop(0, '#f0563f'); fendG.addColorStop(1, '#b83222');
+    g.fillStyle = fendG;
+    g.beginPath(); g.ellipse(0, -0.74, 0.25, 0.10, 0, Math.PI, 0); g.closePath(); g.fill();
+    // 侧护板（白 / 红 / 黑）
+    g.fillStyle = '#f1ead9';
+    rrPath(g, -0.15, -0.82, 0.30, 0.18, 0.03); g.fill();
+    g.fillStyle = '#e04a33';
+    rrPath(g, -0.15, -0.68, 0.30, 0.07, 0.02); g.fill();
+    g.fillStyle = '#1b1d1f';
+    rrPath(g, -0.11, -0.58, 0.22, 0.05, 0.015); g.fill();
+    // 车座（黑色长条）
+    g.fillStyle = '#151719';
+    rrPath(g, -0.12, -0.90, 0.24, 0.055, 0.02); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.10)';
+    rrPath(g, -0.10, -0.90, 0.20, 0.016, 0.008); g.fill();
+    // 尾灯
+    g.fillStyle = '#ff3b30';
+    rrPath(g, -0.035, -0.935, 0.07, 0.03, 0.012); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.45)';
+    rrPath(g, -0.025, -0.932, 0.05, 0.01, 0.005); g.fill();
+    // 排气（右侧镀铬 + 消音器）
+    g.strokeStyle = '#8d939a'; g.lineWidth = 0.035;
+    g.beginPath(); g.moveTo(0.12, -0.40); g.lineTo(0.18, -0.66); g.stroke();
+    const exG = g.createLinearGradient(0.14, 0, 0.22, 0);
+    exG.addColorStop(0, '#6f757b'); exG.addColorStop(0.5, '#c4cad0'); exG.addColorStop(1, '#565c61');
+    g.fillStyle = exG;
+    rrPath(g, 0.145, -0.66, 0.085, 0.18, 0.03); g.fill();
+    g.fillStyle = '#2b3034';
+    rrPath(g, 0.145, -0.66, 0.085, 0.035, 0.012); g.fill();
+    g.restore();
+
+    /* ---- 骑手双腿（靴 + 脚踏） ---- */
+    const hip = { x: 0, y: hipY };
+    const pegY = 0.50;
+    g.save();
+    g.lineCap = 'round';
+    for (let s = -1; s <= 1; s += 2) {
+      const knee = { x: s * 0.09, y: lerp(hipY, pegY, 0.55) + 0.04 + (p.air ? 0.05 : 0) };
+      g.strokeStyle = s < 0 ? '#33383c' : '#262b2e'; g.lineWidth = 0.085;
+      g.beginPath(); g.moveTo(hip.x + s * 0.03, -hip.y); g.lineTo(knee.x, -knee.y); g.stroke();
+      g.strokeStyle = '#202427'; g.lineWidth = 0.07;
+      g.beginPath(); g.moveTo(knee.x, -knee.y); g.lineTo(s * 0.10, -pegY); g.stroke();
+      // 护膝
+      g.fillStyle = '#141719';
+      g.beginPath(); g.ellipse(knee.x, -knee.y, 0.05, 0.055, 0, 0, TAU); g.fill();
+      // 越野靴
+      g.fillStyle = '#17191b';
+      rrPath(g, s * 0.10 - 0.055, -(pegY - 0.025), 0.11, 0.065, 0.018); g.fill();
+      g.fillStyle = '#e04a33';
+      rrPath(g, s * 0.10 - 0.055, -(pegY - 0.005), 0.11, 0.016, 0.008); g.fill();
+    }
+    g.restore();
+
+    /* ---- 躯干（越野骑行服：深红 / 黑） ---- */
+    g.save();
+    g.fillStyle = 'rgba(0,0,0,.28)';
+    g.beginPath(); g.ellipse(0, -hipY + 0.03, 0.15, 0.05, 0, 0, TAU); g.fill();
+
+    const torsoGrad = g.createLinearGradient(0, -shoulderY, 0, -hipY);
+    torsoGrad.addColorStop(0, '#e8563f'); torsoGrad.addColorStop(0.55, '#c43a28'); torsoGrad.addColorStop(1, '#7d2418');
+    const shLm = -0.205 + shx, shRm = 0.205 + shx;
+    g.beginPath();
+    g.moveTo(-0.155, -hipY); g.lineTo(0.155, -hipY);
+    g.quadraticCurveTo(0.205 + shx, -hipY + 0.06, shRm, -shoulderY + 0.03);
+    g.lineTo(shLm, -shoulderY + 0.03);
+    g.quadraticCurveTo(-0.205 + shx, -hipY + 0.06, -0.155, -hipY);
+    g.closePath();
+    g.fillStyle = torsoGrad; g.fill();
+    g.fillStyle = 'rgba(0,0,0,.20)';
+    g.beginPath(); g.moveTo(shLm, -shoulderY + 0.03); g.lineTo(-0.02, -hipY); g.lineTo(-0.02, -shoulderY); g.closePath(); g.fill();
+    // 黑色侧片 + 白色肩条
+    g.fillStyle = '#1c2023';
+    g.beginPath(); g.moveTo(shLm, -shoulderY); g.lineTo(-0.155, -hipY); g.lineTo(-0.115, -hipY); g.lineTo(-0.165, -shoulderY); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(shRm, -shoulderY); g.lineTo(0.155, -hipY); g.lineTo(0.115, -hipY); g.lineTo(0.165, -shoulderY); g.closePath(); g.fill();
+    g.fillStyle = '#f1ead9';
+    rrPath(g, shLm + 0.01, -(shoulderY - 0.015), 0.08, 0.022, 0.008); g.fill();
+    rrPath(g, shRm - 0.09, -(shoulderY - 0.015), 0.08, 0.022, 0.008); g.fill();
+    // 背板深色 + 号码
+    g.fillStyle = '#17191b';
+    rrPath(g, -0.085, -(shoulderY - 0.02), 0.17, 0.20, 0.02); g.fill();
+    g.fillStyle = '#f1ead9';
+    g.font = '800 0.085px system-ui, -apple-system, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('07', 0, -(shoulderY - 0.12));
+    g.fillStyle = '#141719';
+    rrPath(g, -0.15, -(hipY - 0.015), 0.30, 0.035, 0.012); g.fill();
+    g.strokeStyle = 'rgba(255,214,148,.28)'; g.lineWidth = 0.012;
+    g.beginPath(); g.moveTo(-0.185, -shoulderY + 0.02); g.lineTo(-0.145, -hipY - 0.02); g.stroke();
+    g.restore();
+
+    /* ---- 手臂 + 宽车把 ---- */
+    const handY = shoulderY - 0.22;
+    g.save();
+    g.lineCap = 'round';
+    for (let s = -1; s <= 1; s += 2) {
+      g.strokeStyle = '#202427'; g.lineWidth = 0.062;
+      g.beginPath(); g.moveTo(s * 0.185 + shx, -shoulderY + 0.03); g.lineTo(s * 0.245, -handY); g.stroke();
+      g.fillStyle = '#111416';
+      g.beginPath(); g.arc(s * 0.245, -handY, 0.038, 0, TAU); g.fill();
+    }
+    g.strokeStyle = '#2b3034'; g.lineWidth = 0.024;
+    g.beginPath(); g.moveTo(-0.29, -handY); g.lineTo(0.29, -handY); g.stroke();
+    g.fillStyle = '#151719';
+    rrPath(g, -0.295, -(handY - 0.02), 0.06, 0.04, 0.012); g.fill();
+    rrPath(g, 0.235, -(handY - 0.02), 0.06, 0.04, 0.012); g.fill();
+    g.restore();
+
+    /* ---- 越野盔（带后帽檐 / 尾翼） ---- */
+    const helmY = shoulderY + 0.17;
+    g.save();
+    g.fillStyle = '#141719';
+    rrPath(g, -0.07, -(shoulderY + 0.035), 0.14, 0.055, 0.02); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.25)';
+    g.beginPath(); g.ellipse(0 + shx, -shoulderY - 0.01, 0.12, 0.035, 0, 0, TAU); g.fill();
+    const hg = g.createLinearGradient(-0.12, -helmY - 0.12, 0.12, -helmY + 0.12);
+    hg.addColorStop(0, '#3a4045'); hg.addColorStop(0.5, '#262b30'); hg.addColorStop(1, '#141719');
+    g.beginPath(); g.arc(0, -helmY, 0.13, 0, TAU); g.fillStyle = hg; g.fill();
+    g.fillStyle = '#eef1f2';
+    g.beginPath(); g.ellipse(0, -helmY + 0.015, 0.08, 0.09, 0, 0, TAU); g.fill();
+    g.fillStyle = '#17191b';
+    g.beginPath(); g.arc(0, -helmY, 0.13, 0.15 * Math.PI, 0.85 * Math.PI); g.closePath(); g.fill();
+    g.fillStyle = '#c93c2a';
+    g.beginPath(); g.arc(0, -helmY, 0.13, 0.32 * Math.PI, 0.46 * Math.PI); g.closePath(); g.fill();
+    g.beginPath(); g.arc(0, -helmY, 0.13, 0.54 * Math.PI, 0.68 * Math.PI); g.closePath(); g.fill();
+    // 后部帽檐 / 尾翼
+    g.fillStyle = '#17191b';
+    rrPath(g, -0.07, -(helmY + 0.115), 0.14, 0.035, 0.012); g.fill();
+    g.fillStyle = '#222629';
+    for (let i = -1; i <= 1; i++) {
+      rrPath(g, i * 0.045 - 0.012, -(helmY + 0.075), 0.024, 0.026, 0.008); g.fill();
+    }
+    g.fillStyle = '#262a2e';
+    rrPath(g, -0.105, -(helmY - 0.02), 0.21, 0.045, 0.018); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 0.014;
+    g.beginPath(); g.arc(-0.02, -helmY - 0.01, 0.10, Math.PI * 1.05, Math.PI * 1.55); g.stroke();
+    g.restore();
+  }
+
+  /* ============================================================
+     对外接口
+     ============================================================ */
+
+  V.drawRider = function (ctx, sx, sy, scale, veh, pose) {
+    if (!ctx || !(scale > 0)) return;
+    if (!this.ready) this.init();
+    const p = normPose(pose);
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.scale(scale, scale);
+    // 压弯整体侧倾（绕纵向轴，背面投影为轻微旋转 + 肩位偏移）
+    if (Math.abs(p.lean) > 0.01) ctx.rotate(p.lean * 0.15);
+    if (veh === 'moto') drawMoto(ctx, p); else drawBike(ctx, p);
+    ctx.restore();
+  };
+
+  function drawShadow(g, sx, sy, sc, airH, maxA) {
+    if (!isFinite(sx) || !isFinite(sy) || !isFinite(sc) || sc <= 0) return;
+    const a = clamp(maxA - airH * 0.10, 0.08, maxA);
+    const rx = 0.52 * sc, ry = 0.15 * sc;
+    const gr = g.createRadialGradient(sx, sy, 0, sx, sy, rx);
+    gr.addColorStop(0, 'rgba(0,0,0,' + a.toFixed(3) + ')');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.ellipse(sx, sy, rx, ry, 0, 0, TAU); g.fill();
+  }
+
+  function drawLabel(g, x, y, name, color) {
+    g.save();
+    g.font = '600 12px system-ui, -apple-system, sans-serif';
+    const w = g.measureText(name).width + 18;
+    g.fillStyle = 'rgba(8,13,12,.74)';
+    rrPath(g, x - w / 2, y - 13, w, 20, 10); g.fill();
+    if (color) { g.fillStyle = color; g.fillRect(x - w / 2 + 5, y - 10, 3, 14); }
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(name, x, -3 + y);
+    g.restore();
+  }
+
+  V.drawRiders = function (ctx, now) {
+    const S = DH.state, T = DH.Track;
+    if (!ctx || !DH.active || !S || !T) return;
+    if (!this.ready) this.init();
+    const dim = DH.dim();
+    const wp = {}, gp = {}, mp = {};
+
+    /* ---- 对手 / 幽灵：远 → 近 ---- */
+    const rows = [];
+    const rivals = S.rivals || [];
+    for (let i = 0; i < rivals.length; i++) {
+      const r = rivals[i];
+      const lat = r.x || 0;
+      T.worldPoint(r.s, lat, 0, wp);
+      const pr = DH.project(wp.x, T.groundAt(r.s, lat), wp.z, undefined, gp);
+      if (pr) rows.push({ r, pr });
+    }
+    rows.sort((a, b) => b.pr.z - a.pr.z);
+
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i].r, pr = rows[i].pr;
+      const alpha = r.isGhost ? (r.alpha != null ? r.alpha : 0.35) : (r.alpha != null ? r.alpha : 1);
+      const pose = {
+        lean: r.lean || 0, steerInput: r.steer || 0, crouch: r.crouch || 0,
+        pedal: now / 300 + r.s, wheelRot: now / 120, air: !!r.air,
+        throttle: r.throttle || 0, brake: r.brake || 0,
+      };
+      drawShadow(ctx, pr.sx, pr.sy, pr.sc, 0, 0.26);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      V.drawRider(ctx, pr.sx, pr.sy, pr.sc, r.veh || 'bike', pose);
+      ctx.restore();
+      if (!r.isGhost && r.name && pr.sc > 18) {
+        drawLabel(ctx, pr.sx, pr.sy - 1.72 * pr.sc, r.name, r.color);
+      }
+    }
+
+    /* ---- 玩家本体 ---- */
+    const lat = S.x || 0;
+    T.worldPoint(S.s, lat, 0, wp);
+    const gy = T.groundAt(S.s, lat);
+    const g0 = DH.project(wp.x, gy, wp.z, undefined, gp);
+    const m0 = DH.project(wp.x, gy + (S.y || 0), wp.z, undefined, mp);
+    if (g0) drawShadow(ctx, g0.sx, g0.sy, g0.sc, S.y || 0, 0.40);
+    if (m0) {
+      let scale = m0.sc;
+      scale = Math.max(scale, dim.H * 0.20);   // 保证玩家主体占比
+      scale = Math.min(scale, dim.H * 0.25);
+      const idle = (DH.mode === 'lobby' || DH.mode === 'finish');
+      const pose = {
+        lean: S.lean, steerInput: S.steerInput, crouch: S.crouch, pedal: S.pedal,
+        wheelRot: S.wheelRot, bounce: S.bounce, brake: S.brake, throttle: S.throttle,
+        air: S.air, vy: S.vy, idle, now: now || 0,
+      };
+      V.drawRider(ctx, m0.sx, m0.sy, scale, S.veh || 'bike', pose);
+    }
+  };
+
+})();
+
+
+/* ---- dh_ui.js ---- */
+/* ============================================================
+   极限下山 · 界面模块 DH.UI（大厅 / HUD / 暂停 / 结算 / 触摸钮 / 画布 HUD）
+   依赖：DH.core 状态与生命周期；DH.Game（最佳 / 幽灵）缺失时降级显示。
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH = GH.DH || {};
+  if (!DH) return;
+
+  const T = DH.Track;
+  const $id = (id) => (typeof document !== 'undefined' ? document.getElementById(id) : null);
+  const LOCK_VEH = 'ih_dh_veh';
+
+  const S = () => DH.state;
+
+  function fmtTime(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    const m = Math.floor(t / 60);
+    const sec = t - m * 60;
+    return String(m).padStart(2, '0') + ':' + sec.toFixed(2).padStart(5, '0');
+  }
+  function bestRecord(veh) {
+    try {
+      if (DH.Game && typeof DH.Game.getBest === 'function') return DH.Game.getBest(veh) || null;
+    } catch (e) { }
+    return null;
+  }
+  function ghostRecord(veh) {
+    try {
+      if (DH.Game && typeof DH.Game.getGhost === 'function') return DH.Game.getGhost(veh) || null;
+    } catch (e) { }
+    return null;
+  }
+
+  const UI = {
+    _els: {},
+    _throttle: 0,
+    _useGhost: false,
+    _needle: 0,
+
+    init() {
+      const q = (id) => { this._els[id] = $id(id); return this._els[id]; };
+      ['dhLobby','dhHud','dhFinish','dhPause','dhCountdown','dhTimer','dhDistNow','dhDistTotal',
+       'dhSectName','dhSectDist','dhAir','dhAirPeak','dhToast','dhBestRow','dhBestTime','dhVehRow',
+       'dhStartBtn','dhGhostBtn','dhMpOpenBtn','dhBackHwBtn','dhResumeBtn','dhRestartBtn',
+       'dhBackLobbyBtn','dhAgainBtn','dhFinishLobbyBtn','dhFinishRoomBtn','dhFinishRanks',
+       'dhFinishTime','dhNewBest','dhBestLine','dhStatTop','dhStatAir','dhStatJumps','dhStatPerfect',
+       'dhStatScore','dhThrottleLabel','dhJumpLabel','dhJumpRing','dhPauseBtn'].forEach(q);
+
+      const e = this._els;
+      // 载具选择
+      if (e.dhVehRow) {
+        e.dhVehRow.addEventListener('click', (ev) => {
+          const card = ev.target.closest('[data-dh-veh]');
+          if (!card) return;
+          const veh = card.getAttribute('data-dh-veh');
+          this.selectVeh(veh);
+        });
+      }
+      if (e.dhStartBtn) e.dhStartBtn.addEventListener('click', () => this.startPressed());
+      if (e.dhGhostBtn) e.dhGhostBtn.addEventListener('click', () => {
+        const g = ghostRecord(S().veh);
+        if (!g) return;
+        this._useGhost = !this._useGhost;
+        e.dhGhostBtn.classList.toggle('on', this._useGhost);
+      });
+      if (e.dhMpOpenBtn) e.dhMpOpenBtn.addEventListener('click', () => {
+        if (DH.MP && DH.MP.openPanel) DH.MP.openPanel();
+      });
+      if (e.dhBackHwBtn) e.dhBackHwBtn.addEventListener('click', () => DH.backToHighway());
+      if (e.dhPauseBtn) e.dhPauseBtn.addEventListener('click', () => DH.pause());
+      if (e.dhResumeBtn) e.dhResumeBtn.addEventListener('click', () => DH.resume());
+      if (e.dhRestartBtn) e.dhRestartBtn.addEventListener('click', () => DH.restart());
+      if (e.dhBackLobbyBtn) e.dhBackLobbyBtn.addEventListener('click', () => DH.backToLobby());
+      if (e.dhAgainBtn) e.dhAgainBtn.addEventListener('click', () => DH.restart());
+      if (e.dhFinishLobbyBtn) e.dhFinishLobbyBtn.addEventListener('click', () => DH.backToLobby());
+      if (e.dhFinishRoomBtn) e.dhFinishRoomBtn.addEventListener('click', () => {
+        if (DH.MP && DH.MP.returnToRoom) DH.MP.returnToRoom();
+      });
+      if (DH.MP && DH.MP.bindPanel) DH.MP.bindPanel();
+
+      // 恢复载具选择
+      let saved = 'bike';
+      try { saved = localStorage.getItem(LOCK_VEH) || 'bike'; } catch (err) { }
+      if (saved !== 'bike' && saved !== 'moto') saved = 'bike';
+      this.selectVeh(saved, true);
+      this.refreshBest();
+    },
+
+    selectVeh(veh, silent) {
+      const st = S();
+      st.veh = veh;
+      const row = this._els.dhVehRow;
+      if (row) row.querySelectorAll('[data-dh-veh]').forEach((c) => {
+        const on = c.getAttribute('data-dh-veh') === veh;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      try { localStorage.setItem(LOCK_VEH, veh); } catch (e) { }
+      const tl = this._els.dhThrottleLabel;
+      if (tl) tl.textContent = veh === 'moto' ? '油门' : '蹬车';
+      if (!silent) this.refreshBest();
+    },
+
+    refreshBest() {
+      const e = this._els, st = S();
+      const b = bestRecord(st.veh);
+      if (e.dhBestTime) e.dhBestTime.textContent = b && b.time != null ? fmtTime(b.time) : '暂无纪录';
+      const g = ghostRecord(st.veh);
+      if (e.dhGhostBtn) {
+        e.dhGhostBtn.disabled = !(b && g);
+        e.dhGhostBtn.classList.toggle('on', this._useGhost && !e.dhGhostBtn.disabled);
+      }
+    },
+
+    startPressed() {
+      const st = S();
+      let ghost = null;
+      if (this._useGhost) ghost = ghostRecord(st.veh);
+      if (DH.MP && DH.MP.closePanel) DH.MP.closePanel();
+      DH.startRun({ veh: st.veh, mp: false, ghost: ghost || null });
+    },
+
+    // ---------- 显隐 ----------
+    showLobby() { this._show('dhLobby'); this.refreshBest(); this._hideHudOverlays(); },
+    hideLobby() { this._hide('dhLobby'); },
+    showHud() { this._show('dhHud'); },
+    hideHud() { this._hide('dhHud'); },
+    showPause() { this._show('dhPause'); },
+    hidePause() { this._hide('dhPause'); },
+    showFinish() {
+      this.fillFinish();
+      this._show('dhFinish');
+    },
+    hideFinish() { this._hide('dhFinish'); },
+
+    _show(id) { const el = this._els[id] || $id(id); if (el) el.classList.add('show'); },
+    _hide(id) { const el = this._els[id] || $id(id); if (el) el.classList.remove('show'); },
+    _hideHudOverlays() { ['dhPause', 'dhFinish'].forEach((id) => this._hide(id)); },
+
+    fillFinish() {
+      const e = this._els, st = S();
+      if (e.dhFinishTime) e.dhFinishTime.textContent = fmtTime(st.finishTime || st.time);
+      if (e.dhNewBest) e.dhNewBest.hidden = !st.newBest;
+      if (e.dhBestLine) {
+        e.dhBestLine.textContent = (st.bestBefore && st.bestBefore > 0) ? ('个人最佳 ' + fmtTime(st.bestBefore)) : '个人最佳 —';
+      }
+      if (e.dhStatTop) e.dhStatTop.textContent = Math.round(st.topSpeed) + ' km/h';
+      if (e.dhStatAir) e.dhStatAir.textContent = st.maxAir.toFixed(1) + ' m';
+      if (e.dhStatJumps) e.dhStatJumps.textContent = String(st.jumps);
+      if (e.dhStatPerfect) e.dhStatPerfect.textContent = String(st.perfects);
+      if (e.dhStatScore) e.dhStatScore.textContent = String(Math.round(st.score || 0));
+      if (e.dhFinishRoomBtn) e.dhFinishRoomBtn.hidden = !st.mp;
+      if (e.dhAgainBtn) e.dhAgainBtn.hidden = !!st.mp; // 联机结算不能再点“再来一局”单飞，只能回房间等房主再开
+      if (e.dhFinishRanks) e.dhFinishRanks.hidden = !st.mp;
+      if (st.mp && DH.MP && DH.MP.refreshRanks) DH.MP.refreshRanks();
+    },
+
+    // ---------- 每帧 DOM 刷新（节流 ~12Hz） ----------
+    update(dt, now) {
+      const st = S(), e = this._els;
+      this._throttle -= dt;
+      const fast = this._throttle <= 0;
+      if (fast) this._throttle = 0.08;
+
+      // 计时 / 距离 / 路段
+      if (DH.mode === 'run' || DH.mode === 'paused') {
+        if (fast) {
+          if (e.dhTimer) e.dhTimer.textContent = fmtTime(st.time);
+          const remain = Math.max(0, Math.round(T.L - st.s));
+          if (e.dhDistNow) e.dhDistNow.textContent = String(Math.max(0, Math.round(st.s)));
+          if (e.dhDistTotal) e.dhDistTotal.textContent = String(T.L);
+          const sec = T.sectionAt(st.s);
+          if (e.dhSectName) e.dhSectName.textContent = sec.name;
+          if (e.dhSectDist) e.dhSectDist.textContent = String(remain);
+        }
+        // 腾空提示（倒计时期间隐藏，避免与倒计时数字重叠）
+        if (e.dhAir) {
+          const showAir = !st.countdown && st.air && st.airPeak >= 0.3;
+          e.dhAir.hidden = !showAir;
+          if (showAir && e.dhAirPeak) e.dhAirPeak.textContent = st.airPeak.toFixed(1);
+        }
+        // 跳跃蓄力环
+        if (e.dhJumpRing) {
+          const c = Math.max(0, Math.min(1, st.crouch || 0));
+          e.dhJumpRing.style.opacity = c > 0.04 ? '1' : '0';
+          e.dhJumpRing.style.background = 'conic-gradient(var(--dh-lime) ' + (c * 360) + 'deg, rgba(255,255,255,.14) 0deg)';
+        }
+      }
+
+      // 倒计时
+      const cd = e.dhCountdown;
+      if (cd) {
+        const on = DH.mode === 'run' && st.countdown > 0;
+        cd.hidden = !on;
+        if (on) {
+          const num = e.dhCdNum || $id('dhCdNum');
+          if (num) num.textContent = String(Math.max(1, Math.ceil(st.countdown)));
+        }
+      }
+
+      // Toast
+      const t = st.toast;
+      if (e.dhToast) {
+        const age = t.dur > 0 ? ((DH._now || now) - t.t0) / 1000 : 1;
+        const show = t.text && t.dur > 0 && age < t.dur;
+        e.dhToast.hidden = !show;
+        if (show) {
+          e.dhToast.className = 'dh-toast' + (t.kind ? ' ' + t.kind : '');
+          e.dhToast.textContent = t.sub ? (t.text + ' ' + t.sub) : t.text;
+        }
+      }
+    },
+
+    // ---------- 画布 HUD：速度表 + 小地图 + 联机名次 ----------
+    drawHud(ctx, now) {
+      if (DH.mode !== 'run' && DH.mode !== 'paused') return;
+      const st = S();
+      const d = DH.dim(), W = d.W, H = d.H;
+      ctx.save();
+      ctx.textBaseline = 'middle';
+
+      // 速度表（右上）
+      const r = Math.max(46, Math.min(76, Math.min(W, H) * 0.095));
+      const cx = W - r - 22, cy = Math.max(86, H * 0.13);
+      const v = Math.max(0, Math.min(120, st.v));
+      this._needle += (v - this._needle) * 0.18;
+      const a0 = Math.PI * (150 / 180), a1 = Math.PI * (30 / 180); // 150° → 30°
+      const span = Math.PI - a0 + a1;
+      // 底弧
+      ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(255,255,255,.14)';
+      ctx.beginPath(); ctx.arc(cx, cy, r, a0, Math.PI - a1); ctx.stroke();
+      // 刻度
+      ctx.font = '10px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.6)';
+      for (let km = 0; km <= 120; km += 10) {
+        const a = a0 + span * (km / 120);
+        const red = km > 90;
+        ctx.strokeStyle = red ? 'rgba(255,122,46,.85)' : 'rgba(214,255,63,.55)';
+        ctx.lineWidth = km % 30 === 0 ? 3 : 1.5;
+        const r1 = r - 8, r2 = r - (km % 30 === 0 ? 18 : 13);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+        ctx.stroke();
+      }
+      // 指针
+      const na = a0 + span * (this._needle / 120);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(na) * (r - 22), cy + Math.sin(na) * (r - 22)); ctx.stroke();
+      ctx.fillStyle = '#d6ff3f';
+      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+      // 数字
+      ctx.fillStyle = '#fff'; ctx.font = '900 18px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(String(Math.round(this._needle)), cx, cy + r * 0.34);
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = '9px system-ui, sans-serif';
+      ctx.fillText('km/h', cx, cy + r * 0.34 + 13);
+
+      // 小地图（顶部居中；竖屏下移避开路段胶囊）
+      const narrow = W < 560;
+      const mw = Math.min(230, W * 0.3), mh = narrow ? 44 : 52;
+      const mx = W / 2 - mw / 2, my = narrow ? 60 : 14;
+      ctx.fillStyle = 'rgba(8,13,12,.55)';
+      this._rr(ctx, mx, my, mw, mh, 12); ctx.fill();
+      ctx.strokeStyle = 'rgba(214,255,63,.25)'; ctx.lineWidth = 1; ctx.stroke();
+      const pts = T.mapPts;
+      if (pts && pts.length) {
+        const uCur = Math.max(0, Math.min(1, st.s / T.L));
+        const idxOn = Math.floor(uCur * (pts.length - 1));
+        ctx.lineWidth = 3; ctx.lineJoin = 'round';
+        const xy = (p) => [mx + 10 + p.u * (mw - 20), my + mh - 10 - p.v * (mh - 20)];
+        // 已走过部分（黄绿）
+        ctx.strokeStyle = 'rgba(214,255,63,.9)';
+        ctx.beginPath();
+        pts.forEach((p, i) => { if (i > idxOn) return; const [x, y] = xy(p); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+        // 未走部分（暗）
+        ctx.strokeStyle = 'rgba(255,255,255,.22)';
+        ctx.beginPath();
+        pts.forEach((p, i) => { if (i <= idxOn) return; const [x, y] = xy(p); if (i === idxOn + 1) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+        // 当前点
+        const dotX = mx + 10 + uCur * (mw - 20);
+        const cur = pts[Math.min(pts.length - 1, Math.floor(uCur * (pts.length - 1)))];
+        const dotY = my + mh - 10 - (cur ? cur.v : 0) * (mh - 20);
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(dotX, dotY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d6ff3f';
+        ctx.beginPath(); ctx.arc(dotX, dotY, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 联机名次条（局内）
+      if (st.mp && DH.MP && DH.MP.rankRows) {
+        const rows = DH.MP.rankRows();
+        if (rows && rows.length > 1) {
+          ctx.textAlign = 'left'; ctx.font = '11px system-ui, sans-serif';
+          const ry = cy + r + 22;
+          rows.forEach((row, i) => {
+            const yy = ry + i * 17;
+            if (yy > H - 120) return;
+            ctx.fillStyle = row.self ? '#d6ff3f' : 'rgba(255,255,255,.75)';
+            ctx.fillText((i + 1) + '. ' + row.name, cx - r + 4, yy);
+          });
+        }
+      }
+      ctx.restore();
+    },
+
+    _rr(ctx, x, y, w, h, r) {
+      r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    },
+  };
+
+  DH.UI = UI;
+})();
+
+
+/* ---- dh_mp.js ---- */
+/* ============================================================
+   极限下山 · 联机模块 DH.MP（复用主游戏现有好友房 WebSocket，包裹 mp* 函数）
+   下山房间约定：settings.nm 以 '⛰' 开头；dist=0；progress d=里程(m)；
+   载具由速度推断（v/tp > 72 → moto，否则 bike）。
+   调试页无 mp* 全局函数时 install() 容错跳过，仅面板 UI 可显示。
+   ============================================================ */
+(function () {
+  const GH = (typeof window !== 'undefined' ? window : globalThis);
+  const DH = GH.DH = GH.DH || {};
+  if (!DH) return;
+  const T = DH.Track;
+
+  const $id = (id) => (typeof document !== 'undefined' ? document.getElementById(id) : null);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const COLORS = ['#ff6b5e', '#ffb03a', '#3ecf8e', '#58b6ff', '#c08bff', '#ff83c6', '#ffd84d', '#7ee3d6'];
+
+  const MP = {
+    _orig: {},
+    _rstate: {},           // 对手平滑状态 {pid: {d, x, veh, color}}
+    _panelOpen: false,
+    _lastRankSig: '',
+
+    // ---------- 判定 ----------
+    isDhRoom(msg) {
+      return !!(msg && msg.t === 'room' && msg.set && String(msg.set.nm || '').charAt(0) === '⛰');
+    },
+    mpObj() {
+      if (typeof mp !== 'undefined' && mp) return mp;
+      return this._stub || (this._stub = {
+        ws: null, inRoom: false, room: null, raceId: null, raceSeed: null, raceActive: false,
+        finishedLocal: false, cdRid: null, countdownTarget: 0, selfResult: null, rstate: {},
+      });
+    },
+    inDhRoom() {
+      const m = this.mpObj();
+      return DH.active && m && m.room && this.isDhRoom(m.room);
+    },
+    isDh() { return this.inDhRoom(); },
+
+    myPid() {
+      try { if (typeof mpPid === 'function') return mpPid(); } catch (e) { }
+      try {
+        let p = localStorage.getItem('ih_pid_v1');
+        if (!p) { p = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9); localStorage.setItem('ih_pid_v1', p); }
+        return p;
+      } catch (e) { return 'local'; }
+    },
+    myName() {
+      try { if (typeof playerName === 'string' && playerName) return playerName; } catch (e) { }
+      const inp = $id('dhMpName');
+      if (inp && inp.value.trim()) return inp.value.trim().slice(0, 12);
+      try { return localStorage.getItem('ih_name_v1') || '小言'; } catch (e) { return '小言'; }
+    },
+
+    // ---------- 安装包裹 ----------
+    install() {
+      const o = this._orig;
+      // 仅当主游戏函数存在时包裹；调试页全部跳过
+      o.onMessage = typeof mpOnMessage === 'function' ? mpOnMessage : null;
+      o.startLocalRace = typeof mpStartLocalRace === 'function' ? mpStartLocalRace : null;
+      o.progressTick = typeof mpProgressTick === 'function' ? mpProgressTick : null;
+      o.finishLocal = typeof mpFinishLocal === 'function' ? mpFinishLocal : null;
+      o.renderRoom = typeof mpRenderRoom === 'function' ? mpRenderRoom : null;
+      o.updateHud = typeof mpUpdateHud === 'function' ? mpUpdateHud : null;
+      o.tick = typeof mpTick === 'function' ? mpTick : null;
+      o.leaveRoom = typeof mpLeaveRoom === 'function' ? mpLeaveRoom : null;
+      o.returnToRoom = typeof mpReturnToRoom === 'function' ? mpReturnToRoom : null;
+      o.onSocketLost = typeof mpOnSocketLost === 'function' ? mpOnSocketLost : null;
+      o.prepareCountdownUI = typeof mpPrepareCountdownUI === 'function' ? mpPrepareCountdownUI : null;
+      o.resetRoomState = typeof mpResetRoomState === 'function' ? mpResetRoomState : null;
+
+      if (o.onMessage) mpOnMessage = (msg) => {
+        if (this.isDhRoom(msg)) { this.onRoom(msg); return; }
+        return o.onMessage.apply(null, arguments);
+      };
+      if (o.startLocalRace) mpStartLocalRace = () => {
+        if (this.inDhRoom()) { this.startRaceFromRoom(); return; }
+        return o.startLocalRace.apply(null, arguments);
+      };
+      if (o.progressTick) mpProgressTick = () => {
+        const m = this.mpObj(), st = DH.state;
+        if (DH.active && st.mp && m && m.room && m.room.st === 'racing' && !st.finished && m.raceActive && m.ws && m.ws.readyState === 1) {
+          mpSend({
+            t: 'progress', rid: m.raceId, d: +st.s.toFixed(1), v: Math.round(st.v),
+            sc: Math.round(st.score || 0), tp: Math.round(st.topSpeed), x: +clamp(st.x, -8, 8).toFixed(2),
+          });
+          return;
+        }
+        return o.progressTick.apply(null, arguments);
+      };
+      if (o.finishLocal) mpFinishLocal = () => {
+        if (this.inDhRoom()) return; // DH 冲线走 onLocalFinish
+        return o.finishLocal.apply(null, arguments);
+      };
+      if (o.renderRoom) mpRenderRoom = () => {
+        if (this.inDhRoom()) { this.refreshPanel(); return; }
+        return o.renderRoom.apply(null, arguments);
+      };
+      if (o.updateHud) mpUpdateHud = () => {
+        if (this.inDhRoom()) return; // DH HUD 由 DH.UI 绘制
+        return o.updateHud.apply(null, arguments);
+      };
+      if (o.tick) mpTick = () => {
+        if (this.inDhRoom()) { this.syncCountdown(); return; }
+        return o.tick.apply(null, arguments);
+      };
+      if (o.leaveRoom) mpLeaveRoom = () => {
+        if (this.inDhRoom()) { this.cleanupLocal(true); return; }
+        return o.leaveRoom.apply(null, arguments);
+      };
+      if (o.returnToRoom) mpReturnToRoom = () => {
+        if (this.inDhRoom()) { this.refreshPanel(); return; }
+        return o.returnToRoom.apply(null, arguments);
+      };
+      if (o.onSocketLost) mpOnSocketLost = () => {
+        if (this.inDhRoom()) { this.degradeOffline(); return; }
+        return o.onSocketLost.apply(null, arguments);
+      };
+      if (o.prepareCountdownUI) mpPrepareCountdownUI = () => {
+        if (this.inDhRoom()) return; // 倒计时由 DH 状态驱动
+        return o.prepareCountdownUI.apply(null, arguments);
+      };
+      if (o.resetRoomState) mpResetRoomState = () => {
+        if (this.inDhRoom()) { this.cleanupLocal(false); return; }
+        return o.resetRoomState.apply(null, arguments);
+      };
+      this.installTimer();
+    },
+
+    // ---------- 房间快照处理 ----------
+    onRoom(msg) {
+      const m = this.mpObj();
+      if (!m) return;
+      m.inRoom = true; m.room = msg; m.lastRoomAt = Date.now();
+      const rxAt = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      if (Array.isArray(msg.ps)) msg.ps.forEach((p) => { try { p._rx = rxAt; } catch (e) { } });
+
+      const st = msg.st;
+      if (st === 'countdown') {
+        if (m.raceId !== msg.rid && m.cdRid !== msg.rid) {
+          m.cdRid = msg.rid; m.raceSeed = msg.seed; m.raceActive = false; m.finishedLocal = false; m.selfResult = null;
+          m.countdownTarget = Number(msg.sa || 0);
+          const remain = Math.max(0, (Number(msg.sa || 0) - Number(msg.now || Date.now())) / 1000);
+          DH.state.countdown = remain;
+        }
+      } else if (st === 'racing') {
+        if (m.raceId !== msg.rid && !m.finishedLocal && m.cdRid === msg.rid) this.startRaceFromRoom(msg);
+      } else if (st === 'finished') {
+        this.refreshRanks();
+      }
+      this.refreshPanel();
+    },
+
+    startRaceFromRoom(msg) {
+      const m = this.mpObj();
+      if (!m || !m.room) return;
+      const rid = (msg && msg.rid) || m.room.rid;
+      if (m.raceId === rid) return;
+      m.raceId = rid; m.raceActive = true; m.finishedLocal = false; m.selfResult = null;
+      DH.state.mp = true;
+      this.closePanel(); // 发车了，联机面板不能继续盖在赛道上
+      DH.startRun({ veh: DH.state.veh, mp: true, name: this.myName() });
+    },
+
+    // ---------- 下山房自己的 80ms 定时器 ----------
+    // 原游戏的 setInterval(mpTick,100) / setInterval(mpProgressTick,80) 注册的是"原函数引用"，
+    // 事后给同名变量重新赋值不会替换已注册的回调，所以下山房必须在 install() 里挂自己的定时器。
+    dhTimerTick() {
+      if (!this.inDhRoom()) return;
+      const m = this.mpObj(), st = DH.state;
+      this.syncCountdown();
+      if (DH.mode === 'run' && st.mp && st.countdown <= 0 && !st.finished && m.raceActive &&
+        m.room.st === 'racing' && m.ws && m.ws.readyState === 1 && typeof mpSend === 'function') {
+        mpSend({
+          t: 'progress', rid: m.raceId, d: +st.s.toFixed(1), v: Math.round(st.v),
+          sc: Math.round(st.score || 0), tp: Math.round(st.topSpeed), x: +clamp(st.x, -8, 8).toFixed(2),
+        });
+      }
+    },
+    installTimer() {
+      if (this._dhTimer) return;
+      this._dhTimer = setInterval(() => { try { this.dhTimerTick(); } catch (e) { } }, 80);
+    },
+
+    // ---------- 本地冲线上报 ----------
+    onLocalFinish(st) {
+      const m = this.mpObj();
+      if (!m || !m.inRoom || !m.room) return;
+      m.finishedLocal = true;
+      m.selfResult = { d: T.L, sc: Math.round(st.score || 0), tp: Math.round(st.topSpeed), clean: true, at: Date.now() };
+      mpSend({
+        t: 'finish', rid: m.raceId, d: T.L, sc: Math.round(st.score || 0), tp: Math.round(st.topSpeed),
+        v: 0, x: +clamp(st.x, -8, 8).toFixed(2), crashed: false, clean: true,
+      });
+      this.refreshRanks();
+    },
+
+    // ---------- 每帧：对手平滑 + 名次 ----------
+    onUpdate(dt) {
+      const m = this.mpObj(), st = DH.state;
+      // 结算页也继续同步对手（别人的最终里程/是否冲线要反映到名次里）
+      if (!m || !m.inRoom || !m.room || !st.mp) { this._rstate = {}; return; }
+      if (st.finished && !m.finishedLocal && m.raceActive && DH.mode === 'run') this.onLocalFinish(st);
+      const ps = m.room.ps || [];
+      const pid = this.myPid();
+      const rows = [];
+      ps.forEach((p) => {
+        if (p.i === pid || !p.on) return;
+        let rs = this._rstate[p.i];
+        const targetD = p.f ? T.L : (+p.d || 0);
+        const targetX = clamp(+p.x || 0, -8, 8);
+        if (!rs) {
+          rs = this._rstate[p.i] = { d: targetD, x: targetX, veh: 'bike', color: COLORS[0] };
+        }
+        const gap = targetD - rs.d;
+        if (Math.abs(gap) > 20) rs.d = targetD;
+        else rs.d += clamp(gap, -30 * dt, 30 * dt);
+        rs.x += (targetX - rs.x) * (1 - Math.exp(-dt * 14));
+        rs.veh = (+p.v > 72 || +p.tp > 72) ? 'moto' : 'bike';
+        let h = 0; const s = String(p.i || '');
+        for (let k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) >>> 0;
+        rs.color = COLORS[h % COLORS.length];
+        rows.push({ name: p.n || '车手', s: rs.d, x: rs.x, veh: rs.veh, color: rs.color, alpha: p.f ? 0.55 : 1, isGhost: false, finished: !!p.f });
+      });
+      rows.sort((a, b) => b.s - a.s);
+      st.rivals = rows;
+      this.refreshRanks();
+    },
+
+    rankRows() {
+      const st = DH.state, m = this.mpObj();
+      if (!m || !st.mp) return [];
+      const rows = (st.rivals || []).map((r) => ({ name: r.name, s: r.s, self: false }));
+      rows.push({ name: this.myName() + '（我）', s: st.s, self: true });
+      rows.sort((a, b) => b.s - a.s);
+      return rows;
+    },
+
+    refreshRanks() {
+      const el = $id('dhFinishRanks');
+      if (!el) return;
+      const rows = this.rankRows();
+      if (!rows.length) { el.hidden = true; return; }
+      el.hidden = false;
+      const sig = rows.map((r) => r.name + ':' + Math.round(r.s)).join('|');
+      if (sig === this._lastRankSig) return;
+      this._lastRankSig = sig;
+      el.innerHTML = rows.map((r, i) =>
+        '<div class="dh-rank-row' + (r.self ? ' self' : '') + '"><span class="dh-rank-rk">' + (i + 1) +
+        '</span><span class="dh-rank-name">' + String(r.name).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) +
+        '</span><span class="dh-rank-val">' + Math.max(0, Math.round(r.s)) + ' m</span></div>'
+      ).join('');
+    },
+
+    syncCountdown() {
+      const m = this.mpObj();
+      if (!m || !m.room || m.room.st !== 'countdown') return;
+      const remain = Math.max(0, (m.countdownTarget - Date.now()) / 1000);
+      DH.state.countdown = remain;
+    },
+
+    // ---------- 面板 UI ----------
+    onEnterLobby() {
+      this._panelOpen = false;
+      this.cleanupLocal(false);
+    },
+
+    openPanel() {
+      this._panelOpen = true;
+      const p = $id('dhMpPanel'); if (p) p.classList.add('show');
+      const m = this.mpObj();
+      if (m && m.inRoom && m.room) this.roomView(); else this.entryView();
+    },
+    closePanel() {
+      this._panelOpen = false;
+      const p = $id('dhMpPanel'); if (p) p.classList.remove('show');
+    },
+
+    entryView() {
+      const e = $id('dhMpEntry'), r = $id('dhMpRoom');
+      if (e) e.hidden = false; if (r) r.hidden = true;
+      const nm = $id('dhMpName');
+      if (nm && !nm.value) nm.value = this.myName();
+      this.setStatus('', false);
+    },
+    roomView() {
+      const m = this.mpObj(); if (!m || !m.room) return;
+      const e = $id('dhMpEntry'), r = $id('dhMpRoom');
+      if (e) e.hidden = true; if (r) r.hidden = false;
+      const room = m.room, set = room.set || {};
+      const title = $id('dhMpRoomTitle'); if (title) title.textContent = set.nm || room.nm || '下山好友房';
+      const code = $id('dhMpRoomCode'); if (code) code.textContent = room.code || '----';
+      const pid = this.myPid(), isHost = room.ho === pid || room.host === pid;
+      const list = $id('dhMpPlayers');
+      if (list) {
+        const rows = (room.ps || []).map((p, i) => {
+          const mine = p.i === pid;
+          let pst = '等待发车';
+          if (room.st === 'countdown') pst = '已就绪';
+          else if (room.st === 'racing') pst = p.f ? '已完赛' : Math.round(p.d || 0) + ' m';
+          else if (room.st === 'finished') pst = p.f ? '完赛' : Math.round(p.d || 0) + ' m';
+          const nm = String(p.n || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          return '<div class="dh-mp-player' + (mine ? ' self' : '') + '"><span class="dh-mp-pr">' + (p.rk || i + 1) +
+            '</span><span class="dh-mp-pn">' + nm + (mine ? ' <i>我</i>' : '') + (p.ho ? ' <b>房主</b>' : '') +
+            '</span><span class="dh-mp-pst">' + pst + '</span></div>';
+        }).join('');
+        list.innerHTML = rows || '<div class="dh-mp-pst">等待好友加入…</div>';
+      }
+      const start = $id('dhMpStartBtn');
+      if (start) {
+        const canStart = isHost && (room.st === 'lobby' || room.st === 'finished');
+        start.hidden = !canStart; start.disabled = !canStart;
+        start.textContent = room.st === 'finished' ? '再来一局' : '开始速降';
+      }
+      const tips = {
+        lobby: isHost ? '你是房主，点「开始速降」发车' : '等待房主开始…',
+        countdown: '倒计时中，准备发车…',
+        racing: m.finishedLocal ? '你已完赛，等待其他车手…' : '比赛进行中 · 实时排名同步中',
+        finished: isHost ? '本局结束，可点「再来一局」' : '本局结束，等待房主开下一局…',
+      };
+      this.setStatus(tips[room.st] || '', false);
+    },
+    refreshPanel() { if (this._panelOpen) this.roomView(); },
+
+    setStatus(txt, err) {
+      const el = $id('dhMpStatus') && !$id('dhMpRoom').hidden ? $id('dhMpRoomStatus') : $id('dhMpStatus');
+      const el2 = err ? $id('dhMpStatus') : null;
+      const target = el || el2;
+      if (!target) return;
+      target.textContent = txt || '';
+      target.className = 'dh-mp-status' + (err ? ' err' : '');
+    },
+
+    createRoom() {
+      const m = this.mpObj();
+      const name = this.myName();
+      const roomName = (($id('dhMpRoomName') && $id('dhMpRoomName').value) || '').trim().slice(0, 12) || '速降局';
+      const max = parseInt(($id('dhMpMax') && $id('dhMpMax').value) || '4', 10) || 4;
+      const cd = parseInt(($id('dhMpCd') && $id('dhMpCd').value) || '3', 10) || 3;
+      this.setStatus('正在创建好友房…', false);
+      const after = () => { if (typeof mpSend === 'function') mpSend({
+        t: 'create', pid: this.myPid(), name: name,
+        settings: { nm: ('⛰下山·' + roomName).slice(0, 18), mp: max, dist: 0, tr: 'normal', cd: cd, pw: '', spd: 500, tv: 'normal', edge: 1 },
+      }); };
+      if (typeof mpEnsureSocket === 'function') {
+        mpEnsureSocket().then(after).catch((e) => this.setStatus((e && e.message) || '连接失败，请重试', true));
+      } else after();
+    },
+    joinRoom() {
+      const code = (($id('dhMpCode') && $id('dhMpCode').value) || '').replace(/\D/g, '').slice(0, 4);
+      if (code.length !== 4) { this.setStatus('请输入 4 位房间号', true); return; }
+      const pwd = (($id('dhMpPwd') && $id('dhMpPwd').value) || '').trim().slice(0, 16);
+      this.setStatus('正在加入好友房…', false);
+      const after = () => { if (typeof mpSend === 'function') mpSend({ t: 'join', pid: this.myPid(), name: this.myName(), code: code, password: pwd }); };
+      if (typeof mpEnsureSocket === 'function') {
+        mpEnsureSocket().then(after).catch((e) => this.setStatus((e && e.message) || '连接失败，请重试', true));
+      } else after();
+    },
+
+    returnToRoom() {
+      // 从结算页回到联机房间面板：关掉结算/暂停/HUD，回到大厅态，重新打开房间视图
+      if (DH.UI) { if (DH.UI.hideFinish) DH.UI.hideFinish(); if (DH.UI.hideHud) DH.UI.hideHud(); if (DH.UI.hidePause) DH.UI.hidePause(); }
+      if (typeof state !== 'undefined') state.mode = 'dhLobby';
+      DH.mode = 'lobby'; DH.phase = 'idle';
+      const st = DH.state, m = this.mpObj();
+      st.finished = false; st.finishTime = 0; st.s = 0; st.v = 0; st.countdown = 0;
+      if (m) { m.raceActive = false; m.finishedLocal = false; m.selfResult = null; m.raceId = null; m.cdRid = null; }
+      this._panelOpen = true;
+      const p = $id('dhMpPanel'); if (p) p.classList.add('show');
+      if (this.roomView) this.roomView();
+      this.refreshPanel();
+    },
+
+    cleanupLocal(navigate) {
+      const st = DH.state;
+      st.mp = false; st.rivals = []; this._rstate = {}; this._lastRankSig = '';
+      const m = this.mpObj();
+      if (m && m.inRoom) { try { if (typeof mpSend === 'function') mpSend({ t: 'leave' }); } catch (e) { } }
+      if (m) {
+        m.inRoom = false; m.room = null; m.raceId = null; m.raceActive = false; m.cdRid = null;
+        m.finishedLocal = false; m.selfResult = null; m.countdownTarget = 0;
+      }
+      this.closePanel();
+      if (navigate && DH.backToLobby) DH.backToLobby();
+    },
+    leaveIfNeeded() { this.cleanupLocal(false); },
+    degradeOffline() {
+      const st = DH.state;
+      st.mp = false; st.rivals = []; this._rstate = {};
+      DH.showToast('联机已断开', '转为单人继续滑行', 'info', 2.2);
+      this.closePanel();
+    },
+  };
+
+  // 面板按钮绑定（init 时由 core 调 DH.UI.init 之后亦可；这里自绑定，调试页同样生效）
+  function bindPanel() {
+    const mk = (id, fn) => { const el = $id(id); if (el && !el._dhBound) { el._dhBound = 1; el.addEventListener('click', (e) => { e.preventDefault && e.preventDefault(); fn(); }); } };
+    mk('dhMpCreateBtn', () => MP.createRoom());
+    mk('dhMpJoinBtn', () => MP.joinRoom());
+    mk('dhMpCloseBtn', () => MP.closePanel());
+    mk('dhMpLeaveBtn', () => MP.cleanupLocal(true));
+    mk('dhMpCopyBtn', () => {
+      const m = MP.mpObj(); const code = m && m.room ? m.room.code : '';
+      if (!code) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => { });
+        else { const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      } catch (e) { }
+      MP.setStatus('房间号 ' + code + ' 已复制，发给好友即可', false);
+    });
+    mk('dhMpStartBtn', () => {
+      const m = MP.mpObj();
+      if (!m || !m.room || m.room.ho !== MP.myPid()) return;
+      if (typeof mpSend === 'function') mpSend({ t: 'start' });
+    });
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindPanel);
+    else bindPanel();
+  }
+
+  MP.bindPanel = bindPanel;
+  DH.MP = MP;
+})();
+
+
 // 调试 / 自动化测试接口（不影响游戏）
 window.__game = {
   state, traffic, world, quality, TEX, setQuality, resize, setFpsCap, openSettingsPanel, closeSettingsPanel, updatePerfUI, autoTuneQuality, mpRivalDistance, mpCheckRivalCollision,
@@ -8811,8 +12781,10 @@ window.__game = {
   pickups, garage, shopCatalog: SHOP_CATALOG, currentCfg, openShop, closeShop, renderShop,
   equip: equipShopItem, bankRunReward, liveScore, STUNT_CAPS,
   pickupSpawn: (s, lane, kind, value) => { const p = { id: 90000 + pickups.length, s, x: LANES[lane], lane, kind: kind || 'coin', value: value || 10, seed: 1, taken: false, takenT: 0, phase: .2 }; pickups.push(p); return p; },
+  dh: typeof DH !== 'undefined' ? DH : null,
   zoneAt: (d) => { const z = zoneAt(d); return { n: z.n, label: z.label, tunnel: ((((d % LOOP) + LOOP) % LOOP) >= TUN_A - 60 && (((d % LOOP) + LOOP) % LOOP) <= TUN_B + 4) }; },
 };
+try { if (typeof DH !== 'undefined' && DH.init) DH.init(); } catch (e) { console.warn('[DH] init err', e); }
 })();
 </script>
 </body>
