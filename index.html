@@ -997,6 +997,9 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
 .dh-cam-btn span{font:700 13px/1 system-ui,-apple-system,"PingFang SC",sans-serif;color:#d6ff3f;letter-spacing:.5px;white-space:nowrap}
 @media (max-width:620px){.dh-cam-btn{min-width:60px;padding:0 8px!important}.dh-cam-btn span{font-size:11px}}
 
+/* 下山进行中：强隐高速骑行画布与主 HUD（JS 同时会隐藏其它兄弟节点） */
+body.dh-playing > #game, body.dh-playing > #hud, body.dh-playing > #startOverlay { display:none !important; }
+
 /* 主菜单「极限下山」入口卡（由构建脚本注入 index.html） */
 .dh-open-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 12px;padding:13px 18px;border-radius:18px;cursor:pointer;text-align:left;color:#fff;border:1px solid rgba(214,255,63,.34);background:linear-gradient(115deg,rgba(24,52,31,.94) 0%,rgba(11,23,17,.96) 52%,rgba(46,34,14,.92) 100%);box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;font-family:inherit}
 .dh-open-btn:hover{transform:translateY(-1px);border-color:rgba(214,255,63,.85);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(214,255,63,.25) inset,0 0 26px rgba(214,255,63,.16)}
@@ -1363,7 +1366,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <div class="rank-list" id="rankList"><div class="rank-empty">正在加载排行榜…</div></div>
     <div class="rank-me"><label>我的昵称</label><input id="rankNameInput" type="text" maxlength="12" placeholder="输入昵称" autocomplete="off"><button class="primary" id="rankSaveName" type="button">保存昵称</button></div>
     <button class="ghost" id="rankCloseBtn" type="button">关闭</button>
-    <div class="rank-ver">v40 · 2026-12-30 · 画质 4 档 / 满画质满帧率 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
+    <div class="rank-ver">v41 · 2026-12-30 · 画质 4 档 / 满画质满帧率 · 同步至服务器数据库 / 多线路回读核验 · 读取 6s / 写入 6s</div>
   </div>
 </section>
 
@@ -1466,7 +1469,7 @@ body.touch #hornBtn.horn-fab.honking{transform:scale(1.09)}
     <button class="primary" id="startBtn" type="button">点火出发 <svg viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></svg></button>
     <div class="panel-tools"><button class="ghost sm" id="mpOpenMenu" type="button">👥 好友房联机</button><button class="ghost sm" id="rankOpenMenu" type="button">🏆 排行榜</button><button class="ghost sm" id="settingsOpenMenu" type="button">⚙ 设置</button><button class="ghost sm" id="cruiseOpenMenu" type="button">定速巡航</button><button class="ghost sm" id="garageOpenMenu" type="button">🏍 车库商城</button></div>
     <div class="panel-foot"><span id="bestRow">最佳纪录：<b>等待你的第一次狂飙</b></span><span class="foot-note">手机：左侧方向键变道，右下按住油门</span></div>
-    <div class="app-ver" id="appVer">v40 · 2026-12-30 更新 · 极限下山 × WebGL 3D 重构版</div>
+    <div class="app-ver" id="appVer">v41 · 2026-12-30 更新 · 极限下山 × WebGL 3D 全屏直显版</div>
   </div>
 </section>
 
@@ -9556,6 +9559,12 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
 
   // ---------- 视图尺寸 / 相机投影（World、Vehicles、UI 共用） ----------
   DH.dim = function () {
+    // 下山模式使用独立全屏画布：尺寸取视口；高速/回退 2D 仍用主画布 W/H
+    try {
+      if (DH.mode && DH.mode !== 'off' && DH.GL && DH.GL.ready && typeof innerWidth !== 'undefined') {
+        return { W: innerWidth, H: innerHeight };
+      }
+    } catch (e) { }
     const w = (typeof W !== 'undefined' ? W : (typeof innerWidth !== 'undefined' ? innerWidth : 1280));
     const h = (typeof H !== 'undefined' ? H : (typeof innerHeight !== 'undefined' ? innerHeight : 720));
     return { W: w, H: h };
@@ -9659,6 +9668,37 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   }
 
   // ---------- 生命周期 ----------
+  // 下山模式：隐藏高速骑行的 canvas / HUD / 后视镜 / 手套 / 踏板 / 喇叭 等全部界面，退出时完整恢复
+  function dhSetPlaying(on) {
+    if (typeof document === 'undefined' || !document.body) return;
+    const b = document.body;
+    if (b.classList) b.classList.toggle('dh-playing', !!on);
+    const kids = b.children;
+    for (let i = 0; i < kids.length; i++) {
+      const el = kids[i];
+      const id = el.id || '';
+      const tag = el.tagName || '';
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'TEMPLATE') continue;
+      if (id === 'dhGlCanvas' || id === 'dhHudCanvas' || id === 'dhOpenBtn') continue;
+      if (id && id.indexOf('dh') === 0) continue; // DH 自己的大厅/HUD/模态
+      if (el.classList && (el.classList.contains('dh-overlay') || el.classList.contains('dh-hud') || el.classList.contains('dh-modal'))) continue;
+      if (on) {
+        if (el.__dhPrevDisp === undefined) {
+          el.__dhPrevDisp = el.style.display;
+          el.__dhPrevVisi = el.style.visibility;
+        }
+        el.style.display = 'none';
+        el.style.visibility = 'hidden';
+      } else if (el.__dhPrevDisp !== undefined) {
+        el.style.display = el.__dhPrevDisp;
+        el.style.visibility = el.__dhPrevVisi || '';
+        delete el.__dhPrevDisp; delete el.__dhPrevVisi;
+      }
+    }
+    DH._playingOn = !!on;
+  }
+  DH.setPlaying = function (on) { DH._playingOn = undefined; dhSetPlaying(on); };
+
   // 进入大厅（主菜单「极限下山」按钮调用）
   DH.openLobby = function () {
     if (DH.active) return;
@@ -9667,6 +9707,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
     if (typeof state !== 'undefined') state.mode = 'dhLobby';
     DH.mode = 'lobby'; DH.phase = 'idle';
     document.body.classList.remove('running');
+    dhSetPlaying(true);
     const so = $id('startOverlay'); if (so) so.classList.remove('show');
     const hw = $id('hud'); if (hw) hw.classList.add('is-menu');
     if (DH.UI && DH.UI.showLobby) DH.UI.showLobby();
@@ -9676,6 +9717,8 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   DH.backToHighway = function () {
     if (DH.MP && DH.MP.leaveIfNeeded) { try { DH.MP.leaveIfNeeded(); } catch (e) { } }
     DH.hideAllOverlays();
+    dhSetPlaying(false);
+    if (DH.GL && DH.GL.hideCanvas) DH.GL.hideCanvas(true);
     DH.mode = 'off'; DH.phase = 'idle';
     if (typeof state !== 'undefined' && typeof toMenu === 'function') toMenu();
     else if (typeof state !== 'undefined') state.mode = 'menu';
@@ -9790,6 +9833,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   DH.toggleCamMode = function () { return DH.setCamMode(DH.state.camMode === 'first' ? 'third' : 'first'); };
 
   DH.render = function (now) {
+    if (DH.mode !== 'off' && DH._playingOn !== true) dhSetPlaying(true);
     const c = ctx;
     c.setTransform(DPR, 0, 0, DPR, 0, 0);
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -9801,7 +9845,16 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
       console.warn('[DH] GL render failed, fallback to 2D:', e);
       glOk = false;
     }
+    if (glOk) {
+      // 真 3D：WebGL 独立全屏画布直显；HUD 2D 部件改画到独立 overlay 画布
+      try {
+        if (DH.GL.hideCanvas) DH.GL.hideCanvas(false);
+        const hs = DH.GL.hudScreen && DH.GL.hudScreen();
+        if (hs) { if (DH.UI && DH.UI.drawHud) DH.UI.drawHud(hs.ctx, now); return; }
+      } catch (e) { console.warn('[DH] GL hud failed', e); }
+    }
     if (!glOk) {
+      if (DH.GL && DH.GL.hideCanvas) DH.GL.hideCanvas(true);
       if (DH.World && DH.World.render) DH.World.render(c, now);
       else { c.fillStyle = '#16241a'; c.fillRect(0, 0, W, H); }
     }
@@ -13242,31 +13295,42 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
         }
       }
 
-      // 植被：红杉树干 + 深色针叶冠；路肩三层灌木
-      for (let s = s0 + 1; s < s1; s += 5.5) {
+      // 植被：密植针叶树（树干 + 两层冠），颜色只使用绿 / 棕 / 灰，避免杂色。
+      const greens = [[0.13, 0.28, 0.15], [0.19, 0.35, 0.17], [0.24, 0.40, 0.19], [0.11, 0.23, 0.13]];
+      for (let s = s0 + 1; s < s1; s += 3.8) {
         const sm = T.sample(s);
         const hw = sm.halfW;
         for (let side = -1; side <= 1; side += 2) {
-          const n1 = hash2(s | 0, side, 7);
-          const lat = side * (hw + 2.5 + n1 * 3.0);
-          const gx = sm.x + sm.hz * lat, gz = sm.z - sm.hx * lat;
-          const gy = T.groundAt(s, lat);
-          const trunkH = 3.2 + n1 * 2.0;
-          bb.addBox(gx, gy + trunkH / 2, gz, 0.22 + n1 * 0.12, trunkH, 0.22, [0.32, 0.19, 0.13], 1);
-          const leafDark = [0.16, 0.30, 0.17], leafLight = [0.25, 0.39, 0.18];
-          bb.addCone(gx, gy + trunkH - 0.55, gz, 0.95 + n1 * 0.35, 1.35 + n1 * 0.5, leafDark, 0.95);
-          bb.addCone(gx, gy + trunkH + 0.25, gz, 0.62 + n1 * 0.22, 1.25 + n1 * 0.5, leafLight, 1.0);
-          // 灌木 / 蕨丛
+          for (let row = 0; row < 2; row++) {
+            const n1 = hash2((s | 0) * 3 + row, side, 7);
+            const lat = side * (hw + 1.6 + row * 2.6 + n1 * 2.0);
+            const gx = sm.x + sm.hz * lat, gz = sm.z - sm.hx * lat;
+            const gy = T.groundAt(s, lat);
+            const trunkH = 3.0 + n1 * 1.8;
+            const dark = greens[(row + (n1 * 3 | 0)) % greens.length];
+            const light = greens[((row + 1) + (n1 * 2 | 0)) % greens.length];
+            bb.addBox(gx, gy + trunkH / 2, gz, 0.20 + n1 * 0.10, trunkH, 0.20, [0.30, 0.19, 0.12], 1);
+            bb.addCone(gx, gy + trunkH - 0.65, gz, 0.90 + n1 * 0.30, 1.30 + n1 * 0.45, dark, 0.95);
+            bb.addCone(gx, gy + trunkH + 0.20, gz, 0.58 + n1 * 0.20, 1.15 + n1 * 0.40, light, 1.0);
+          }
+          // 灌木 / 蕨丛，仅橄榄绿与苔绿。
           const n2 = hash2(s | 0, side, 19);
-          if (n2 > 0.25) {
-            const flat = side * (hw + 0.5 + n2 * 1.4);
+          if (n2 > 0.18) {
+            const flat = side * (hw + 0.45 + n2 * 1.3);
             const fx = sm.x + sm.hz * flat, fz = sm.z - sm.hx * flat;
-            bb.addBox(fx, T.groundAt(s, flat) + 0.35, fz, 0.9 + n2, 0.7, 0.9, n2 > 0.7 ? [0.46, 0.55, 0.22] : [0.25, 0.39, 0.19], 0.9);
+            const bush = n2 > 0.68 ? [0.38, 0.46, 0.20] : [0.22, 0.35, 0.17];
+            bb.addBox(fx, T.groundAt(s, flat) + 0.32, fz, 0.85 + n2, 0.62, 0.85, bush, 0.9);
           }
           if (n2 > 0.62) {
-            const rx = sm.x + sm.hz * (lat + side * 0.6), rz = sm.z - sm.hx * (lat + side * 0.6);
-            bb.addBox(rx, T.groundAt(s, lat) + 0.22, rz, 0.55, 0.44, 0.55, [0.42, 0.43, 0.37], 0.85);
+            const rx = sm.x + sm.hz * (hw + 4.4), rz = sm.z - sm.hx * (hw + 4.4);
+            bb.addBox(rx, T.groundAt(s, hw + 4.4) + 0.20, rz, 0.52, 0.40, 0.52, [0.38, 0.38, 0.33], 0.85);
           }
+        }
+        // 远处剪影林带：扩大左右视域，形成峡谷夹道。
+        for (let side = -1; side <= 1; side += 2) {
+          const rlat = side * (hw + 10.5 + hash2(s | 0, side, 31) * 5.0);
+          const rx = sm.x + sm.hz * rlat, rz = sm.z - sm.hx * rlat;
+          bb.addCone(rx, T.groundAt(s, rlat) - 0.2, rz, 1.2, 4.2, [0.10, 0.22, 0.13], 0.85);
         }
       }
 
@@ -13294,7 +13358,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
           const lat = side * (hw + 0.25);
           const bx = sm.x + sm.hz * lat, bz = sm.z - sm.hx * lat, by = T.groundAt(s, lat);
           bb.addBox(bx, by + 0.45, bz, 0.18, 0.9, 0.18, [0.86, 0.36, 0.12], 1);
-          bb.addBox(bx, by + 0.62, bz, 0.19, 0.22, 0.19, [0.92, 0.90, 0.84], 1);
+          bb.addBox(bx, by + 0.62, bz, 0.19, 0.22, 0.19, [0.70, 0.64, 0.52], 1);
         }
       }
 
@@ -13333,9 +13397,9 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
           for (let side = -1; side <= 1; side += 2) {
             const lat = side * (hw + 0.35);
             const ax = sm.x + sm.hz * lat, az = sm.z - sm.hx * lat, ay = T.groundAt(archS, lat);
-            bb.addBox(ax, ay + 1.3, az, 0.22, 2.6, 0.22, [0.30, 0.28, 0.24], 1);
+            bb.addBox(ax, ay + 1.3, az, 0.22, 2.6, 0.22, [0.27, 0.19, 0.13], 1);
           }
-          bb.addBox(sm.x, T.groundAt(archS, 0) + 2.35, sm.z, hw * 2 + 0.9, 0.55, 0.18, [0.82, 0.80, 0.74], 1);
+          bb.addBox(sm.x, T.groundAt(archS, 0) + 2.35, sm.z, hw * 2 + 0.9, 0.55, 0.18, [0.30, 0.21, 0.14], 1);
         }
       }
 
@@ -13373,25 +13437,45 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
     bb.addBox(0, 0.02, 0, 0.62, 0.02, 1.05, [0.10, 0.12, 0.08], 1);
     return makeChunk(bb, -1, -1);
   }
+  function skyMesh() {
+    const bb = new Builder();
+    const R = 150, N = 28;
+    const horizon = [0.88, 0.83, 0.71], top = [0.38, 0.57, 0.79];
+    for (let k = 0; k < N; k++) {
+      const a = k / N * TAU, a2 = (k + 1) / N * TAU;
+      const x1 = Math.cos(a) * R, z1 = Math.sin(a) * R;
+      const x2 = Math.cos(a2) * R, z2 = Math.sin(a2) * R;
+      const b1 = bb.pushV(x1, -5, z1, horizon), t1 = bb.pushV(x1, 80, z1, top);
+      const b2 = bb.pushV(x2, -5, z2, horizon), t2 = bb.pushV(x2, 80, z2, top);
+      bb.i.push(b1, b2, t2, b1, t2, t1);
+    }
+    return makeChunk(bb, -1, -1);
+  }
 
   // ---------- GL 初始化 ----------
   function initGL() {
     if (GL.broken) return false;
     try {
-      if (!GL._canvas) GL._canvas = document.createElement('canvas');
-      const gl = GL._canvas.getContext('webgl', { alpha: false, antialias: false, depth: true }) ||
-        GL._canvas.getContext('experimental-webgl', { alpha: false, antialias: false, depth: true });
+      if (!GL._canvas) {
+        const cv = document.createElement('canvas');
+        cv.id = 'dhGlCanvas';
+        cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;z-index:30;pointer-events:none;border:0;margin:0;padding:0;';
+        if (document.body) document.body.appendChild(cv);
+        GL._canvas = cv;
+      }
+      const gl = GL._canvas.getContext('webgl', { alpha: false, antialias: true, depth: true, premultipliedAlpha: false, powerPreference: 'high-performance' }) ||
+        GL._canvas.getContext('experimental-webgl', { alpha: false, antialias: true, depth: true });
       if (!gl) { GL.broken = true; return false; }
       GL._gl = gl;
 
       const vs = 'attribute vec3 aPos; attribute vec3 aCol; uniform mat4 uMVP; varying vec3 vCol; varying float vDepth; varying vec2 vUV;' +
         'void main(){ vec4 wp=uMVP*vec4(aPos,1.0); vCol=aCol; vDepth=wp.z; vUV=aPos.xz*0.18; gl_Position=wp; }';
-      const fs = 'precision mediump float; varying vec3 vCol; varying float vDepth; varying vec2 vUV; uniform vec3 uFog; uniform float uNear; uniform float uFar; uniform float uAlpha; uniform sampler2D uTex; uniform vec2 uRes;' +
+      const fs = 'precision mediump float; varying vec3 vCol; varying float vDepth; varying vec2 vUV; uniform vec3 uFog; uniform float uNear; uniform float uFar; uniform float uAlpha; uniform sampler2D uTex; uniform vec2 uRes; uniform float uSky;' +
         'void main(){ float f=smoothstep(uNear,uFar,abs(vDepth)); vec3 col=vCol*texture2D(uTex,vUV).rgb;' +
         'float luma=dot(col,vec3(0.299,0.587,0.114)); col=mix(col,col*col*(3.0-2.0*col),0.22);' +
         'col+=vec3(0.035,0.018,-0.012)*smoothstep(0.55,1.0,luma); col+=vec3(-0.018,0.004,0.022)*(1.0-smoothstep(0.0,0.45,luma));' +
         'vec2 sp=vUV*0.0+gl_FragCoord.xy/uRes; float vig=smoothstep(1.25,0.45,length(sp-vec2(0.5,0.5))); col*=mix(0.72,1.0,vig);' +
-        'gl_FragColor=vec4(mix(col,uFog,f),uAlpha); }';
+        'if(uSky>0.5){ gl_FragColor=vec4(vCol,uAlpha); } else { gl_FragColor=vec4(mix(col,uFog,f),uAlpha); } }';
       function shader(type, src) {
         const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
         if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
@@ -13413,6 +13497,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
       GL.uAlpha = gl.getUniformLocation(prog, 'uAlpha');
       GL.uTex = gl.getUniformLocation(prog, 'uTex');
       GL.uRes = gl.getUniformLocation(prog, 'uRes');
+      GL.uSky = gl.getUniformLocation(prog, 'uSky');
       GL._tex = makeDirtTexture(gl);
 
       gl.enable(gl.DEPTH_TEST);
@@ -13420,6 +13505,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
       gl.clearColor(0.72, 0.70, 0.63, 1);
 
       buildScene();
+      GL._sky = skyMesh();
       GL._mesh = placeholderMesh();
       GL._shadow = shadowMesh();
       GL.ready = true;
@@ -13432,18 +13518,21 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   }
 
   function makeDirtTexture(gl) {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const c = document.createElement('canvas'); c.width = c.height = 512;
     const g = c.getContext('2d');
-    const img = g.createImageData(256, 256);
-    for (let i = 0; i < img.data.length; i += 4) {
-      const n = hash2(i, i >> 2, 41);
-      const v = 196 + Math.floor(n * 52);
-      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
+    const img = g.createImageData(512, 512);
+    for (let y = 0; y < 512; y++) {
+      for (let x = 0; x < 512; x++) {
+        const i = (y * 512 + x) * 4;
+        const n = hash2(x, y, 41);
+        const v = 205 + Math.floor(n * 34);
+        img.data[i] = v; img.data[i + 1] = Math.floor(v * 0.96); img.data[i + 2] = Math.floor(v * 0.88); img.data[i + 3] = 255;
+      }
     }
     g.putImageData(img, 0, 0);
-    g.fillStyle = 'rgba(80,62,38,0.22)';
-    for (let k = 0; k < 160; k++) {
-      g.fillRect(hash2(k, 1, 9) * 256, hash2(k, 2, 9) * 256, 2, 2);
+    g.fillStyle = 'rgba(92,72,46,0.18)';
+    for (let k = 0; k < 320; k++) {
+      g.fillRect(hash2(k, 1, 9) * 512, hash2(k, 2, 9) * 512, 2, 2);
     }
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -13456,8 +13545,12 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   }
 
   function resizeIfNeeded() {
-    const dim = DH.dim ? DH.dim() : { W: GH.innerWidth, H: GH.innerHeight };
-    const dpr = clamp(Math.min(GH.devicePixelRatio || 1, 1.25), 1, 1.25);
+    // 独立全屏 WebGL 画布：按视口 clientWidth/Height 取尺寸（不是高速模式的画布 W/H）
+    const dim = {
+      W: Math.max(1, Math.round(GH.innerWidth || (DH.dim ? DH.dim().W : 1280))),
+      H: Math.max(1, Math.round(GH.innerHeight || (DH.dim ? DH.dim().H : 720))),
+    };
+    const dpr = clamp(Math.min(GH.devicePixelRatio || 1, 1.5), 1, 1.5);
     const scale = GL._scale || 1;
     if (dim.W !== GL._lastW || dim.H !== GL._lastH || dpr !== GL._lastDpr || scale !== GL._lastScale) {
       GL._lastW = dim.W; GL._lastH = dim.H; GL._lastDpr = dpr; GL._lastScale = scale;
@@ -13609,6 +13702,17 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
     gl.uniform1f(GL.uNear, 12);
     gl.uniform1f(GL.uFar, 105);
 
+    // 天空穹顶：先画、关闭深度写入，不参与距离雾与地面调色。
+    if (GL._sky) {
+      const skyM = mat4Identity();
+      skyM[12] = eye[0]; skyM[13] = eye[1]; skyM[14] = eye[2];
+      gl.uniform1f(GL.uSky, 1);
+      gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      drawChunk(GL._sky, mat4Mul(vp, skyM), 1);
+      gl.enable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+      gl.uniform1f(GL.uSky, 0);
+    }
+
     // 静态分块距离剔除
     const camS = clamp(S.s || 0, 0, T.L);
     GL.stats.draws = 0;
@@ -13653,10 +13757,35 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
     GL._lastFrame = now;
     GL.stats.frames++;
 
-    // 把离屏 GL 画布贴回 2D 主画布（逻辑像素 W×H）
-    ctx.setTransform(GL._lastDpr, 0, 0, GL._lastDpr, 0, 0);
-    ctx.drawImage(GL._canvas, 0, 0, dim.W, dim.H);
+    // 独立全屏 WebGL 画布直显（不 drawImage 回 2D 主画布）
     return true;
+  };
+
+  // HUD 2D overlay：独立全屏 2D 画布（叠在 GL 画布之上、DH DOM HUD 之下），返回按 CSS 像素绘制的 ctx
+  GL.hudScreen = function () {
+    if (GL._hudCanvas && !GL._hudCanvas.parentNode && document.body) document.body.appendChild(GL._hudCanvas);
+    if (!GL._hudCanvas) {
+      const hc = document.createElement('canvas');
+      hc.id = 'dhHudCanvas';
+      hc.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;z-index:44;pointer-events:none;';
+      if (document.body) document.body.appendChild(hc);
+      GL._hudCanvas = hc;
+    }
+    const hc = GL._hudCanvas;
+    const vw = Math.max(1, Math.round(GH.innerWidth || 1)), vh = Math.max(1, Math.round(GH.innerHeight || 1));
+    const dprH = clamp(GH.devicePixelRatio || 1, 1, 2);
+    const bw = Math.round(vw * dprH), bh = Math.round(vh * dprH);
+    if (hc.width !== bw || hc.height !== bh) { hc.width = bw; hc.height = bh; }
+    const h = hc.getContext('2d');
+    h.setTransform(1, 0, 0, 1, 0, 0);
+    h.clearRect(0, 0, bw, bh);
+    h.setTransform(dprH, 0, 0, dprH, 0, 0);
+    h.globalAlpha = 1; h.globalCompositeOperation = 'source-over';
+    return { ctx: h, W: vw, H: vh };
+  };
+  GL.hideCanvas = function (hide) {
+    if (GL._canvas) GL._canvas.style.display = hide ? 'none' : 'block';
+    if (GL._hudCanvas) GL._hudCanvas.style.display = hide ? 'none' : 'block';
   };
 
   GL.dispose = function () { GL.ready = false; GL._chunks = []; GL._mesh = null; GL._shadow = null; };
@@ -13738,17 +13867,19 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   const THEME = {
     bike: {
       jersey: hex('#f2611f'), jerseyDark: hex('#b84614'), jerseyLight: hex('#ff8a4d'),
-      sleeve: hex('#15181a'), pants: hex('#161820'), stripe: hex('#ff8a3d'),
+      sleeve: hex('#15181a'), pants: hex('#1d2233'), stripe: hex('#ff8a3d'),
       white: hex('#f2eee6'), black: hex('#101315'), frame: hex('#d8dcdd'),
       frameAccent: hex('#ff7a2e'), tire: hex('#111213'), rim: hex('#6a7073'),
-      red: hex('#e04a33'), skin: hex('#e8b48c'), pad: hex('#1b1e21'), metal: hex('#9aa0a3')
+      red: hex('#e04a33'), skin: hex('#e8b48c'), pad: hex('#1b1e21'), metal: hex('#9aa0a3'),
+      boot: hex('#ece9e2'), bootDark: hex('#14171a')
     },
     moto: {
       jersey: hex('#e04a33'), jerseyDark: hex('#9c2418'), jerseyLight: hex('#f26a52'),
       sleeve: hex('#15181a'), pants: hex('#14161b'), stripe: hex('#f2eee6'),
       white: hex('#f2eee6'), black: hex('#101315'), frame: hex('#2a2d30'),
       frameAccent: hex('#e04a33'), tire: hex('#111213'), rim: hex('#5a5f62'),
-      red: hex('#e04a33'), skin: hex('#e8b48c'), pad: hex('#1b1e21'), metal: hex('#9aa0a3')
+      red: hex('#e04a33'), skin: hex('#e8b48c'), pad: hex('#1b1e21'), metal: hex('#9aa0a3'),
+      boot: hex('#ece9e2'), bootDark: hex('#14171a')
     }
   };
 
@@ -13837,7 +13968,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   function addLimb(parts, root, a, b, r1, r2, c) {
     const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
     const len = Math.hypot(dx, dy, dz) || 0.001;
-    const mesh = cached('cyl', [r1, r2, len, 10, c], () => mkCylinder(r1, r2, len, 10, c));
+    const mesh = cached('cyl', [r1, r2, len, 12, c], () => mkCylinder(r1, r2, len, 12, c));
     const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
     const local = mMul(mT(mid[0], mid[1], mid[2]), mOrient([dx, dy, dz]));
     parts.push(part(mesh, mMul(root, local)));
@@ -13893,15 +14024,16 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
   }
 
   function matColor(mat) {
-    if (!mat) return [0.72, 0.72, 0.72, 1];
+    if (!mat) return [0.8, 0.32, 0.14, 1];
     const f = mat.pbrMetallicRoughness && mat.pbrMetallicRoughness.baseColorFactor;
     if (f) return [f[0], f[1], f[2], f[3] == null ? 1 : f[3]];
     const name = (mat.name || '').toLowerCase();
-    if (name.indexOf('tire') >= 0) return [0.07, 0.07, 0.075, 1];
-    if (name.indexOf('charcoal') >= 0) return [0.13, 0.14, 0.15, 1];
-    if (name.indexOf('grip') >= 0) return [0.9, 0.7, 0.55, 1];
-    if (name.indexOf('hub') >= 0 || name.indexOf('rotor') >= 0 || name.indexOf('metal') >= 0 || name.indexOf('cassette') >= 0) return [0.86, 0.86, 0.84, 1];
-    return [0.82, 0.8, 0.78, 1];
+    if (name.indexOf('tire') >= 0) return [0.05, 0.055, 0.06, 1];
+    if (name.indexOf('charcoal') >= 0 || name.indexOf('black') >= 0) return [0.12, 0.13, 0.145, 1];
+    if (name.indexOf('grip') >= 0) return [0.78, 0.36, 0.18, 1];
+    if (name.indexOf('hub') >= 0 || name.indexOf('rotor') >= 0 || name.indexOf('metal') >= 0 || name.indexOf('cassette') >= 0) return [0.74, 0.76, 0.77, 1];
+    if (name.indexOf('body') >= 0) return [0.86, 0.84, 0.81, 1];
+    return [0.8, 0.78, 0.75, 1];
   }
 
   function collectMesh(gltf, bin, meshIdx) {
@@ -13916,7 +14048,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
       const color = matColor(mat);
       const uv = prim.attributes.TEXCOORD_0 != null ? readAccessor(gltf, bin, prim.attributes.TEXCOORD_0) : null;
       const bt = mat && mat.pbrMetallicRoughness && mat.pbrMetallicRoughness.baseColorTexture;
-      const tex = bt ? bt.index : null;
+      const tex = bt ? (gltf.textures && gltf.textures[bt.index] ? gltf.textures[bt.index].source : bt.index) : null;
       const vc = p.length / 3;
       for (let i = 0; i < vc; i++) {
         pos.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
@@ -13965,7 +14097,57 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
     return m;
   }
 
-  function parseGLB(b64) {
+  function subMesh(src, list, set) {
+    const pos = [], nrm = [], col = [];
+    const remap = new Map();
+    for (const vi of list) {
+      const nv = pos.length / 3; remap.set(vi, nv);
+      pos.push(src.pos[vi * 3], src.pos[vi * 3 + 1], src.pos[vi * 3 + 2]);
+      nrm.push(src.nrm[vi * 3], src.nrm[vi * 3 + 1], src.nrm[vi * 3 + 2]);
+      col.push(src.col[vi * 3], src.col[vi * 3 + 1], src.col[vi * 3 + 2]);
+    }
+    const idx = [];
+    for (let t = 0; t < src.idx.length; t += 3) {
+      const a = src.idx[t], b = src.idx[t + 1], c = src.idx[t + 2];
+      if (set.has(a) && set.has(b) && set.has(c)) idx.push(remap.get(a), remap.get(b), remap.get(c));
+    }
+    const tp = src.texPrims[0] || null;
+    return {
+      pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col),
+      idx: new Uint16Array(idx), texPrims: tp ? [{ base: 0, uv: tp.uv, tex: tp.tex, factor: tp.factor }] : []
+    };
+  }
+
+  function splitMotoWheels(groups) {
+    if (groups.length !== 1) return;
+    const g = groups[0], m = g.mesh, n = m.pos.length / 3;
+    const front = [], rear = [], body = [];
+    let zFront = 0, zRear = 0, yAxle = 0.35, fCount = 0, rCount = 0;
+    for (let i = 0; i < n; i++) {
+      const z = m.pos[i * 3 + 2], y = m.pos[i * 3 + 1];
+      if (z > 0.25) { front.push(i); zFront += z; yAxle += y; fCount++; }
+      else if (z < -0.25) { rear.push(i); zRear += z; rCount++; }
+      else body.push(i);
+    }
+    if (fCount > 4) zFront /= fCount;
+    if (rCount > 4) zRear /= rCount;
+    yAxle = fCount ? yAxle / fCount : 0.35;
+    const fSet = new Set(front), rSet = new Set(rear), bSet = new Set(body);
+    const paint = (mesh, c) => {
+      for (let i = 0; i < mesh.col.length; i += 3) { mesh.col[i] = c[0]; mesh.col[i + 1] = c[1]; mesh.col[i + 2] = c[2]; }
+    };
+    const mk = (list, set, name, axleZ, c) => {
+      const mesh = subMesh(m, list, set);
+      if (c) paint(mesh, c);
+      return { name, mesh, world: mT(0, yAxle, axleZ), axle: [0, yAxle, axleZ] };
+    };
+    const bodyCol = [0.86, 0.34, 0.13], tireCol = [0.05, 0.055, 0.06];
+    groups[0] = mk(body, bSet, 'body', 0, bodyCol);
+    groups.push(mk(front, fSet, 'wheel_front', zFront, tireCol));
+    groups.push(mk(rear, rSet, 'wheel_rear', zRear, tireCol));
+  }
+
+  function parseGLB(b64, isMoto) {
     const bytes = decodeB64(b64);
     const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     let off = 12, gltf = null, bin = null;
@@ -13981,6 +14163,7 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
       const world = parent[i] < 0 ? nodeLocal(n) : mMul(worldOf(gltf, parent, parent[i]), nodeLocal(n));
       return { name: n.name || ('node' + i), mesh: n.mesh != null ? collectMesh(gltf, bin, n.mesh) : null, world };
     }).filter(g => g.mesh);
+    if (isMoto) splitMotoWheels(groups);
     // 包围盒
     let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
     for (const g of groups) for (let i = 0; i < g.mesh.pos.length; i += 3) {
@@ -13988,7 +14171,10 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
       mx[0] = Math.max(mx[0], g.mesh.pos[i]); mx[1] = Math.max(mx[1], g.mesh.pos[i + 1]); mx[2] = Math.max(mx[2], g.mesh.pos[i + 2]);
     }
     const lift = -mn[1]; // 接地归一化：轮胎底部落到 y=0
-    for (const g of groups) g.world[13] += lift;
+    for (const g of groups) {
+      g.world[13] += lift;
+      if (g.axle) g.axle[1] += lift;
+    }
     const images = (gltf.images || []).map(im => {
       const bv = gltf.bufferViews[im.bufferView];
       return bin.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength);
@@ -14009,8 +14195,8 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
     const A = DH.GLAssets;
     if (!A) return;
     try {
-      if (A.bike) GLB.bike = parseGLB(A.bike);
-      if (A.moto) GLB.moto = parseGLB(A.moto);
+      if (A.bike) GLB.bike = parseGLB(A.bike, false);
+      if (A.moto) GLB.moto = parseGLB(A.moto, true);
     } catch (e) { if (typeof console !== 'undefined') console.error('[DH.GLModels] GLB parse failed', e); }
     GLB.ready = true;
   }
@@ -14072,60 +14258,83 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
     const crouch = clamp(pose.crouch || 0, 0, 1);
     const air = clamp(pose.air || 0, 0, 1);
     const cy = -crouch * 0.14 + air * 0.06;
-    const my = moto ? -0.23 : 0; // 摩托坐姿更低，对齐 GLB 车座/脚踏
-    const HIP = [0, 0.93 + cy + my, 0.17];
-    const SH = [0, 1.37 + cy + my * 1.2, -0.10 - air * 0.03];
-    const HEAD = [0, 1.57 + cy + my * 1.3, -0.13];
+    const my = moto ? -0.18 : 0; // 摩托坐姿更低，对齐车座/脚踏
+    const HIP = [0, 0.86 + cy + my, 0.12];
+    const SH = [0, 1.24 + cy + my * 1.1, -0.14];
+    const HEAD = [0, 1.45 + cy + my * 1.2, -0.20];
+    const W = [0, (HIP[1] + SH[1]) / 2, (HIP[2] + SH[2]) / 2];
 
-    const waist = cached('cyl', [0.13, 0.11, 0.24, 10, theme.jerseyDark], () => mkCylinder(0.13, 0.11, 0.24, 10, theme.jerseyDark));
-    const chest = cached('cyl', [0.155, 0.125, 0.24, 10, theme.jersey], () => mkCylinder(0.155, 0.125, 0.24, 10, theme.jersey));
-    parts.push(part(waist, mMul(root, mT(0, (HIP[1] + SH[1]) / 2 - 0.08, HIP[2] - 0.02))));
-    parts.push(part(chest, mMul(root, mT(0, SH[1] - 0.08, SH[2]))));
-    addBox(parts, root, 0.16, 0.20, 0.02, theme.black, 0, SH[1] - 0.08, SH[2] + 0.10);
-    addBox(parts, root, 0.022, 0.09, 0.008, theme.white, -0.035, SH[1] - 0.08, SH[2] + 0.113);
-    addBox(parts, root, 0.022, 0.09, 0.008, theme.white, 0.035, SH[1] - 0.08, SH[2] + 0.113);
-    addBox(parts, root, 0.03, 0.16, 0.02, theme.white, -0.115, HIP[1] + 0.02, HIP[2] + 0.06);
-    addBox(parts, root, 0.03, 0.16, 0.02, theme.white, 0.115, HIP[1] + 0.02, HIP[2] + 0.06);
+    // 躯干：髋部裤装段 → 胸部骑行服段，前倾
+    addLimb(parts, root, HIP, W, 0.12, 0.105, theme.pants);
+    addLimb(parts, root, W, SH, 0.105, 0.145, theme.jersey);
 
-    addLimb(parts, root, [0, SH[1] - 0.02, SH[2]], [0, HEAD[1] - 0.08, HEAD[2]], 0.045, 0.04, theme.jerseyDark);
-    addSphere(parts, root, 0.105, theme.white, HEAD[0], HEAD[1], HEAD[2], 10, 14);
-    addBox(parts, root, 0.05, 0.05, 0.16, theme.frameAccent, HEAD[0], HEAD[1] + 0.085, HEAD[2]);
-    addBox(parts, root, 0.19, 0.05, 0.03, theme.black, HEAD[0], HEAD[1] - 0.02, HEAD[2] + 0.085);
-    addBox(parts, root, 0.19, 0.035, 0.04, theme.black, HEAD[0], HEAD[1] - 0.085, HEAD[2] + 0.04);
-    if (moto) addBox(parts, root, 0.16, 0.02, 0.09, theme.black, HEAD[0], HEAD[1] - 0.03, HEAD[2] - 0.10);
+    // 背部号码板（黑底白 07）
+    addBox(parts, root, 0.17, 0.21, 0.025, theme.black, 0, SH[1] - 0.05, SH[2] + 0.095);
+    addBox(parts, root, 0.024, 0.10, 0.008, theme.white, -0.03, SH[1] - 0.05, SH[2] + 0.11);
+    addBox(parts, root, 0.024, 0.10, 0.008, theme.white, 0.03, SH[1] - 0.05, SH[2] + 0.11);
+    addBox(parts, root, 0.07, 0.022, 0.008, theme.white, 0, SH[1] - 0.02, SH[2] + 0.11);
 
+    // 颈部 + 头盔壳体（白壳、深色面罩、下巴护罩、橙色顶条）
+    addLimb(parts, root, [0, SH[1] - 0.02, SH[2]], [0, HEAD[1] - 0.07, HEAD[2]], 0.04, 0.038, theme.jerseyDark);
+    addSphere(parts, root, 0.108, theme.white, HEAD[0], HEAD[1], HEAD[2], 12, 16, [1, 1.12, 1.05]);
+    addBox(parts, root, 0.17, 0.05, 0.03, theme.black, 0, HEAD[1] + 0.015, HEAD[2] - 0.085);
+    addBox(parts, root, 0.13, 0.05, 0.06, theme.black, 0, HEAD[1] - 0.075, HEAD[2] - 0.04);
+    addBox(parts, root, 0.045, 0.03, 0.15, theme.frameAccent, 0, HEAD[1] + 0.10, HEAD[2] + 0.01);
+
+    // 手臂：肩白垫 → 橙色上臂 → 肘垫 → 黑色前臂 → 黑手套
     for (let s = -1; s <= 1; s += 2) {
-      const S = [s * 0.15, SH[1], SH[2]];
-      const E = [s * 0.235, SH[1] - 0.15, SH[2] + 0.03];
-      const H = [s * (moto ? 0.32 : 0.36), 1.04 + cy + my, -0.47];
-      addBox(parts, root, 0.07, 0.10, 0.06, theme.white, S[0], SH[1] + 0.02, SH[2] + 0.02);
-      addLimb(parts, root, S, E, 0.055, 0.045, theme.jersey);
-      addSphere(parts, root, 0.045, theme.pad, E[0], E[1], E[2], 6, 8);
-      addLimb(parts, root, E, H, 0.05, 0.042, theme.sleeve);
-      addSphere(parts, root, 0.038, theme.black, H[0], H[1], H[2], 6, 8);
+      const S = [s * 0.14, SH[1] - 0.02, SH[2]];
+      const E = [s * 0.21, SH[1] - 0.13, SH[2] + 0.02];
+      const H = [s * (moto ? 0.31 : 0.34), 0.96 + cy + my, -0.42];
+      addBox(parts, root, 0.07, 0.09, 0.06, theme.white, S[0], S[1] + 0.02, S[2] + 0.02);
+      addLimb(parts, root, S, E, 0.045, 0.038, theme.jersey);
+      addSphere(parts, root, 0.038, theme.pad, E[0], E[1], E[2], 8, 10);
+      addLimb(parts, root, E, H, 0.036, 0.03, theme.sleeve);
+      addSphere(parts, root, 0.03, theme.black, H[0], H[1], H[2], 8, 10);
     }
 
+    // 腿：大腿深蓝 → 膝垫 → 小腿 → 白靴黑底
     const rot = pose.wheelRot || 0;
-    const BB = [0, 0.55, 0.08];
+    const BB = [0, 0.52, 0.06];
     for (let s = -1; s <= 1; s += 2) {
       const th = rot + (s > 0 ? 0 : Math.PI);
-      const py = BB[1] + 0.17 * Math.sin(th), pz = BB[2] + 0.17 * Math.cos(th);
-      const K = [s * 0.12, 0.56 + cy * 0.5, 0.02];
-      const F = [s * 0.09, py, pz];
-      addLimb(parts, root, [s * 0.085, HIP[1], HIP[2]], K, 0.07, 0.055, theme.pants);
-      addBox(parts, root, 0.05, 0.12, 0.03, theme.stripe, s * 0.135, K[1] + 0.10, K[2] + 0.02);
-      addSphere(parts, root, 0.05, theme.pad, K[0], K[1], K[2], 6, 8);
-      addLimb(parts, root, K, F, 0.05, 0.04, moto ? theme.black : theme.pants);
-      addBox(parts, root, 0.09, 0.06, 0.16, theme.white, F[0], F[1] - 0.02, F[2] - 0.02);
-      addBox(parts, root, 0.092, 0.02, 0.16, theme.black, F[0], F[1] - 0.05, F[2] - 0.02);
+      const py = BB[1] + 0.16 * Math.sin(th), pz = BB[2] + 0.16 * Math.cos(th);
+      const K = [s * 0.105, 0.54 + cy * 0.5, 0.04];
+      const F = [s * 0.085, py, pz];
+      addLimb(parts, root, [s * 0.08, HIP[1], HIP[2]], K, 0.062, 0.05, theme.pants);
+      addBox(parts, root, 0.03, 0.12, 0.025, theme.stripe, s * 0.13, K[1] + 0.09, K[2] + 0.02);
+      addSphere(parts, root, 0.042, theme.pad, K[0], K[1], K[2], 8, 10);
+      addLimb(parts, root, K, F, 0.042, 0.032, moto ? theme.black : theme.pants);
+      addBox(parts, root, 0.085, 0.055, 0.15, theme.boot, F[0], F[1] - 0.02, F[2] - 0.02);
+      addBox(parts, root, 0.087, 0.018, 0.15, theme.bootDark, F[0], F[1] - 0.05, F[2] - 0.02);
     }
+  }
+
+  /* ---------------- 第一人称极简座舱（仅细把横/握把/前臂/手套/小挡泥板） ---------------- */
+  function addFPConsole(parts, root, theme, moto) {
+    const barY = moto ? 0.98 : 0.94;
+    const barLen = 0.72;
+    const bar = cached('cyl', [0.014, 0.014, barLen, 12, theme.metal], () => mkCylinder(0.014, 0.014, barLen, 12, theme.metal));
+    const barRoot = mMul(mT(0, barY, -0.55), mRz(Math.PI / 2));
+    parts.push(part(bar, mMul(root, barRoot)));
+    for (let s = -1; s <= 1; s += 2) {
+      const G = [s * 0.33, barY, -0.52];
+      const E = [s * 0.20, barY + 0.16, -0.25];
+      addLimb(parts, root, E, G, 0.034, 0.028, theme.jersey);
+      addSphere(parts, root, 0.03, theme.black, G[0], G[1], G[2], 8, 10);
+      // 握把
+      const grip = cached('cyl', [0.028, 0.028, 0.10, 10, theme.black], () => mkCylinder(0.028, 0.028, 0.10, 10, theme.black));
+      parts.push(part(grip, mMul(root, mMul(mT(G[0], G[1], G[2]), mRz(Math.PI / 2)))));
+    }
+    if (moto) addBox(parts, root, 0.30, 0.05, 0.18, theme.frameAccent, 0, barY - 0.16, -0.72);
   }
 
   /* ---------------- GLB 载具装配 ---------------- */
   function glbGroupM(g, pose) {
     let m = g.world;
     const n = (g.name || '').toLowerCase();
-    if (n.indexOf('wheel') >= 0) m = mMul(g.world, mRx(pose.wheelRot || 0));
+    if (g.axle) m = mMul(mT(g.axle[0], g.axle[1], g.axle[2]), mRx(pose.wheelRot || 0));
+    else if (n.indexOf('wheel') >= 0) m = mMul(g.world, mRx(pose.wheelRot || 0));
     else if (n.indexOf('crank') >= 0) m = mMul(g.world, mRx(pose.wheelRot || 0));
     else if (n.indexOf('steering') >= 0) m = mMul(g.world, mRy((pose.steer || 0) * 0.21));
     return m;
@@ -14167,14 +14376,8 @@ requestAnimationFrame(now => { lastFrame = now; prevTickAt = now; frame(now); })
 
       const parsed = veh === 'moto' ? GLB.moto : GLB.bike;
       if (pose.firstPerson) {
-        buildGLBVehicle(parts, root, parsed, pose, true);
-        // 第一人称前臂 + 手套（对准把横端点）
-        for (let s = -1; s <= 1; s += 2) {
-          const G = [s * 0.36, 1.04, -0.47];
-          const E = [s * 0.24, 1.28, -0.12];
-          addLimb(parts, root, E, G, 0.05, 0.042, theme.jersey);
-          addSphere(parts, root, 0.038, theme.black, G[0], G[1], G[2], 6, 8);
-        }
+        // 第一人称：不渲染 GLB 车架/头管/车轮，只给极简座舱，避免近距离穿模
+        addFPConsole(parts, root, theme, veh === 'moto');
       } else if (parsed) {
         this.bounds[veh] = parsed.bounds;
         buildGLBVehicle(parts, root, parsed, pose, false);
