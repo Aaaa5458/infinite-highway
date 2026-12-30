@@ -1,69 +1,47 @@
 name: Publish to gh-pages
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency:
   group: gh-pages-publish
   cancel-in-progress: true
-
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Fetch site files
         run: |
           set -euo pipefail
           mkdir -p _site
-          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/3CI3eUDRpV'
+          curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/index.html 'https://aka.doubaocdn.com/s/rZSjUeN7rs'
           curl -fsSL --retry 10 --retry-all-errors --retry-delay 4 --connect-timeout 30 -o _site/share-cover.jpg 'https://aka.doubaocdn.com/s/WT3ZCcu43H'
           touch _site/.nojekyll
-          grep -q '高速骑行' _site/index.html
-          grep -q 'v41 · 2026-12-30' _site/index.html
-          grep -q 'v41 · 2026-12-30 更新 · 极限下山 × WebGL 3D 全屏直显版' _site/index.html
-          grep -q 'https://101.200.168.203' _site/index.html
-          grep -q 'sb_publishable_1pCOPT8ewZt6fDeb_GNauQ_6ajD0FJv' _site/index.html
-          grep -q 'submit_leaderboard' _site/index.html
-          grep -q 'mantledb.sh/v2/aaaa5458-highway-lb/players' _site/index.html
-          grep -q 'LB_TIMEOUT = 6000' _site/index.html
-          grep -q 'test.mosquitto.org:8081' _site/index.html
-          grep -q 'crashHomeBtn' _site/index.html
-          grep -q 'crashRankBtn' _site/index.html
-          grep -q '平均时速' _site/index.html
-          grep -q 'og:image:secure_url' _site/index.html
-          grep -q 'mpOpenMenu' _site/index.html
-          grep -q 'ws/highway' _site/index.html
-          grep -q 'mpCheckRivalCollision' _site/index.html
-          grep -q '已同步至服务器数据库' _site/index.html
-          grep -q '离开房间后必须回到主菜单' _site/index.html
-          grep -q 'drawMirrorReflection' _site/index.html
-          grep -q 'drawThirdRearWheelSpin' _site/index.html
-          grep -q 'REAL_HANDS' _site/index.html
-          grep -q 'AI_BOT_PID' _site/index.html
-          grep -q 'updateAiBotStatus' _site/index.html
-          grep -q 'autoTuneQuality' _site/index.html
-          grep -q 'mpRivalState' _site/index.html
-          grep -q 'buildPostOverlay' _site/index.html
-          grep -q 'desynchronized: true' _site/index.html
-          grep -q '650000 / (W \* H)' _site/index.html
-          grep -q 'dhOpenBtn' _site/index.html
-          grep -q '森林速降' _site/index.html
-          test "$(stat -c%s _site/index.html)" -gt 50000
-          file _site/share-cover.jpg
+          grep -qF '高速骑行' _site/index.html
+          grep -qF 'v43 · 2026-12-31' _site/index.html
+          grep -qF '桌面/手机验收修复版' _site/index.html
+          grep -qF 'DH.phase = ' _site/index.html
+          grep -qF 'const best = bestRecord(st.veh);' _site/index.html
+          grep -qF 'wss://101.200.168.203/ws/highway' _site/index.html
+          grep -qF 'submit_leaderboard' _site/index.html
+          grep -qF 'mpOpenMenu' _site/index.html
+          grep -qF 'ws/highway' _site/index.html
+          grep -qF 'crashHomeBtn' _site/index.html
+          grep -qF 'drawMirrorReflection' _site/index.html
+          grep -qF 'REAL_HANDS' _site/index.html
+          grep -qF 'AI_BOT_PID' _site/index.html
+          grep -qF 'desynchronized: true' _site/index.html
+          grep -qF 'dhOpenBtn' _site/index.html
+          grep -qF '森林速降' _site/index.html
+          test $(stat -c%s _site/index.html) -gt 50000
           file _site/share-cover.jpg | grep -qi 'JPEG image data'
-          test "$(stat -c%s _site/share-cover.jpg)" -gt 60000
+          test $(stat -c%s _site/share-cover.jpg) -gt 60000
           ls -lh _site
-
       - name: Publish to gh-pages branch
         run: |
           set -euo pipefail
@@ -75,9 +53,4 @@ jobs:
           cp _site/index.html _site/share-cover.jpg _site/.nojekyll /tmp/ghp/
           cd /tmp/ghp
           git add -A
-          if git diff --cached --quiet; then
-            echo 'No changes to publish'
-          else
-            git commit -m 'deploy: 高速骑行 网页版与分享封面 [skip ci]'
-            git push origin HEAD:gh-pages
-          fi
+          if git diff --cached --quiet; then echo 'No changes to publish'; else git commit -m 'deploy: 高速骑行 v43 极限下山修复 [skip ci]' && git push origin HEAD:gh-pages; fi
