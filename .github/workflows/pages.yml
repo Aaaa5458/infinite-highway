@@ -55,7 +55,7 @@ jobs:
           grep -q 'mpRivalState' _site/index.html
           grep -q 'buildPostOverlay' _site/index.html
           grep -q 'desynchronized: true' _site/index.html
-          grep -q '650000 / (W * H)' _site/index.html
+          grep -q '650000 / (W \* H)' _site/index.html
           test "$(stat -c%s _site/index.html)" -gt 50000
           file _site/share-cover.jpg
           file _site/share-cover.jpg | grep -qi 'JPEG image data'
